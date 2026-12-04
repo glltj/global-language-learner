@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="tg"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Global Language Learner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦊%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--fg:#1e1b4b;--mut:#6b7280;--card:#f1f5f9;--bd:#e2e8f0;--pri:#6366f1;--ok:#bbf7d0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f172a;--fg:#f1f5f9;--mut:#94a3b8;--card:#1e293b;--bd:#334155;--ok:#14532d;color-scheme:dark}}
+*{box-sizing:border-box}html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:12px 16px 110px}
+h1{font-size:20px;margin:10px 0 14px;text-align:center}
+.fxw{width:100vw;margin-left:calc(50% - 50vw);height:130px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
+.fx{font-size:84px;line-height:1;display:inline-block;animation:fx 3.6s ease forwards}
+.wv{font-size:42px;margin-left:-8px;opacity:0;animation:show .01s 2.7s forwards,wag .7s 2.7s infinite}
+@keyframes fx{0%{transform:translateX(-62vw)}15%{transform:translateX(-47vw)}25%{transform:translateX(-47vw) rotate(-9deg)}35%{transform:translateX(-47vw) rotate(9deg)}45%{transform:translateX(-62vw)}72%,100%{transform:none}}
+@keyframes wag{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(28deg)}}
+@keyframes show{to{opacity:1}}
+.rv{opacity:0;animation:show .6s 3.2s forwards}
+.lb{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:2px solid var(--bd);background:var(--card);color:var(--fg);border-radius:16px;padding:12px 14px;margin-bottom:9px;font:inherit;font-weight:700;font-size:18px;cursor:pointer}
+.lb.lock{opacity:.55;cursor:default}
+.tw{min-height:56px}.tw::after{content:"|";animation:bl 1s infinite;color:var(--pri)}@keyframes bl{50%{opacity:0}}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.top .bar{flex:1}
+.pill{background:var(--card);border-radius:20px;padding:6px 12px;font-weight:700;border:0;color:var(--fg);font:inherit;cursor:pointer}
+.sp{flex:1}
+.bar{height:12px;background:var(--card);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);transition:width .3s}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:12px 0}
+.ch{border:2px solid var(--bd);background:var(--card);color:var(--fg);border-radius:14px;padding:12px 0;font:inherit;font-size:24px;font-weight:700;cursor:pointer}.ch.d{background:var(--ok)}
+.btn{display:block;width:100%;border:0;border-bottom:4px solid rgba(0,0,0,.25);background:var(--pri);color:#fff;font:inherit;font-weight:800;border-radius:14px;padding:14px;margin-top:10px;cursor:pointer}.btn.s{background:var(--card);color:var(--fg);border-bottom-color:var(--bd)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{font-size:96px;font-weight:800;text-align:center;line-height:1.1;margin:6px 0}
+.snd{border:0;background:var(--card);color:var(--fg);border-radius:50%;width:52px;height:52px;font-size:24px;cursor:pointer}
+.lk{background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+canvas{display:block;margin:12px auto;border:2px dashed var(--bd);border-radius:16px;touch-action:none}
+.note{color:var(--mut);font-size:13px;margin:16px 0 6px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--bd);display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));z-index:9}
+.tabs button{flex:1;min-width:0;background:none;border:0;color:var(--mut);font:inherit;font-size:11px;font-weight:700;padding:4px 2px;border-radius:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.tabs button.on{color:var(--pri);background:var(--card)}.tabs span{display:block;font-size:22px}
+.in{width:100%;font:inherit;font-size:18px;padding:12px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--fg)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd);gap:8px}
+.lb.ok{background:var(--ok);border-color:#22c55e}.lb.no{background:#fecaca;border-color:#ef4444;color:#1e1b4b}
+:root[data-theme="dark"]{--bg:#0f172a;--fg:#f1f5f9;--mut:#94a3b8;--card:#1e293b;--bd:#334155;--ok:#14532d;color-scheme:dark}
+:root[data-theme="light"]{--bg:#fff;--fg:#1e1b4b;--mut:#6b7280;--card:#f1f5f9;--bd:#e2e8f0;--ok:#bbf7d0;color-scheme:light}
+.tabs button{font-size:11px}
+
+:root{--gl:rgba(255,255,255,.55);--gb:rgba(99,102,241,.28)}
+@media (prefers-color-scheme:dark){:root{--gl:rgba(30,41,59,.55);--gb:rgba(148,163,184,.3)}}
+:root[data-theme="dark"]{--gl:rgba(30,41,59,.55);--gb:rgba(148,163,184,.3)}
+:root[data-theme="light"]{--gl:rgba(255,255,255,.55);--gb:rgba(99,102,241,.28)}
+.tabs{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;border:1px solid var(--gb)!important;border-radius:32px!important;background:var(--gl)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 30px rgba(0,0,0,.18);padding:6px!important;max-width:500px;margin:0 auto}
+.tabs button{transition:all .3s cubic-bezier(.3,1.6,.5,1);border-radius:24px!important}
+.tabs button.on{background:linear-gradient(135deg,#6366f1,#0d9488)!important;color:#fff!important;transform:translateY(-3px);box-shadow:0 6px 16px rgba(99,102,241,.45)}
+#dr{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+#dr.show{pointer-events:auto}
+.dr-bg{position:absolute;inset:0;background:rgba(2,6,23,.45);opacity:0;transition:opacity .3s;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#dr.show .dr-bg{opacity:1}
+.dr-p{position:absolute;top:0;bottom:0;inset-inline-end:0;width:100%;height:100%;overflow-y:auto;border-radius:0;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(14px + env(safe-area-inset-bottom,0px));color:var(--fg);background:linear-gradient(160deg,var(--gl),rgba(99,102,241,.14));border:1px solid var(--gb);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);transform:translateX(115%);transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+html[dir=rtl] .dr-p{transform:translateX(105%);transition:transform .35s ease}
+#dr.show .dr-p{transform:none}
+.dr-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}.dr-top b{flex:1;letter-spacing:.14em;font-size:13px}
+.dr-i{display:inline-flex;width:38px;height:38px;border-radius:12px;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--gb);font-size:19px;flex:none}
+.dr-c{border:1px solid var(--gb);background:var(--card);color:var(--fg);border-radius:12px;width:38px;height:38px;font-size:16px;cursor:pointer}
+.dr-me{display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:var(--card);border:1px solid var(--gb);margin-bottom:12px}
+.dr-av{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;background:linear-gradient(135deg,#6366f1,#0d9488);flex:none}
+.dr-me b{display:block}.dr-me small{color:var(--mut)}
+.dr-g{border-radius:18px;margin-bottom:6px}
+.dr-h{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--fg);font:inherit;padding:8px;border-radius:18px;cursor:pointer;text-align:start}
+.dr-h b{flex:1;font-weight:600}.dr-h em{font-style:normal;color:var(--mut);transition:transform .3s}
+.dr-g.open>.dr-h{background:linear-gradient(135deg,rgba(99,102,241,.9),rgba(13,148,136,.9));color:#fff}
+.dr-g.open>.dr-h .dr-i{background:rgba(255,255,255,.25);border-color:transparent}
+.dr-g.open>.dr-h em{transform:rotate(90deg);color:#fff}
+.dr-b{max-height:0;overflow:hidden;transition:max-height .4s ease;margin-inline-start:18px;border-inline-start:2px solid var(--gb);padding-inline-start:10px}
+.dr-g.open>.dr-b{max-height:1400px}
+.dr-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 6px;font-size:15px}
+.dr-rs{width:100%;margin-top:8px;border:1px solid var(--gb);background:var(--card);color:var(--fg);font:inherit;font-weight:600;border-radius:18px;padding:12px;cursor:pointer}
+#ld{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity .45s;font-size:44px}
+#ld.h{opacity:0;pointer-events:none}
+#ld i{position:absolute;width:44px;height:44px;border:3px solid #6366f1;border-radius:50%;opacity:0;animation:pr 1.6s ease-out infinite}
+#ld i:nth-child(2){animation-delay:.5s;border-color:#0d9488}#ld i:nth-child(3){animation-delay:1s}
+@keyframes pr{0%{transform:scale(.4);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+
+/* ===== NEW DESIGN: glass + teal ===== */
+:root{--bg:#e9f8f6;--fg:#0b2e33;--mut:#4f7c80;--card:rgba(255,255,255,.62);--bd:rgba(13,148,136,.25);--pri:#0d9488;--ok:#b6f0dc;--gl:rgba(255,255,255,.62);--gb:rgba(13,148,136,.28);--glow:rgba(13,148,136,.28);--bgimg:radial-gradient(rgba(13,148,136,.14) 1px,transparent 1.5px),radial-gradient(1000px 520px at 15% -8%,rgba(45,212,191,.30),transparent 62%),radial-gradient(800px 480px at 105% 12%,rgba(129,140,248,.28),transparent 60%),linear-gradient(180deg,#f2fbfa,#e3f5f3 50%,#dff1f6);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#041a1f;--fg:#e8fffb;--mut:#7fb3ae;--card:rgba(255,255,255,.07);--bd:rgba(94,234,212,.22);--pri:#2dd4bf;--ok:rgba(16,185,129,.38);--gl:rgba(8,40,46,.55);--gb:rgba(94,234,212,.28);--glow:rgba(45,212,191,.35);--bgimg:radial-gradient(rgba(94,234,212,.13) 1px,transparent 1.5px),radial-gradient(1000px 520px at 15% -8%,rgba(45,212,191,.26),transparent 62%),radial-gradient(800px 480px at 105% 12%,rgba(99,102,241,.24),transparent 60%),linear-gradient(180deg,#041a1f,#06242a 45%,#031418);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#041a1f;--fg:#e8fffb;--mut:#7fb3ae;--card:rgba(255,255,255,.07);--bd:rgba(94,234,212,.22);--pri:#2dd4bf;--ok:rgba(16,185,129,.38);--gl:rgba(8,40,46,.55);--gb:rgba(94,234,212,.28);--glow:rgba(45,212,191,.35);--bgimg:radial-gradient(rgba(94,234,212,.13) 1px,transparent 1.5px),radial-gradient(1000px 520px at 15% -8%,rgba(45,212,191,.26),transparent 62%),radial-gradient(800px 480px at 105% 12%,rgba(99,102,241,.24),transparent 60%),linear-gradient(180deg,#041a1f,#06242a 45%,#031418);color-scheme:dark}
+:root[data-theme="light"]{--bg:#e9f8f6;--fg:#0b2e33;--mut:#4f7c80;--card:rgba(255,255,255,.62);--bd:rgba(13,148,136,.25);--pri:#0d9488;--ok:#b6f0dc;--gl:rgba(255,255,255,.62);--gb:rgba(13,148,136,.28);--glow:rgba(13,148,136,.28);--bgimg:radial-gradient(rgba(13,148,136,.14) 1px,transparent 1.5px),radial-gradient(1000px 520px at 15% -8%,rgba(45,212,191,.30),transparent 62%),radial-gradient(800px 480px at 105% 12%,rgba(129,140,248,.28),transparent 60%),linear-gradient(180deg,#f2fbfa,#e3f5f3 50%,#dff1f6);color-scheme:light}
+body{font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:transparent;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:var(--bgimg);background-size:22px 22px,auto,auto,auto;background-repeat:repeat,no-repeat,no-repeat,no-repeat;background-color:var(--bg)}
+main{padding-bottom:130px!important}
+h1{font-weight:800;letter-spacing:.01em;text-shadow:0 0 22px var(--glow)}
+.lb,.opt,.ch,.dr-me,.pill,.snd,.lk,canvas,.in,input.in{background:var(--card)!important;border:1px solid var(--bd)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 6px 22px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.14)}
+.lb,.opt{border-radius:22px!important;transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .25s,border-color .25s}
+.lb:active,.opt:active,.ch:active,.btn:active{transform:scale(.97)}
+.lb:not(.lock):hover,.opt:hover{border-color:var(--pri)!important;box-shadow:0 8px 26px var(--glow),inset 0 1px 0 rgba(255,255,255,.18)}
+.lb.ok,.opt.ok{background:linear-gradient(135deg,rgba(16,185,129,.45),rgba(45,212,191,.25))!important;border-color:#34d399!important;box-shadow:0 0 22px rgba(52,211,153,.4)}
+.lb.no,.opt.no{background:linear-gradient(135deg,rgba(244,63,94,.4),rgba(251,113,133,.2))!important;border-color:#fb7185!important;color:var(--fg)!important;box-shadow:0 0 22px rgba(251,113,133,.35)}
+.ch{border-radius:18px!important}
+.ch.d{background:linear-gradient(135deg,rgba(45,212,191,.38),rgba(99,102,241,.3))!important;border-color:var(--pri)!important;box-shadow:0 0 16px var(--glow)}
+.btn{background:linear-gradient(135deg,#14b8a6,#6366f1)!important;border:0!important;border-radius:22px!important;box-shadow:0 10px 26px var(--glow),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.btn.s{background:var(--card)!important;color:var(--fg)!important;border:1px solid var(--bd)!important;box-shadow:0 6px 22px rgba(0,0,0,.12)}
+.bar{background:var(--card)!important;border:1px solid var(--bd);height:12px!important}
+.bar i{background:linear-gradient(90deg,#2dd4bf,#818cf8)!important;box-shadow:0 0 14px var(--glow);border-radius:8px}
+.big{text-shadow:0 0 30px var(--glow)}
+.snd{border-radius:50%!important}
+canvas{border:1px dashed var(--pri)!important;border-radius:24px!important}
+.row{border-bottom:1px solid var(--bd)!important}
+.tw::after{color:var(--pri)}
+.note{color:var(--mut)}
+.fx{filter:drop-shadow(0 8px 18px var(--glow))}
+#ld{background:var(--bg)}
+#ld i{border-color:#2dd4bf}#ld i:nth-child(2){border-color:#818cf8}
+.dr-sws{display:flex;gap:8px;flex-wrap:wrap;padding:8px 6px}.dr-sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer}.dr-sw.on{border-color:var(--fg)}
+.dr-sub{color:var(--mut);font-size:13px;padding:8px 6px 2px}.dr-list{display:flex;flex-direction:column;gap:4px;padding:4px 0}
+.dr-li{display:block;width:100%;text-align:start;border:1px solid var(--gb);background:var(--card);color:var(--fg);border-radius:12px;padding:8px 10px;font:inherit;font-size:14px;cursor:pointer}.dr-li.on{border-color:var(--pri)}.dr-li:disabled{opacity:.5;cursor:default}
+.dr-note{color:var(--mut);font-size:13px;padding:6px}
+.map{position:relative;margin:8px 0 16px;border-radius:24px;background:linear-gradient(90deg,rgba(134,239,172,.28),rgba(134,239,172,.12) 50%,rgba(134,239,172,.28));overflow:hidden}
+.road{position:absolute;left:0;top:0;width:100%;height:100%}
+.nd{position:absolute;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #fff;background:var(--card);color:var(--fg);font-size:26px;box-shadow:0 6px 14px rgba(0,0,0,.25);cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;padding:0}
+.nd.ok{background:#22c55e;color:#fff;font-size:24px;font-weight:800}
+.nd.cur{background:linear-gradient(135deg,#6366f1,#0d9488);animation:npulse 1.6s infinite}
+.nd.lock{opacity:.6;cursor:default}
+@keyframes npulse{0%{box-shadow:0 0 0 0 rgba(99,102,241,.6)}70%{box-shadow:0 0 0 14px rgba(99,102,241,0)}100%{box-shadow:0 0 0 0 rgba(99,102,241,0)}}
+.nl{position:absolute;transform:translateY(-50%);font-size:14px;font-weight:700;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;z-index:2;text-align:start;color:var(--fg)}
+.nl.e{text-align:end}
+.dc{position:absolute;font-size:28px;transform:translate(-50%,-50%);z-index:1;pointer-events:none}
+</style></head><body>
+<main id="app"></main>
+<script>
+var LG={tg:["Тоҷикӣ","🇹🇯","tg-TJ"],en:["English","🇺🇸","en-US"],ru:["Русский","🇷🇺","ru-RU"],tr:["Türkçe","🇹🇷","tr-TR"],zh:["中文","🇨🇳","zh-CN"],ko:["한국어","🇰🇷","ko-KR"],uz:["Oʻzbekcha","🇺🇿","uz-UZ"],ky:["Кыргызча","🇰🇬","ky-KG"],de:["Deutsch","🇩🇪","de-DE"],ar:["العربية","🇸🇦","ar-SA"],fa:["فارسی","🇮🇷","fa-IR"],fr:["Français","🇫🇷","fr-FR"],es:["Español","🇪🇸","es-ES"],hi:["हिन्दी","🇮🇳","hi-IN"]};
+var OR=Object.keys(LG);
+var WEL={tg:"Хуш омадед!",en:"Welcome!",ru:"Добро пожаловать!",tr:"Hoş geldiniz!",zh:"欢迎！",ko:"환영합니다!",uz:"Xush kelibsiz!",ky:"Кош келиңиз!",de:"Willkommen!",ar:"أهلاً وسهلاً!",fa:"خوش آمدید!",fr:"Bienvenue !",es:"¡Bienvenido!",hi:"स्वागत है!"};
+var LQ={tg:"Кадом забонро омӯхтан мехоҳед?",en:"Which language do you want to learn?",ru:"Какой язык вы хотите изучать?",tr:"Hangi dili öğrenmek istiyorsunuz?",zh:"你想学哪种语言？",ko:"어떤 언어를 배우고 싶으세요?",uz:"Qaysi tilni o‘rganmoqchisiz?",ky:"Кайсы тилди үйрөнгүңүz келет?",de:"Welche Sprache möchtest du lernen?",ar:"ما اللغة التي تريد أن تتعلمها؟",fa:"می‌خواهید کدام زبان را یاد بگیرید؟",fr:"Quelle langue voulez-vous apprendre ?",es:"¿Qué idioma quieres aprender?",hi:"आप कौन सी भाषा सीखना चाहते हैं?"};
+var AB={tg:"Алфавит",en:"Alphabet",ru:"Алфавит",tr:"Alfabe",zh:"基础汉字",ko:"알파벳",uz:"Alifbo",ky:"Алфавит",de:"Alphabet",ar:"الأبجدية",fa:"الفبا",fr:"Alphabet",es:"Alfabeto",hi:"वर्णमाला"};
+var LA="A B C D E F G H I J K L M N O P Q R S T U V W X Y Z";
+var AL={
+ru:"А Б В Г Д Е Ё Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я",
+tg:"А Б В Г Ғ Д Е Ё Ж З И Ӣ Й К Қ Л М Н О П Р С Т У Ӯ Ф Х Ҳ Ч Ҷ Ш Ъ Э Ю Я",
+en:LA,
+tr:"A B C Ç D E F G Ğ H I İ J K L M N O Ö P R S Ş T U Ü V Y Z",
+uz:"A B D E F G H I J K L M N O P Q R S T U V X Y Z Oʻ Gʻ Sh Ch Ng",
+ky:"А Б В Г Д Е Ё Ж З И Й К Л М Н Ң О Ө П Р С Т У Ү Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я",
+de:LA+" Ä Ö Ü ß",fr:LA+" É È Ê À Ç",es:LA+" Ñ Á É Í Ó Ú",
+ar:"ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي",
+fa:"ا ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ه ی",
+hi:"अ आ इ ई उ ऊ ए ऐ ओ औ क ख ग घ च छ ज झ ट ठ ड ढ त थ द ध न प फ ब भ म य र ल व श ष स ह",
+ko:"ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅇ ㅈ ㅊ ㅋ ㅌ ㅍ ㅎ ㅏ ㅑ ㅓ ㅕ ㅗ ㅛ ㅜ ㅠ ㅡ ㅣ",
+zh:"一 二 三 四 五 六 七 八 九 十 人 大 小 山 水 火 日 月"};
+for(var k in AL)AL[k]=AL[k].split(" ");
+var LV=[["🌱","Start",50],["🌿","Beginner",200],["🌳","Elementary",500]];
+var S={base:"",lang:"",i:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("gll5")||"{}"))}catch(e){}
+S=Object.assign({sn:1,sp:1,vc:"f",fs:1,th:"auto"},S);
+function save(){try{localStorage.setItem("gll5",JSON.stringify(S))}catch(e){}}
+var app=document.getElementById("app");
+function $(i){return document.getElementById(i)}
+function PK(){return S.base+">"+S.lang}
+function done(){return S.i[PK()]||0}
+function setDir(){var r=S.base=="ar"||S.base=="fa";document.documentElement.dir=r?"rtl":"ltr";document.documentElement.lang=S.base||"tg"}
+/* voice: female by default */
+var FR=/female|zira|samantha|karen|moira|tessa|victoria|susan|siri|helena|hazel|anna|milena|tatyana|ellen|amelie|marie|paulina|monica|tingting|meijia|yuna|kyoko|zosia|lekha|kalpana|hedda|katja|zeynep|filiz|yelda|laila|zariyah|google/i;
+var MR=/\bmale\b|david|mark|guy|daniel|aaron|fred|thomas|alex|ralph|james|nathan|maxim|yuri|mehmet|diego|jorge|juan|henri|ravi|hemant|majed|tarik|hamed|kangkang|yunxi|injoon|stefan|markus|reed|rishi|arthur|oliver|gordon/i;
+var FB={tg:"ru-RU",ky:"ru-RU",uz:"tr-TR"};
+function voices(){try{return window.speechSynthesis?speechSynthesis.getVoices():[]}catch(e){return[]}}
+function pick(c){var p=c.slice(0,2).toLowerCase(),vs=voices().filter(function(v){return v.lang.toLowerCase().indexOf(p)==0});if(S.vn){var sel=vs.filter(function(v){return v.name==S.vn})[0];if(sel)return sel}return (S.vc=="m"?vs.filter(function(v){return MR.test(v.name)&&!FR.test(v.name)})[0]:S.vc=="a"?null:vs.filter(function(v){return FR.test(v.name)})[0])||vs[0]||null}
+function say(x,c,q){try{if(!window.speechSynthesis||!x||!S.sn)return;var v=pick(c),f=FB[c.slice(0,2)];if(!v&&f){c=f;v=pick(c)}var u=new SpeechSynthesisUtterance(x);u.lang=c;if(v)u.voice=v;u.pitch=S.vc=="m"?.8:S.vc=="a"?1:1.15;u.rate=[.65,.85,1.1][S.sp];if(!q)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function typeTo(el,s,cb){var i=0,t=setInterval(function(){if(!el.isConnected){clearInterval(t);return}el.textContent=s.slice(0,++i);if(i>=s.length){clearInterval(t);if(cb)cb()}},55)}
+function low(c){var l=c.toLocaleLowerCase(LG[S.lang][2]);return l!==c?c+" "+l:c}
+/* screens */
+function splash(){S.base="";setDir();
+ app.innerHTML='<div class="fxw"><span class="fx">🦊</span><span class="wv">👋</span></div><div class="rv"><h1>Выберите язык<br>Забони худро интихоб кунед<br>Choose your language</h1>'+OR.map(function(k){return '<button class="lb" data-b="'+k+'">'+LG[k][1]+' '+LG[k][0]+'</button>'}).join("")+'</div>';
+ app.querySelectorAll("[data-b]").forEach(function(b){b.onclick=function(){S.base=b.dataset.b;if(S.lang==S.base)S.lang="";save();setDir();say(WEL[S.base],LG[S.base][2]);chooseLearn(1)}})}
+function chooseLearn(talk){
+ app.innerHTML='<h1 class="tw" id="ty"></h1><div id="ls" style="display:none">'+OR.filter(function(k){return k!=S.base}).map(function(k){return '<button class="lb" data-l="'+k+'">'+LG[k][1]+' '+LG[k][0]+'</button>'}).join("")+'<button class="pill" id="bk">← '+LG[S.base][1]+'</button></div>';
+ if(talk)say(LQ[S.base],LG[S.base][2],1);
+ typeTo($("ty"),LQ[S.base],function(){$("ls").style.display="block"});
+ $("bk").onclick=splash;
+ app.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){S.lang=b.dataset.l;save();home()}})}
+function alpha(){var a=AL[S.lang],n=done();
+ app.innerHTML='<div class="top"><button class="pill" id="lg">'+LG[S.lang][1]+' '+LG[S.lang][0]+'</button><span class="sp"></span><button class="pill" id="bs">🌐 '+LG[S.base][1]+'</button></div>'+
+ '<h1>🔤 '+AB[S.base]+' · '+n+'/'+a.length+'</h1><div class="bar"><i style="width:'+(n/a.length*100)+'%"></i></div>'+
+ '<button class="btn" id="go">▶ '+LG[S.lang][1]+'</button><div class="g">'+a.map(function(c,i){return '<button class="ch'+(i<n?" d":"")+'" data-i="'+i+'" dir="auto">'+c+'</button>'}).join("")+'</div>'+
+ tabsH("a");
+ bindTabs();$("lg").onclick=function(){chooseLearn(0)};$("bs").onclick=splash;
+ $("go").onclick=function(){letter(Math.min(n,a.length-1))};
+ app.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){letter(+b.dataset.i)}})}
+function letter(i){var a=AL[S.lang],c=a[i],lc=LG[S.lang][2];
+ app.innerHTML='<div class="top"><button class="lk" id="x">✕</button><div class="bar"><i style="width:'+(i/a.length*100)+'%"></i></div><span class="pill">'+(i+1)+'/'+a.length+'</span></div><div class="big" dir="auto">'+low(c)+'</div><div style="text-align:center"><button class="snd" id="sn">🔊</button></div><canvas id="cv"></canvas><div class="g2"><button class="btn s" id="cl">🗑</button><button class="btn" id="nx">▶</button></div>';
+ var cv=$("cv"),w=Math.min(app.clientWidth-32,340),d=window.devicePixelRatio||1,g=cv.getContext("2d"),dr=0;
+ cv.width=cv.height=w*d;cv.style.width=cv.style.height=w+"px";g.scale(d,d);
+ function guide(){g.clearRect(0,0,w,w);g.fillStyle=getComputedStyle(document.body).getPropertyValue("--bd").trim()||"#ddd";g.font=(w*(c.length>1?.45:.7))+"px system-ui,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(c,w/2,w/2);g.lineWidth=10;g.lineCap=g.lineJoin="round";g.strokeStyle="#6366f1"}
+ guide();
+ function pt(e){var r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+ cv.onpointerdown=function(e){dr=1;try{cv.setPointerCapture(e.pointerId)}catch(x){}var p=pt(e);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]+.1,p[1]);g.stroke();g.beginPath();g.moveTo(p[0],p[1])};
+ cv.onpointermove=function(e){if(!dr)return;var p=pt(e);g.lineTo(p[0],p[1]);g.stroke();g.beginPath();g.moveTo(p[0],p[1])};
+ cv.onpointerup=cv.onpointercancel=function(){dr=0};
+ $("cl").onclick=guide;$("sn").onclick=function(){say(c,lc)};
+ $("x").onclick=alpha;
+ $("nx").onclick=function(){S.i[PK()]=Math.max(done(),i+1);save();if(i+1<a.length)letter(i+1);else alpha()};
+ say(c,lc)}
+S.w=S.w||{};
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function R(s){var a=s.split("|");if(a.length!=14)throw new Error("row "+s);return a}
+var UT={tg:"Роҳ|Луғат",en:"Path|Dictionary",ru:"Путь|Словарь",tr:"Yol|Sözlük",zh:"路线|词典",ko:"길|사전",uz:"Yo‘l|Lug‘at",ky:"Жол|Сөздүк",de:"Weg|Wörterbuch",ar:"المسار|قاموس",fa:"مسیر|واژه‌نامه",fr:"Parcours|Dictionnaire",es:"Ruta|Diccionario",hi:"रास्ता|शब्दकोश"};
+var CT=[
+{e:"👋",n:R("Салом|Greetings|Приветствия|Selamlaşma|问候|인사|Salomlashish|Саламдашуу|Begrüßung|تحيات|احوالپرسی|Salutations|Saludos|अभिवादन"),w:[R("Салом|Hello|Привет|Merhaba|你好|안녕하세요|Salom|Салам|Hallo|مرحبا|سلام|Bonjour|Hola|नमस्ते"),R("Раҳмат|Thank you|Спасибо|Teşekkürler|谢谢|감사합니다|Rahmat|Рахмат|Danke|شكرا|ممنون|Merci|Gracias|धन्यवाद"),R("Бале|Yes|Да|Evet|是|네|Ha|Ооба|Ja|نعم|بله|Oui|Sí|हाँ"),R("Не|No|Нет|Hayır|不|아니요|Yo‘q|Жок|Nein|لا|نه|Non|No|नहीं"),R("Лутфан|Please|Пожалуйста|Lütfen|请|제발|Iltimos|Сураныч|Bitte|من فضلك|لطفاً|S’il vous plaît|Por favor|कृपया"),R("Хайр|Goodbye|До свидания|Hoşça kal|再见|안녕히 가세요|Xayr|Көрүшкөнчө|Auf Wiedersehen|وداعا|خداحافظ|Au revoir|Adiós|अलविदा")]},
+{e:"🙋",n:R("Ҷонишинҳо|Pronouns|Местоимения|Zamirler|代词|대명사|Olmoshlar|Ат атоочтор|Pronomen|الضمائر|ضمایر|Pronoms|Pronombres|सर्वनाम"),w:[R("Ман|I|Я|Ben|我|저|Men|Мен|Ich|أنا|من|Je|Yo|मैं"),R("Ту|You|Ты|Sen|你|너|Sen|Сен|Du|أنت|تو|Tu|Tú|तुम"),R("Ӯ|He|Он|O|他|그|U|Ал|Er|هو|او|Il|Él|वह"),R("Мо|We|Мы|Biz|我们|우리|Biz|Биз|Wir|نحن|ما|Nous|Nosotros|हम"),R("Онҳо|They|Они|Onlar|他们|그들|Ular|Алар|Sie|هم|آنها|Ils|Ellos|वे")]},
+{e:"👨‍👩‍👧",n:R("Оила|Family|Семья|Aile|家庭|가족|Oila|Үй-бүлө|Familie|عائلة|خانواده|Famille|Familia|परिवार"),w:[R("Модар|Mother|Мама|Anne|妈妈|엄마|Ona|Эне|Mutter|أم|مادر|Mère|Madre|माँ"),R("Падар|Father|Папа|Baba|爸爸|아빠|Ota|Ата|Vater|أب|پدر|Père|Padre|पिता"),R("Бародар|Brother|Брат|Erkek kardeş|哥哥|형|Aka|Ага|Bruder|أخ|برادر|Frère|Hermano|भाई"),R("Хоҳар|Sister|Сестра|Kız kardeş|姐姐|누나|Opa|Эже|Schwester|أخت|خواهر|Sœur|Hermana|बहन"),R("Дӯст|Friend|Друг|Arkadaş|朋友|친구|Do‘st|Дос|Freund|صديق|دوست|Ami|Amigo|दोस्त")]},
+{e:"🔗",n:R("Пайвандакҳо|Conjunctions|Союзы|Bağlaçlar|连词|접속사|Bog‘lovchilar|Байламталар|Konjunktionen|حروف العطف|حروف ربط|Conjonctions|Conjunciones|योजक"),w:[R("Ва|And|И|Ve|和|그리고|Va|Жана|Und|و|و|Et|Y|और"),R("Аммо|But|Но|Ama|但是|하지만|Lekin|Бирок|Aber|لكن|اما|Mais|Pero|लेकिन"),R("Ё|Or|Или|Veya|或者|또는|Yoki|Же|Oder|أو|یا|Ou|O|या"),R("Зеро|Because|Потому что|Çünkü|因为|왜냐하면|Chunki|Анткени|Weil|لأن|زیرا|Parce que|Porque|क्योंकि"),R("Агар|If|Если|Eğer|如果|만약|Agar|Эгер|Wenn|إذا|اگر|Si|Si|अगर")]},
+{e:"🍞",n:R("Хӯрок|Food|Еда|Yemek|食物|음식|Ovqat|Тамак-аш|Essen|طعام|غذا|Nourriture|Comida|भोजन"),w:[R("Нон|Bread|Хлеб|Ekmek|面包|빵|Non|Нан|Brot|خبز|نان|Pain|Pan|रोटी"),R("Об|Water|Вода|Su|水|물|Suv|Суу|Wasser|ماء|آب|Eau|Agua|पानी"),R("Себ|Apple|Яблоко|Elma|苹果|사과|Olma|Алма|Apfel|تفاحة|سیب|Pomme|Manzana|सेब"),R("Шир|Milk|Молоко|Süt|牛奶|우유|Sut|Сүт|Milch|حليب|شیر|Lait|Leche|दूध"),R("Чой|Tea|Чай|Çay|茶|차|Choy|Чай|Tee|شاي|چای|Thé|Té|चाय")]},
+{e:"🔢",n:R("Рақамҳо|Numbers|Числа|Sayılar|数字|숫자|Raqamlar|Сандар|Zahlen|أرقام|اعداد|Nombres|Números|संख्याएँ"),w:[R("Як|One|Один|Bir|一|하나|Bir|Бир|Eins|واحد|یک|Un|Uno|एक"),R("Ду|Two|Два|İki|二|둘|Ikki|Эки|Zwei|اثنان|دو|Deux|Dos|दो"),R("Се|Three|Три|Üç|三|셋|Uch|Үч|Drei|ثلاثة|سه|Trois|Tres|तीन"),R("Чор|Four|Четыре|Dört|四|넷|To‘rt|Төрт|Vier|أربعة|چهار|Quatre|Cuatro|चार"),R("Панҷ|Five|Пять|Beş|五|다섯|Besh|Беш|Fünf|خمسة|پنج|Cinq|Cinco|पाँच")]},
+{e:"🐶",n:R("Ҳайвонот|Animals|Животные|Hayvanlar|动物|동물|Hayvonlar|Жаныбарлар|Tiere|حيوانات|حیوانات|Animaux|Animales|जानवर"),w:[R("Саг|Dog|Собака|Köpek|狗|개|It|Ит|Hund|كلب|سگ|Chien|Perro|कुत्ता"),R("Гурба|Cat|Кошка|Kedi|猫|고양이|Mushuk|Мышык|Katze|قطة|گربه|Chat|Gato|बिल्ली"),R("Асп|Horse|Лошадь|At|马|말|Ot|Ат|Pferd|حصان|اسب|Cheval|Caballo|घोड़ा"),R("Парранда|Bird|Птица|Kuş|鸟|새|Qush|Куш|Vogel|طائر|پرنده|Oiseau|Pájaro|पक्षी"),R("Моҳӣ|Fish|Рыба|Balık|鱼|물고기|Baliq|Балык|Fisch|سمكة|ماهی|Poisson|Pez|मछली")]},
+{e:"🎨",n:R("Рангҳо|Colors|Цвета|Renkler|颜色|색깔|Ranglar|Түстөр|Farben|ألوان|رنگ‌ها|Couleurs|Colores|रंग"),w:[R("Сурх|Red|Красный|Kırmızı|红色|빨간색|Qizil|Кызыл|Rot|أحمر|قرمز|Rouge|Rojo|लाल"),R("Кабуд|Blue|Синий|Mavi|蓝色|파란색|Ko‘k|Көк|Blau|أزرق|آبی|Bleu|Azul|नीला"),R("Сабз|Green|Зелёный|Yeşil|绿色|초록색|Yashil|Жашыл|Grün|أخضر|سبز|Vert|Verde|हरा"),R("Зард|Yellow|Жёлтый|Sarı|黄色|노란색|Sariq|Сары|Gelb|أصفر|زرد|Jaune|Amarillo|पीला"),R("Сафед|White|Белый|Beyaz|白色|흰색|Oq|Ак|Weiß|أبيض|سفید|Blanc|Blanco|सफ़ेद")]},
+{e:"💬",n:R("Ибораҳо|Phrases|Фразы|İfadeler|短语|표현|Iboralar|Сөз айкаштары|Redewendungen|عبارات|عبارت‌ها|Expressions|Frases|वाक्यांश"),w:[R("Хуб ҳастам|I am fine|Я в порядке|İyiyim|我很好|저는 잘 지내요|Yaxshiman|Жакшымын|Mir geht es gut|أنا بخير|من خوبم|Je vais bien|Estoy bien|मैं ठीक हूँ"),R("Ман намефаҳмам|I don’t understand|Я не понимаю|Anlamıyorum|我不明白|이해 못 해요|Tushunmayapman|Түшүнгөн жокмун|Ich verstehe nicht|لا أفهم|نمی‌فهمم|Je ne comprends pas|No entiendo|मुझे समझ नहीं आता"),R("Бубахшед|Excuse me|Извините|Affedersiniz|打扰一下|실례합니다|Kechirasiz|Кечиресиз|Entschuldigung|عفواً|ببخشید|Excusez-moi|Disculpe|माफ़ कीजिए"),R("Хуш омадед|Welcome|Добро пожаловать|Hoş geldiniz|欢迎|환영합니다|Xush kelibsiz|Кош келиңиз|Willkommen|أهلاً وسهلاً|خوش آمدید|Bienvenue|Bienvenido|स्वागत है")]},
+{e:"📝",n:R("Ҷумлаҳо|Sentences|Предложения|Cümleler|句子|문장|Gaplar|Сүйлөмдөр|Sätze|جمل|جمله‌ها|Phrases|Oraciones|वाक्य"),w:[R("Ман дар хона ҳастам|I am at home|Я дома|Ben evdeyim|我在家|저는 집에 있어요|Men uydaman|Мен үйдөмүн|Ich bin zu Hause|أنا في البيت|من در خانه هستم|Je suis à la maison|Estoy en casa|मैं घर पर हूँ"),R("Ман гурба дорам|I have a cat|У меня есть кошка|Bir kedim var|我有一只猫|저는 고양이가 있어요|Mening mushugim bor|Менин мышыгым бар|Ich habe eine Katze|لدي قطة|من یک گربه دارم|J’ai un chat|Tengo un gato|मेरे पास एक बिल्ली है"),R("Ин гурба сафед аст|This cat is white|Эта кошка белая|Bu kedi beyaz|这只猫是白色的|이 고양이는 하얀색이에요|Bu mushuk oq|Бул мышык ак|Diese Katze ist weiß|هذه القطة بيضاء|این گربه سفید است|Ce chat est blanc|Este gato es blanco|यह बिल्ली सफ़ेद है")]},
+{e:"🧍",n:R("Бадан|Body|Тело|Vücut|身体|몸|Tana|Дене|Körper|جسم|بدن|Corps|Cuerpo|शरीर"),w:[R("Сар|Head|Голова|Kafa|头|머리|Bosh|Баш|Kopf|رأس|سر|Tête|Cabeza|सिर"),R("Даст|Hand|Рука|El|手|손|Qo‘l|Кол|Hand|يد|دست|Main|Mano|हाथ"),R("Чашм|Eye|Глаз|Göz|眼睛|눈|Ko‘z|Көз|Auge|عين|چشم|Œil|Ojo|आँख"),R("Гӯш|Ear|Ухо|Kulak|耳朵|귀|Quloq|Кулак|Ohr|أذن|گوش|Oreille|Oreja|कान"),R("Даҳон|Mouth|Рот|Ağız|嘴|입|Og‘iz|Ооз|Mund|فم|دهان|Bouche|Boca|मुँह"),R("Бинӣ|Nose|Нос|Burun|鼻子|코|Burun|Мурун|Nase|أنف|بینی|Nez|Nariz|नाक"),R("Пой|Foot|Нога|Ayak|脚|발|Oyoq|Бут|Fuß|قدم|پا|Pied|Pie|पैर"),R("Дил|Heart|Сердце|Kalp|心|심장|Yurak|Жүрөк|Herz|قلب|قلب|Cœur|Corazón|दिल")]},
+{e:"🏃",n:R("Феълҳо|Verbs|Глаголы|Fiiller|动词|동사|Fe’llar|Этиштер|Verben|أفعال|فعل‌ها|Verbes|Verbos|क्रियाएँ"),w:[R("Хӯрдан|To eat|Есть|Yemek|吃|먹다|Yemoq|Жеш|Essen|يأكل|خوردن|Manger|Comer|खाना"),R("Нӯшидан|To drink|Пить|İçmek|喝|마시다|Ichmoq|Ичүү|Trinken|يشرب|نوشیدن|Boire|Beber|पीना"),R("Рафтан|To go|Идти|Gitmek|去|가다|Bormoq|Баруу|Gehen|يذهب|رفتن|Aller|Ir|जाना"),R("Омадан|To come|Приходить|Gelmek|来|오다|Kelmoq|Келүү|Kommen|يأتي|آمدن|Venir|Venir|आना"),R("Хондан|To read|Читать|Okumak|读|읽다|O‘qimoq|Окуу|Lesen|يقرأ|خواندن|Lire|Leer|पढ़ना"),R("Навиштан|To write|Писать|Yazmak|写|쓰다|Yozmoq|Жазуу|Schreiben|يكتب|نوشتن|Écrire|Escribir|लिखना"),R("Хоб кардан|To sleep|Спать|Uyumak|睡觉|자다|Uxlamoq|Уктоо|Schlafen|ينام|خوابیدن|Dormir|Dormir|सोना"),R("Дидан|To see|Видеть|Görmek|看|보다|Ko‘rmoq|Көрүү|Sehen|يرى|دیدن|Voir|Ver|देखना")]},
+{e:"✨",n:R("Сифатҳо|Adjectives|Прилагательные|Sıfatlar|形容词|형용사|Sifatlar|Сын атоочтор|Adjektive|صفات|صفت‌ها|Adjectifs|Adjetivos|विशेषण"),w:[R("Калон|Big|Большой|Büyük|大|큰|Katta|Чоң|Groß|كبير|بزرگ|Grand|Grande|बड़ा"),R("Хурд|Small|Маленький|Küçük|小|작은|Kichik|Кичине|Klein|صغير|کوچک|Petit|Pequeño|छोटा"),R("Бад|Bad|Плохой|Kötü|坏|나쁜|Yomon|Жаман|Schlecht|سيء|بد|Mauvais|Malo|बुरा"),R("Нав|New|Новый|Yeni|新|새로운|Yangi|Жаңы|Neu|جديد|جدید|Nouveau|Nuevo|नया"),R("Кӯҳна|Old|Старый|Eski|旧|오래된|Eski|Эски|Alt|قديم|قدیمی|Vieux|Viejo|पुराना"),R("Гарм|Hot|Горячий|Sıcak|热|뜨거운|Issiq|Ысык|Heiß|حار|داغ|Chaud|Caliente|गरम"),R("Хунук|Cold|Холодный|Soğuk|冷|차가운|Sovuq|Муздак|Kalt|بارد|سرد|Froid|Frío|ठंडा"),R("Зебо|Beautiful|Красивый|Güzel|美丽|아름다운|Chiroyli|Кооз|Schön|جميل|زیبا|Beau|Hermoso|सुंदर")]},
+{e:"⏰",n:R("Вақт|Time|Время|Zaman|时间|시간|Vaqt|Убакыт|Zeit|وقت|زمان|Temps|Tiempo|समय"),w:[R("Имрӯз|Today|Сегодня|Bugün|今天|오늘|Bugun|Бүгүн|Heute|اليوم|امروز|Aujourd’hui|Hoy|आज"),R("Пагоҳ|Tomorrow|Завтра|Yarın|明天|내일|Ertaga|Эртең|Morgen|غدا|فردا|Demain|Mañana|आने वाला कल"),R("Дирӯз|Yesterday|Вчера|Dün|昨天|어제|Kecha|Кечээ|Gestern|أمس|دیروز|Hier|Ayer|बीता कल"),R("Субҳ|Morning|Утро|Sabah|早晨|아침|Ertalab|Эртең менен|Morgen|صباح|صبح|Matin|Mañana|सुबह"),R("Бегоҳ|Evening|Вечер|Akşam|晚上|저녁|Kech|Кеч|Abend|مساء|عصر|Soir|Tarde|शाम"),R("Шаб|Night|Ночь|Gece|夜|밤|Tun|Түн|Nacht|ليل|شب|Nuit|Noche|रात"),R("Ҳафта|Week|Неделя|Hafta|周|주|Hafta|Жума|Woche|أسبوع|هفته|Semaine|Semana|सप्ताह"),R("Сол|Year|Год|Yıl|年|년|Yil|Жыл|Jahr|سنة|سال|Année|Año|साल")]},
+{e:"🌳",n:R("Табиат|Nature|Природа|Doğa|自然|자연|Tabiat|Табият|Natur|طبيعة|طبیعت|Nature|Naturaleza|प्रकृति"),w:[R("Офтоб|Sun|Солнце|Güneş|太阳|해|Quyosh|Күн|Sonne|شمس|خورشید|Soleil|Sol|सूरज"),R("Моҳ|Moon|Луна|Ay|月亮|달|Oy|Ай|Mond|قمر|ماه|Lune|Luna|चाँद"),R("Дарахт|Tree|Дерево|Ağaç|树|나무|Daraxt|Дарак|Baum|شجرة|درخت|Arbre|Árbol|पेड़"),R("Кӯҳ|Mountain|Гора|Dağ|山|산|Tog‘|Тоо|Berg|جبل|کوه|Montagne|Montaña|पहाड़"),R("Дарё|River|Река|Nehir|河|강|Daryo|Дарыя|Fluss|نهر|رودخانه|Rivière|Río|नदी"),R("Борон|Rain|Дождь|Yağmur|雨|비|Yomg‘ir|Жамгыр|Regen|مطر|باران|Pluie|Lluvia|बारिश"),R("Гул|Flower|Цветок|Çiçek|花|꽃|Gul|Гүл|Blume|زهرة|گل|Fleur|Flor|फूल"),R("Барф|Snow|Снег|Kar|雪|눈|Qor|Кар|Schnee|ثلج|برف|Neige|Nieve|बर्फ़")]},
+{e:"✈️",n:R("Сафар|Travel|Путешествия|Seyahat|旅行|여행|Sayohat|Саякат|Reisen|سفر|سفر|Voyage|Viajes|यात्रा"),w:[R("Фурудгоҳ|Airport|Аэропорт|Havalimanı|机场|공항|Aeroport|Аэропорт|Flughafen|مطار|فرودگاه|Aéroport|Aeropuerto|हवाई अड्डा"),R("Меҳмонхона|Hotel|Отель|Otel|酒店|호텔|Mehmonxona|Мейманкана|Hotel|فندق|هتل|Hôtel|Hotel|होटल"),R("Чипта|Ticket|Билет|Bilet|票|표|Chipta|Билет|Fahrkarte|تذكرة|بلیط|Billet|Billete|टिकट"),R("Роҳ|Road|Дорога|Yol|路|길|Yo‘l|Жол|Straße|طريق|جاده|Route|Camino|सड़क"),R("Харита|Map|Карта|Harita|地图|지도|Xarita|Карта|Karte|خريطة|نقشه|Carte|Mapa|नक्शा"),R("Ҷомадон|Suitcase|Чемодан|Bavul|行李箱|여행가방|Chamadon|Чемодан|Koffer|حقيبة سفر|چمدان|Valise|Maleta|सूटकेस"),R("Автобус|Bus|Автобус|Otobüs|公交车|버스|Avtobus|Автобус|Bus|حافلة|اتوبوس|Bus|Autobús|बस"),R("Қатора|Train|Поезд|Tren|火车|기차|Poyezd|Поезд|Zug|قطار|قطار|Train|Tren|ट्रेन")]},
+{e:"👕",n:R("Либос|Clothes|Одежда|Giysiler|衣服|옷|Kiyim|Кийим|Kleidung|ملابس|لباس|Vêtements|Ropa|कपड़े"),w:[R("Курта|Shirt|Рубашка|Gömlek|衬衫|셔츠|Ko‘ylak|Көйнөк|Hemd|قميص|پیراهن|Chemise|Camisa|कमीज़"),R("Шим|Trousers|Брюки|Pantolon|裤子|바지|Shim|Шым|Hose|بنطال|شلوار|Pantalon|Pantalones|पैंट"),R("Пойафзол|Shoes|Обувь|Ayakkabı|鞋子|신발|Poyabzal|Бут кийим|Schuhe|حذاء|کفش|Chaussures|Zapatos|जूते"),R("Кулоҳ|Hat|Шапка|Şapka|帽子|모자|Shlyapa|Шляпа|Hut|قبعة|کلاه|Chapeau|Sombrero|टोपी"),R("Куртка|Jacket|Куртка|Ceket|外套|재킷|Kurtka|Куртка|Jacke|سترة|ژاکت|Veste|Chaqueta|जैकेट"),R("Рӯймол|Scarf|Шарф|Atkı|围巾|스카프|Ro‘mol|Жоолук|Schal|وشاح|روسری|Écharpe|Bufanda|दुपट्टा")]},
+{e:"🪑",n:R("Мебел|Furniture|Мебель|Mobilya|家具|가구|Mebel|Эмерек|Möbel|أثاث|مبلمان|Meubles|Muebles|फ़र्नीचर"),w:[R("Дар|Door|Дверь|Kapı|门|문|Eshik|Эшик|Tür|باب|در|Porte|Puerta|दरवाज़ा"),R("Тиреза|Window|Окно|Pencere|窗户|창문|Deraza|Терезе|Fenster|نافذة|پنجره|Fenêtre|Ventana|खिड़की"),R("Миз|Table|Стол|Masa|桌子|탁자|Stol|Үстөл|Tisch|طاولة|میز|Table|Mesa|मेज़"),R("Кат|Bed|Кровать|Yatak|床|침대|Karavot|Керебет|Bett|سرير|تخت|Lit|Cama|बिस्तर"),R("Курсӣ|Chair|Стул|Sandalye|椅子|의자|Stul|Отургуч|Stuhl|كرسي|صندلی|Chaise|Silla|कुर्सी")]},
+{e:"🌍",n:R("Давлатҳо|Countries|Страны|Ülkeler|国家|나라|Davlatlar|Өлкөлөр|Länder|دول|کشورها|Pays|Países|देश"),w:[R("Тоҷикистон|Tajikistan|Таджикистан|Tacikistan|塔吉克斯坦|타지키스탄|Tojikiston|Тажикстан|Tadschikistan|طاجيكستان|تاجیکستان|Tadjikistan|Tayikistán|ताजिकिस्तान"),R("Русия|Russia|Россия|Rusya|俄罗斯|러시아|Rossiya|Орусия|Russland|روسيا|روسیه|Russie|Rusia|रूस"),R("Туркия|Turkey|Турция|Türkiye|土耳其|터키|Turkiya|Түркия|Türkei|تركيا|ترکیه|Turquie|Turquía|तुर्की"),R("Чин|China|Китай|Çin|中国|중국|Xitoy|Кытай|China|الصين|چین|Chine|China|चीन"),R("Корея|Korea|Корея|Kore|韩国|한국|Koreya|Корея|Korea|كوريا|کره|Corée|Corea|कोरिया"),R("Амрико|USA|США|ABD|美国|미국|AQSh|АКШ|USA|أمريكا|آمریکا|États-Unis|Estados Unidos|अमेरिका"),R("Олмон|Germany|Германия|Almanya|德国|독일|Germaniya|Германия|Deutschland|ألمانيا|آلمان|Allemagne|Alemania|जर्मनी"),R("Ҳиндустон|India|Индия|Hindistan|印度|인도|Hindiston|Индия|Indien|الهند|هند|Inde|India|भारत")]},
+{e:"🏙️",n:R("Шаҳрҳо|Cities|Города|Şehirler|城市|도시|Shaharlar|Шаарлар|Städte|مدن|شهرها|Villes|Ciudades|शहर"),w:[R("Душанбе|Dushanbe|Душанбе|Duşanbe|杜尚别|두샨베|Dushanbe|Душанбе|Duschanbe|دوشنبه|دوشنبه|Douchanbé|Dusambé|दुशांबे"),R("Хуҷанд|Khujand|Худжанд|Hocent|苦盏|후잔드|Xo‘jand|Худжанд|Chudschand|خجند|خجند|Khodjent|Juyand|खुजंद"),R("Москва|Moscow|Москва|Moskova|莫斯科|모스크바|Moskva|Москва|Moskau|موسكو|مسکو|Moscou|Moscú|मास्को"),R("Истанбул|Istanbul|Стамбул|İstanbul|伊斯坦布尔|이스탄불|Istanbul|Стамбул|Istanbul|إسطنبول|استانبول|Istanbul|Estambul|इस्तांबुल"),R("Пекин|Beijing|Пекин|Pekin|北京|베이징|Pekin|Пекин|Peking|بكين|پکن|Pékin|Pekín|बीजिंग"),R("Сеул|Seoul|Сеул|Seul|首尔|서울|Seul|Сеул|Seoul|سيول|سئول|Séoul|Seúl|सियोल"),R("Лондон|London|Лондон|Londra|伦敦|런던|London|Лондон|London|لندن|لندن|Londres|Londres|लंदन"),R("Тошканд|Tashkent|Ташкент|Taşkent|塔什干|타슈켄트|Toshkent|Ташкент|Taschkent|طشقند|تاشکند|Tachkent|Taskent|ताशकंद")]},
+{e:"🔢",n:R("Рақамҳо 6–10|Numbers 6–10|Числа 6–10|Sayılar 6–10|数字 6–10|숫자 6–10|Raqamlar 6–10|Сандар 6–10|Zahlen 6–10|أرقام 6–10|اعداد ۶–۱۰|Nombres 6–10|Números 6–10|संख्याएँ 6–10"),w:[R("Шаш|Six|Шесть|Altı|六|여섯|Olti|Алты|Sechs|ستة|شش|Six|Seis|छह"),R("Ҳафт|Seven|Семь|Yedi|七|일곱|Yetti|Жети|Sieben|سبعة|هفت|Sept|Siete|सात"),R("Ҳашт|Eight|Восемь|Sekiz|八|여덟|Sakkiz|Сегиз|Acht|ثمانية|هشت|Huit|Ocho|आठ"),R("Нӯҳ|Nine|Девять|Dokuz|九|아홉|To‘qqiz|Тогуз|Neun|تسعة|نه|Neuf|Nueve|नौ"),R("Даҳ|Ten|Десять|On|十|열|O‘n|Он|Zehn|عشرة|ده|Dix|Diez|दस")]},
+{e:"🦁",n:R("Ҳайвонот 2|Animals 2|Животные 2|Hayvanlar 2|动物 2|동물 2|Hayvonlar 2|Жаныбарлар 2|Tiere 2|حيوانات 2|حیوانات ۲|Animaux 2|Animales 2|जानवर 2"),w:[R("Гов|Cow|Корова|İnek|牛|소|Sigir|Уй|Kuh|بقرة|گاو|Vache|Vaca|गाय"),R("Шер|Lion|Лев|Aslan|狮子|사자|Sher|Арстан|Löwe|أسد|شیر|Lion|León|शेर"),R("Хирс|Bear|Медведь|Ayı|熊|곰|Ayiq|Аюу|Bär|دب|خرس|Ours|Oso|भालू")]},
+{e:"🍚",n:R("Хӯрок 2|Food 2|Еда 2|Yemek 2|食物 2|음식 2|Ovqat 2|Тамак-аш 2|Essen 2|طعام 2|غذا ۲|Nourriture 2|Comida 2|भोजन 2"),w:[R("Гӯшт|Meat|Мясо|Et|肉|고기|Go‘sht|Эт|Fleisch|لحم|گوشت|Viande|Carne|मांस"),R("Биринҷ|Rice|Рис|Pirinç|米饭|밥|Guruch|Күрүч|Reis|أرز|برنج|Riz|Arroz|चावल"),R("Тухм|Egg|Яйцо|Yumurta|鸡蛋|계란|Tuxum|Жумуртка|Ei|بيضة|تخم‌مرغ|Œuf|Huevo|अंडा")]},
+{e:"👵",n:R("Оила 2|Family 2|Семья 2|Aile 2|家庭 2|가족 2|Oila 2|Үй-бүлө 2|Familie 2|عائلة 2|خانواده ۲|Famille 2|Familia 2|परिवार 2"),w:[R("Бибӣ|Grandmother|Бабушка|Büyükanne|奶奶|할머니|Buvi|Чоң эне|Großmutter|جدة|مادربزرگ|Grand-mère|Abuela|दादी"),R("Бобо|Grandfather|Дедушка|Dede|爷爷|할아버지|Bobo|Чоң ата|Großvater|جد|پدربزرگ|Grand-père|Abuelo|दादा")]}];
+var XW=`Доштан|To have|Иметь|Sahip olmak|有|가지다|Ega bo‘lmoq|Ээ болуу|Haben|يملك|داشتن|Avoir|Tener|रखना
+Будан|To be|Быть|Olmak|是|이다|Bo‘lmoq|Болуу|Sein|يكون|بودن|Être|Ser|होना
+Хостан|To want|Хотеть|İstemek|想要|원하다|Xohlamoq|Каалоо|Wollen|يريد|خواستن|Vouloir|Querer|चाहना
+Донистан|To know|Знать|Bilmek|知道|알다|Bilmoq|Билүү|Wissen|يعرف|دانستن|Savoir|Saber|जानना
+Гуфтан|To say|Говорить|Söylemek|说|말하다|Aytmoq|Айтуу|Sagen|يقول|گفتن|Dire|Decir|कहना
+Додан|To give|Давать|Vermek|给|주다|Bermoq|Берүү|Geben|يعطي|دادن|Donner|Dar|देना
+Гирифтан|To take|Брать|Almak|拿|받다|Olmoq|Алуу|Nehmen|يأخذ|گرفتن|Prendre|Tomar|लेना
+Кардан|To do|Делать|Yapmak|做|하다|Qilmoq|Кылуу|Machen|يفعل|کردن|Faire|Hacer|करना
+Кор кардан|To work|Работать|Çalışmak|工作|일하다|Ishlamoq|Иштөө|Arbeiten|يعمل|کار کردن|Travailler|Trabajar|काम करना
+Зиндагӣ кардан|To live|Жить|Yaşamak|生活|살다|Yashamoq|Жашоо|Leben|يعيش|زندگی کردن|Vivre|Vivir|रहना
+Дӯст доштан|To love|Любить|Sevmek|爱|사랑하다|Sevmoq|Сүйүү|Lieben|يحب|دوست داشتن|Aimer|Amar|प्यार करना
+Сӯҳбат кардан|To speak|Разговаривать|Konuşmak|说话|이야기하다|Gaplashmoq|Сүйлөшүү|Sprechen|يتحدث|صحبت کردن|Parler|Hablar|बात करना
+Фаҳмидан|To understand|Понимать|Anlamak|明白|이해하다|Tushunmoq|Түшүнүү|Verstehen|يفهم|فهمیدن|Comprendre|Entender|समझना
+Харидан|To buy|Покупать|Satın almak|买|사다|Sotib olmoq|Сатып алуу|Kaufen|يشتري|خریدن|Acheter|Comprar|खरीदना
+Кушодан|To open|Открывать|Açmak|打开|열다|Ochmoq|Ачуу|Öffnen|يفتح|باز کردن|Ouvrir|Abrir|खोलना
+Пӯшидан|To close|Закрывать|Kapatmak|关闭|닫다|Yopmoq|Жабуу|Schließen|يغلق|بستن|Fermer|Cerrar|बंद करना
+Ёфтан|To find|Находить|Bulmak|找到|찾다|Topmoq|Табуу|Finden|يجد|پیدا کردن|Trouver|Encontrar|ढूँढना
+Мунтазир шудан|To wait|Ждать|Beklemek|等待|기다리다|Kutmoq|Күтүү|Warten|ينتظر|منتظر بودن|Attendre|Esperar|इंतज़ार करना
+Бозӣ кардан|To play|Играть|Oynamak|玩|놀다|O‘ynamoq|Ойноо|Spielen|يلعب|بازی کردن|Jouer|Jugar|खेलना
+Омӯхтан|To learn|Учить|Öğrenmek|学习|배우다|O‘rganmoq|Үйрөнүү|Lernen|يتعلم|یاد گرفتن|Apprendre|Aprender|सीखना
+Рӯз|Day|День|Gün|天|날|Kun|Күн|Tag|يوم|روز|Jour|Día|दिन
+Мард|Man|Мужчина|Erkek|男人|남자|Erkak|Эркек|Mann|رجل|مرد|Homme|Hombre|आदमी
+Зан|Woman|Женщина|Kadın|女人|여자|Ayol|Аял|Frau|امرأة|زن|Femme|Mujer|औरत
+Кӯча|Street|Улица|Sokak|街道|거리|Ko‘cha|Көчө|Straße|شارع|خیابان|Rue|Calle|गली
+Мошин|Car|Машина|Araba|汽车|자동차|Mashina|Машина|Auto|سيارة|ماشین|Voiture|Coche|गाड़ी
+Пул|Money|Деньги|Para|钱|돈|Pul|Акча|Geld|مال|پول|Argent|Dinero|पैसा
+Кор|Work|Работа|İş|工作|일|Ish|Иш|Arbeit|عمل|کار|Travail|Trabajo|काम
+Ном|Name|Имя|İsim|名字|이름|Ism|Ат|Name|اسم|نام|Nom|Nombre|नाम
+Калима|Word|Слово|Kelime|单词|단어|So‘z|Сөз|Wort|كلمة|کلمه|Mot|Palabra|शब्द
+Забон|Language|Язык|Dil|语言|언어|Til|Тил|Sprache|لغة|زبان|Langue|Idioma|भाषा
+Ҷаҳон|World|Мир|Dünya|世界|세계|Dunyo|Дүйнө|Welt|عالم|جهان|Monde|Mundo|दुनिया
+Зиндагӣ|Life|Жизнь|Hayat|生活|삶|Hayot|Жашоо|Leben|حياة|زندگی|Vie|Vida|जीवन
+Шаҳр|City|Город|Şehir|城市|도시|Shahar|Шаар|Stadt|مدينة|شهر|Ville|Ciudad|शहर
+Деҳа|Village|Деревня|Köy|村庄|마을|Qishloq|Айыл|Dorf|قرية|روستا|Village|Pueblo|गाँव
+Бозор|Market|Рынок|Pazar|市场|시장|Bozor|Базар|Markt|سوق|بازار|Marché|Mercado|बाज़ार
+Телефон|Phone|Телефон|Telefon|电话|전화|Telefon|Телефон|Telefon|هاتف|تلفن|Téléphone|Teléfono|फ़ोन
+Дарс|Lesson|Урок|Ders|课|수업|Dars|Сабак|Lektion|درس|درس|Leçon|Lección|पाठ
+Муаллим|Teacher|Учитель|Öğretmen|老师|선생님|O‘qituvchi|Мугалим|Lehrer|معلم|معلم|Professeur|Profesor|शिक्षक
+Духтур|Doctor|Врач|Doktor|医生|의사|Shifokor|Дарыгер|Arzt|طبيب|پزشک|Médecin|Médico|डॉक्टर
+Кӯдак|Child|Ребёнок|Çocuk|孩子|아이|Bola|Бала|Kind|طفل|کودک|Enfant|Niño|बच्चा
+Хуб|Good|Хороший|İyi|好|좋은|Yaxshi|Жакшы|Gut|جيد|خوب|Bon|Bueno|अच्छा
+Осон|Easy|Лёгкий|Kolay|容易|쉬운|Oson|Оңой|Einfach|سهل|آسان|Facile|Fácil|आसान
+Мушкил|Difficult|Трудный|Zor|困难|어려운|Qiyin|Кыйын|Schwierig|صعب|سخت|Difficile|Difícil|मुश्किल
+Тез|Fast|Быстрый|Hızlı|快|빠른|Tez|Тез|Schnell|سريع|سریع|Rapide|Rápido|तेज़
+Оҳиста|Slow|Медленный|Yavaş|慢|느린|Sekin|Жай|Langsam|بطيء|آهسته|Lent|Lento|धीमा
+Дур|Far|Далёкий|Uzak|远|먼|Uzoq|Алыс|Weit|بعيد|دور|Loin|Lejos|दूर
+Наздик|Near|Близкий|Yakın|近|가까운|Yaqin|Жакын|Nah|قريب|نزدیک|Près|Cerca|पास
+Баланд|Tall|Высокий|Uzun|高|높은|Baland|Бийик|Hoch|عالٍ|بلند|Haut|Alto|ऊँचा
+Ҷавон|Young|Молодой|Genç|年轻|젊은|Yosh|Жаш|Jung|شاب|جوان|Jeune|Joven|जवान
+Бахтиёр|Happy|Счастливый|Mutlu|幸福|행복한|Baxtli|Бактылуу|Glücklich|سعيد|خوشبخت|Heureux|Feliz|खुश
+Чӣ|What|Что|Ne|什么|무엇|Nima|Эмне|Was|ماذا|چه|Quoi|Qué|क्या
+Кӣ|Who|Кто|Kim|谁|누구|Kim|Ким|Wer|من|چه کسی|Qui|Quién|कौन
+Куҷо|Where|Где|Nerede|哪里|어디|Qayerda|Кайда|Wo|أين|کجا|Où|Dónde|कहाँ
+Кай|When|Когда|Ne zaman|什么时候|언제|Qachon|Качан|Wann|متى|کی|Quand|Cuándo|कब
+Чаро|Why|Почему|Neden|为什么|왜|Nega|Эмнеге|Warum|لماذا|چرا|Pourquoi|Por qué|क्यों
+Чӣ тавр|How|Как|Nasıl|怎么|어떻게|Qanday|Кандай|Wie|كيف|چطور|Comment|Cómo|कैसे
+Чанд|How many|Сколько|Kaç|多少|몇|Qancha|Канча|Wie viele|كم|چند|Combien|Cuánto|कितना
+Сиёҳ|Black|Чёрный|Siyah|黑色|검은색|Qora|Кара|Schwarz|أسود|سیاه|Noir|Negro|काला
+Норанҷӣ|Orange|Оранжевый|Turuncu|橙色|주황색|To‘q sariq|Кызгылт сары|Orange|برتقالي|نارنجی|Orange|Naranja|नारंगी
+Бунафш|Purple|Фиолетовый|Mor|紫色|보라색|Binafsha|Кызгылт көк|Lila|بنفسجي|بنفش|Violet|Morado|बैंगनी
+Гулобӣ|Pink|Розовый|Pembe|粉色|분홍색|Pushti|Кызгылтым|Rosa|وردي|صورتی|Rose|Rosa|गुलाबी
+Қаҳваранг|Brown|Коричневый|Kahverengi|棕色|갈색|Jigarrang|Күрөң|Braun|بني|قهوه‌ای|Marron|Marrón|भूरा
+Хокистарӣ|Gray|Серый|Gri|灰色|회색|Kulrang|Боз|Grau|رمادي|خاکستری|Gris|Gris|धूसर
+Бист|Twenty|Двадцать|Yirmi|二十|스물|Yigirma|Жыйырма|Zwanzig|عشرون|بیست|Vingt|Veinte|बीस
+Сӣ|Thirty|Тридцать|Otuz|三十|서른|O‘ttiz|Отуз|Dreißig|ثلاثون|سی|Trente|Treinta|तीस
+Панҷоҳ|Fifty|Пятьдесят|Elli|五十|쉰|Ellik|Элүү|Fünfzig|خمسون|پنجاه|Cinquante|Cincuenta|पचास
+Сад|Hundred|Сто|Yüz|一百|백|Yuz|Жүз|Hundert|مئة|صد|Cent|Cien|सौ
+Ҳазор|Thousand|Тысяча|Bin|一千|천|Ming|Миң|Tausend|ألف|هزار|Mille|Mil|हज़ार
+Мева|Fruit|Фрукты|Meyve|水果|과일|Meva|Жемиш|Obst|فاكهة|میوه|Fruit|Fruta|फल
+Сабзавот|Vegetables|Овощи|Sebze|蔬菜|채소|Sabzavot|Жашылча|Gemüse|خضروات|سبزی|Légumes|Verduras|सब्ज़ी
+Картошка|Potato|Картофель|Patates|土豆|감자|Kartoshka|Картөшкө|Kartoffel|بطاطس|سیب‌زمینی|Pomme de terre|Patata|आलू
+Помидор|Tomato|Помидор|Domates|西红柿|토마토|Pomidor|Помидор|Tomate|طماطم|گوجه‌فرنگی|Tomate|Tomate|टमाटर
+Пиёз|Onion|Лук|Soğan|洋葱|양파|Piyoz|Пияз|Zwiebel|بصل|پیاز|Oignon|Cebolla|प्याज़
+Шакар|Sugar|Сахар|Şeker|糖|설탕|Shakar|Шекер|Zucker|سكر|شکر|Sucre|Azúcar|चीनी
+Намак|Salt|Соль|Tuz|盐|소금|Tuz|Туз|Salz|ملح|نمک|Sel|Sal|नमक
+Панир|Cheese|Сыр|Peynir|奶酪|치즈|Pishloq|Сыр|Käse|جبن|پنیر|Fromage|Queso|पनीर
+Қаҳва|Coffee|Кофе|Kahve|咖啡|커피|Qahva|Кофе|Kaffee|قهوة|قهوه|Café|Café|कॉफ़ी
+Шарбат|Juice|Сок|Meyve suyu|果汁|주스|Sharbat|Шире|Saft|عصير|آبمیوه|Jus|Jugo|जूस
+Банан|Banana|Банан|Muz|香蕉|바나나|Banan|Банан|Banane|موز|موز|Banane|Plátano|केला
+Ангур|Grape|Виноград|Üzüm|葡萄|포도|Uzum|Жүзүм|Traube|عنب|انگور|Raisin|Uva|अंगूर
+Қалам|Pen|Ручка|Kalem|笔|펜|Qalam|Калем|Stift|قلم|قلم|Stylo|Bolígrafo|कलम
+Дафтар|Notebook|Тетрадь|Defter|笔记本|공책|Daftar|Дептер|Heft|دفتر|دفتر|Cahier|Cuaderno|कॉपी
+Коғаз|Paper|Бумага|Kâğıt|纸|종이|Qog‘oz|Кагаз|Papier|ورق|کاغذ|Papier|Papel|काग़ज़
+Калид|Key|Ключ|Anahtar|钥匙|열쇠|Kalit|Ачкыч|Schlüssel|مفتاح|کلید|Clé|Llave|चाबी
+Соат|Clock|Часы|Saat|钟表|시계|Soat|Саат|Uhr|ساعة|ساعت|Horloge|Reloj|घड़ी
+Халта|Bag|Сумка|Çanta|包|가방|Sumka|Баштык|Tasche|حقيبة|کیف|Sac|Bolsa|थैला
+Ойна|Mirror|Зеркало|Ayna|镜子|거울|Oyna|Күзгү|Spiegel|مرآة|آینه|Miroir|Espejo|आईना
+Чароғ|Lamp|Лампа|Lamba|灯|램프|Chiroq|Чырак|Lampe|مصباح|چراغ|Lampe|Lámpara|दीपक
+Компютер|Computer|Компьютер|Bilgisayar|电脑|컴퓨터|Kompyuter|Компьютер|Computer|حاسوب|رایانه|Ordinateur|Computadora|कंप्यूटर
+Ошхона|Kitchen|Кухня|Mutfak|厨房|부엌|Oshxona|Ашкана|Küche|مطبخ|آشپزخانه|Cuisine|Cocina|रसोई
+Боғ|Garden|Сад|Bahçe|花园|정원|Bog‘|Бак|Garten|حديقة|باغ|Jardin|Jardín|बगीचा
+Девор|Wall|Стена|Duvar|墙|벽|Devor|Дубал|Wand|جدار|دیوار|Mur|Pared|दीवार
+Беморхона|Hospital|Больница|Hastane|医院|병원|Kasalxona|Оорукана|Krankenhaus|مستشفى|بیمارستان|Hôpital|Hospital|अस्पताल
+Дорухона|Pharmacy|Аптека|Eczane|药店|약국|Dorixona|Дарыкана|Apotheke|صيدلية|داروخانه|Pharmacie|Farmacia|दवाखाना
+Дӯкон|Shop|Магазин|Mağaza|商店|가게|Do‘kon|Дүкөн|Geschäft|متجر|فروشگاه|Magasin|Tienda|दुकान
+Ресторан|Restaurant|Ресторан|Restoran|餐厅|식당|Restoran|Ресторан|Restaurant|مطعم|رستوران|Restaurant|Restaurante|रेस्तराँ
+Бонк|Bank|Банк|Banka|银行|은행|Bank|Банк|Bank|بنك|بانک|Banque|Banco|बैंक
+Почта|Post office|Почта|Postane|邮局|우체국|Pochta|Почта|Post|بريد|پست|Poste|Correos|डाकघर
+Майдон|Square|Площадь|Meydan|广场|광장|Maydon|Аянт|Platz|ساحة|میدان|Place|Plaza|चौक
+Купрук|Bridge|Мост|Köprü|桥|다리|Ko‘prik|Көпүрө|Brücke|جسر|پل|Pont|Puente|पुल
+Донишҷӯ|Student|Студент|Öğrenci|学生|학생|Talaba|Студент|Student|طالب|دانشجو|Étudiant|Estudiante|छात्र
+Ронанда|Driver|Водитель|Şoför|司机|운전사|Haydovchi|Айдоочу|Fahrer|سائق|راننده|Chauffeur|Conductor|ड्राइवर
+Ошпаз|Cook|Повар|Aşçı|厨师|요리사|Oshpaz|Ашпозчу|Koch|طباخ|آشپز|Cuisinier|Cocinero|रसोइया
+Муҳандис|Engineer|Инженер|Mühendis|工程师|엔지니어|Muhandis|Инженер|Ingenieur|مهندس|مهندس|Ingénieur|Ingeniero|इंजीनियर
+Фурӯшанда|Seller|Продавец|Satıcı|售货员|판매원|Sotuvchi|Сатуучу|Verkäufer|بائع|فروشنده|Vendeur|Vendedor|विक्रेता
+Полис|Police officer|Полицейский|Polis|警察|경찰|Politsiyachi|Милиционер|Polizist|شرطي|پلیس|Policier|Policía|पुलिसकर्मी
+Ҳамсоя|Neighbor|Сосед|Komşu|邻居|이웃|Qo‘shni|Коңшу|Nachbar|جار|همسایه|Voisin|Vecino|पड़ोसी
+Меҳмон|Guest|Гость|Misafir|客人|손님|Mehmon|Конок|Gast|ضيف|مهمان|Invité|Invitado|मेहमान
+Гӯш кардан|To listen|Слушать|Dinlemek|听|듣다|Tinglamoq|Угуу|Hören|يستمع|گوش دادن|Écouter|Escuchar|सुनना
+Нигоҳ кардан|To look|Смотреть|Bakmak|看|바라보다|Qaramoq|Карап көрүү|Schauen|ينظر|نگاه کردن|Regarder|Mirar|देखना
+Пурсидан|To ask|Спрашивать|Sormak|问|묻다|So‘ramoq|Суроо|Fragen|يسأل|پرسیدن|Demander|Preguntar|पूछना
+Ҷавоб додан|To answer|Отвечать|Cevap vermek|回答|대답하다|Javob bermoq|Жооп берүү|Antworten|يجيب|پاسخ دادن|Répondre|Responder|जवाब देना
+Ёрӣ додан|To help|Помогать|Yardım etmek|帮助|돕다|Yordam bermoq|Жардам берүү|Helfen|يساعد|کمک کردن|Aider|Ayudar|मदद करना
+Давидан|To run|Бегать|Koşmak|跑|달리다|Yugurmoq|Чуркоо|Laufen|يركض|دویدن|Courir|Correr|दौड़ना
+Истодан|To stand|Стоять|Ayakta durmak|站|서다|Turmoq|Туруу|Stehen|يقف|ایستادن|Se tenir debout|Estar de pie|खड़ा होना
+Нишастан|To sit|Сидеть|Oturmak|坐|앉다|O‘tirmoq|Отуруу|Sitzen|يجلس|نشستن|S’asseoir|Sentarse|बैठना
+Шустан|To wash|Мыть|Yıkamak|洗|씻다|Yuvmoq|Жуу|Waschen|يغسل|شستن|Laver|Lavar|धोना
+Пухтан|To cook|Готовить|Pişirmek|煮|요리하다|Pishirmoq|Бышыруу|Kochen|يطبخ|پختن|Cuisiner|Cocinar|पकाना
+Фикр кардан|To think|Думать|Düşünmek|想|생각하다|O‘ylamoq|Ойлоо|Denken|يفكر|فکر کردن|Penser|Pensar|सोचना
+Хандидан|To laugh|Смеяться|Gülmek|笑|웃다|Kulmoq|Күлүү|Lachen|يضحك|خندیدن|Rire|Reír|हँसना
+Гиристан|To cry|Плакать|Ağlamak|哭|울다|Yig‘lamoq|Ыйлоо|Weinen|يبكي|گریستن|Pleurer|Llorar|रोना
+Рақсидан|To dance|Танцевать|Dans etmek|跳舞|춤추다|Raqs tushmoq|Бийлөө|Tanzen|يرقص|رقصیدن|Danser|Bailar|नाचना
+Шино кардан|To swim|Плавать|Yüzmek|游泳|수영하다|Suzmoq|Сүзүү|Schwimmen|يسبح|شنا کردن|Nager|Nadar|तैरना
+Фиристодан|To send|Отправлять|Göndermek|发送|보내다|Yubormoq|Жөнөтүү|Senden|يرسل|فرستادن|Envoyer|Enviar|भेजना
+Сабук|Light|Лёгкий|Hafif|轻|가벼운|Yengil|Жеңил|Leicht|خفيف|سبک|Léger|Ligero|हल्का
+Вазнин|Heavy|Тяжёлый|Ağır|重|무거운|Og‘ir|Оор|Schwer|ثقيل|سنگین|Lourd|Pesado|भारी
+Дароз|Long|Длинный|Uzun|长|긴|Uzun|Узун|Lang|طويل|بلند|Long|Largo|लंबा
+Кӯтоҳ|Short|Короткий|Kısa|短|짧은|Qisqa|Кыска|Kurz|قصير|کوتاه|Court|Corto|छोटा
+Тоза|Clean|Чистый|Temiz|干净|깨끗한|Toza|Таза|Sauber|نظيف|تمیز|Propre|Limpio|साफ़
+Ифлос|Dirty|Грязный|Kirli|脏|더러운|Iflos|Кир|Schmutzig|متسخ|کثیف|Sale|Sucio|गंदा
+Арзон|Cheap|Дешёвый|Ucuz|便宜|싼|Arzon|Арзан|Billig|رخيص|ارزان|Bon marché|Barato|सस्ता
+Гарон|Expensive|Дорогой|Pahalı|贵|비싼|Qimmat|Кымбат|Teuer|غالٍ|گران|Cher|Caro|महँगा
+Холӣ|Empty|Пустой|Boş|空|빈|Bo‘sh|Бош|Leer|فارغ|خالی|Vide|Vacío|खाली
+Пур|Full|Полный|Dolu|满|가득 찬|To‘la|Толук|Voll|ممتلئ|پر|Plein|Lleno|भरा
+Дуруст|Correct|Правильный|Doğru|正确|맞는|To‘g‘ri|Туура|Richtig|صحيح|درست|Correct|Correcto|सही
+Муҳим|Important|Важный|Önemli|重要|중요한|Muhim|Маанилүү|Wichtig|مهم|مهم|Important|Importante|महत्वपूर्ण
+Ҳаво|Weather|Погода|Hava|天气|날씨|Ob-havo|Аба ырайы|Wetter|طقس|هوا|Météo|Clima|मौसम
+Шамол|Wind|Ветер|Rüzgar|风|바람|Shamol|Шамал|Wind|ريح|باد|Vent|Viento|हवा
+Абр|Cloud|Облако|Bulut|云|구름|Bulut|Булут|Wolke|سحابة|ابر|Nuage|Nube|बादल
+Осмон|Sky|Небо|Gökyüzü|天空|하늘|Osmon|Асман|Himmel|سماء|آسمان|Ciel|Cielo|आसमान
+Замин|Earth|Земля|Dünya|地球|땅|Yer|Жер|Erde|أرض|زمین|Terre|Tierra|ज़मीन
+Оташ|Fire|Огонь|Ateş|火|불|Olov|От|Feuer|نار|آتش|Feu|Fuego|आग
+Ҷангал|Forest|Лес|Orman|森林|숲|O‘rmon|Токой|Wald|غابة|جنگل|Forêt|Bosque|जंगल
+Баҳр|Sea|Море|Deniz|海|바다|Dengiz|Деңиз|Meer|بحر|دریا|Mer|Mar|समुद्र
+Кӯл|Lake|Озеро|Göl|湖|호수|Ko‘l|Көл|See|بحيرة|دریاچه|Lac|Lago|झील
+Санг|Stone|Камень|Taş|石头|돌|Tosh|Таш|Stein|حجر|سنگ|Pierre|Piedra|पत्थर
+Саломатӣ|Health|Здоровье|Sağlık|健康|건강|Salomatlik|Ден соолук|Gesundheit|صحة|سلامتی|Santé|Salud|स्वास्थ्य
+Муҳаббат|Love|Любовь|Aşk|爱情|사랑|Muhabbat|Сүйүү|Liebe|حب|عشق|Amour|Amor|प्यार
+Орзу|Dream|Мечта|Hayal|梦想|꿈|Orzu|Кыял|Traum|حلم|آرزو|Rêve|Sueño|सपना
+Ҳақиқат|Truth|Правда|Gerçek|真相|진실|Haqiqat|Чындык|Wahrheit|حقيقة|حقیقت|Vérité|Verdad|सच
+Хабар|News|Новость|Haber|消息|소식|Xabar|Кабар|Nachricht|خبر|خبر|Nouvelle|Noticia|खबर
+Савол|Question|Вопрос|Soru|问题|질문|Savol|Суроо|Frage|سؤال|سوال|Question|Pregunta|सवाल
+Ҷавоб|Answer|Ответ|Cevap|答案|대답|Javob|Жооп|Antwort|جواب|پاسخ|Réponse|Respuesta|जवाब
+Ҷой|Place|Место|Yer|地方|장소|Joy|Жай|Ort|مكان|جا|Endroit|Lugar|जगह
+Тӯй|Wedding|Свадьба|Düğün|婚礼|결혼식|To‘y|Той|Hochzeit|زفاف|عروسی|Mariage|Boda|शादी
+Ид|Holiday|Праздник|Bayram|节日|명절|Bayram|Майрам|Feiertag|عيد|جشن|Fête|Fiesta|त्योहार
+Сабаб|Reason|Причина|Sebep|原因|이유|Sabab|Себеп|Grund|سبب|دلیل|Raison|Razón|कारण
+Ҳозир|Now|Сейчас|Şimdi|现在|지금|Hozir|Азыр|Jetzt|الآن|اکنون|Maintenant|Ahora|अभी
+Баъд|Later|Потом|Sonra|以后|나중에|Keyin|Кийин|Später|لاحقاً|بعد|Plus tard|Después|बाद में
+Пеш|Before|Раньше|Önce|以前|전에|Oldin|Мурун|Vorher|قبل|پیش|Avant|Antes|पहले
+Ҳамеша|Always|Всегда|Her zaman|总是|항상|Doim|Дайыма|Immer|دائماً|همیشه|Toujours|Siempre|हमेशा
+Гоҳо|Sometimes|Иногда|Bazen|有时|가끔|Ba’zan|Кээде|Manchmal|أحياناً|گاهی|Parfois|A veces|कभी-कभी
+Ҳеҷ гоҳ|Never|Никогда|Asla|从不|절대|Hech qachon|Эч качан|Nie|أبداً|هرگز|Jamais|Nunca|कभी नहीं
+Дер|Late|Поздно|Geç|晚|늦게|Kech|Кеч|Spät|متأخر|دیر|Tard|Tarde|देर से
+Барвақт|Early|Рано|Erken|早|일찍|Erta|Эрте|Früh|مبكراً|زود|Tôt|Temprano|जल्दी
+Дақиқа|Minute|Минута|Dakika|分钟|분|Daqiqa|Мүнөт|Minute|دقيقة|دقیقه|Minute|Minuto|मिनट
+Бо|With|С|İle|和|함께|Bilan|Менен|Mit|مع|با|Avec|Con|के साथ
+Бе|Without|Без|Olmadan|没有|없이|Siz|Сыз|Ohne|بدون|بدون|Sans|Sin|के बिना
+Барои|For|Для|İçin|为了|위하여|Uchun|Үчүн|Für|من أجل|برای|Pour|Para|के लिए
+Аз|From|Из|-den|从|에서|Dan|Дан|Von|من|از|De|De|से
+Болои|On|На|Üstünde|在…上|위에|Ustida|Үстүндө|Auf|على|روی|Sur|Sobre|के ऊपर
+Зери|Under|Под|Altında|在…下|아래에|Ostida|Астында|Unter|تحت|زیر|Sous|Debajo|के नीचे
+Байни|Between|Между|Arasında|之间|사이에|Orasida|Ортосунда|Zwischen|بين|میان|Entre|Entre|के बीच
+Инҷо|Here|Здесь|Burada|这里|여기|Bu yerda|Бул жерде|Hier|هنا|اینجا|Ici|Aquí|यहाँ
+Онҷо|There|Там|Orada|那里|거기|U yerda|Тигил жерде|Dort|هناك|آنجا|Là|Allí|वहाँ
+Бисёр|Many|Много|Çok|很多|많이|Ko‘p|Көп|Viel|كثير|زیاد|Beaucoup|Mucho|बहुत
+Кам|Few|Мало|Az|少|조금|Kam|Аз|Wenig|قليل|کم|Peu|Poco|कम
+Ҳам|Also|Тоже|De|也|도|Ham|Да|Auch|أيضاً|هم|Aussi|También|भी
+Танҳо|Alone|Один|Yalnız|独自|혼자|Yolg‘iz|Жалгыз|Allein|وحيد|تنها|Seul|Solo|अकेला
+Ҳама|All|Все|Hepsi|所有|모두|Hammasi|Баары|Alle|الجميع|همه|Tous|Todos|सब
+Ин|This|Этот|Bu|这个|이것|Bu|Бул|Dieser|هذا|این|Ce|Este|यह
+Он|That|Тот|Şu|那个|저것|U|Тигил|Jener|ذلك|آن|Ce|Aquel|वह
+Писар|Son|Сын|Oğul|儿子|아들|O‘g‘il|Уул|Sohn|ابن|پسر|Fils|Hijo|बेटा
+Духтар|Daughter|Дочь|Kız|女儿|딸|Qiz|Кыз|Tochter|ابنة|دختر|Fille|Hija|बेटी
+Шавҳар|Husband|Муж|Koca|丈夫|남편|Er|Күйөө|Ehemann|زوج|شوهر|Mari|Esposo|पति
+Амак|Uncle|Дядя|Amca|叔叔|삼촌|Amaki|Таяке|Onkel|عم|عمو|Oncle|Tío|चाचा
+Одам|Person|Человек|Kişi|人|사람|Odam|Адам|Person|شخص|آدم|Personne|Persona|व्यक्ति
+Мардум|People|Люди|İnsanlar|人们|사람들|Odamlar|Эл|Leute|ناس|مردم|Gens|Gente|लोग
+Мӯй|Hair|Волосы|Saç|头发|머리카락|Soch|Чач|Haare|شعر|مو|Cheveux|Pelo|बाल
+Дандон|Tooth|Зуб|Diş|牙齿|이|Tish|Тиш|Zahn|سن|دندان|Dent|Diente|दाँत
+Рӯй|Face|Лицо|Yüz|脸|얼굴|Yuz|Бет|Gesicht|وجه|صورت|Visage|Cara|चेहरा
+Дард|Pain|Боль|Ağrı|疼痛|통증|Og‘riq|Оору|Schmerz|ألم|درد|Douleur|Dolor|दर्द
+Дору|Medicine|Лекарство|İlaç|药|약|Dori|Дары|Medikament|دواء|دارو|Médicament|Medicina|दवा
+Хун|Blood|Кровь|Kan|血|피|Qon|Кан|Blut|دم|خون|Sang|Sangre|खून
+Бемор|Sick|Больной|Hasta|生病的|아픈|Kasal|Оорулуу|Krank|مريض|بیمار|Malade|Enfermo|बीमार
+Устухон|Bone|Кость|Kemik|骨头|뼈|Suyak|Сөөк|Knochen|عظم|استخوان|Os|Hueso|हड्डी
+Идора|Office|Офис|Ofis|办公室|사무실|Idora|Кеңсе|Büro|مكتب|دفتر کار|Bureau|Oficina|कार्यालय
+Донишгоҳ|University|Университет|Üniversite|大学|대학교|Universitet|Университет|Universität|جامعة|دانشگاه|Université|Universidad|विश्वविद्यालय
+Китобхона|Library|Библиотека|Kütüphane|图书馆|도서관|Kutubxona|Китепкана|Bibliothek|مكتبة|کتابخانه|Bibliothèque|Biblioteca|पुस्तकालय
+Осорхона|Museum|Музей|Müze|博物馆|박물관|Muzey|Музей|Museum|متحف|موزه|Musée|Museo|संग्रहालय
+Истгоҳ|Station|Станция|İstasyon|车站|정류장|Bekat|Бекет|Haltestelle|محطة|ایستگاه|Station|Estación|स्टेशन
+Суроға|Address|Адрес|Adres|地址|주소|Manzil|Дарек|Adresse|عنوان|آدرس|Adresse|Dirección|पता
+Расм|Picture|Картинка|Resim|图片|그림|Rasm|Сүрөт|Bild|صورة|عکس|Image|Imagen|तस्वीर
+Мусиқӣ|Music|Музыка|Müzik|音乐|음악|Musiqa|Музыка|Musik|موسيقى|موسیقی|Musique|Música|संगीत
+Филм|Movie|Фильм|Film|电影|영화|Film|Тасма|Film|فيلم|فیلم|Film|Película|फ़िल्म
+Суруд|Song|Песня|Şarkı|歌曲|노래|Qo‘shiq|Ыр|Lied|أغنية|آهنگ|Chanson|Canción|गाना
+Буз|Goat|Коза|Keçi|山羊|염소|Echki|Эчки|Ziege|ماعز|بز|Chèvre|Cabra|बकरी
+Гӯсфанд|Sheep|Овца|Koyun|绵羊|양|Qo‘y|Кой|Schaf|خروف|گوسفند|Mouton|Oveja|भेड़
+Мурғ|Chicken|Курица|Tavuk|鸡|닭|Tovuq|Тоок|Huhn|دجاجة|مرغ|Poule|Gallina|मुर्गी
+Гург|Wolf|Волк|Kurt|狼|늑대|Bo‘ri|Карышкыр|Wolf|ذئب|گرگ|Loup|Lobo|भेड़िया
+Рӯбоҳ|Fox|Лиса|Tilki|狐狸|여우|Tulki|Түлкү|Fuchs|ثعلب|روباه|Renard|Zorro|लोमड़ी
+Фил|Elephant|Слон|Fil|大象|코끼리|Fil|Пил|Elefant|فيل|فیل|Éléphant|Elefante|हाथी
+Мор|Snake|Змея|Yılan|蛇|뱀|Ilon|Жылан|Schlange|ثعبان|مار|Serpent|Serpiente|साँप
+Занбӯр|Bee|Пчела|Arı|蜜蜂|벌|Asalari|Аары|Biene|نحلة|زنبور|Abeille|Abeja|मधुमक्खी
+Шӯрбо|Soup|Суп|Çorba|汤|수프|Sho‘rva|Шорпо|Suppe|حساء|سوپ|Soupe|Sopa|सूप
+Салат|Salad|Салат|Salata|沙拉|샐러드|Salat|Салат|Salat|سلطة|سالاد|Salade|Ensalada|सलाद
+Асал|Honey|Мёд|Bal|蜂蜜|꿀|Asal|Бал|Honig|عسل|عسل|Miel|Miel|शहद
+Равған|Oil|Масло|Yağ|油|기름|Yog‘|Май|Öl|زيت|روغن|Huile|Aceite|तेल
+Нонушта|Breakfast|Завтрак|Kahvaltı|早餐|아침 식사|Nonushta|Эртең мененки тамак|Frühstück|فطور|صبحانه|Petit-déjeuner|Desayuno|नाश्ता
+Лимӯ|Lemon|Лимон|Limon|柠檬|레몬|Limon|Лимон|Zitrone|ليمون|لیمو|Citron|Limón|नींबू
+Тарбуз|Watermelon|Арбуз|Karpuz|西瓜|수박|Tarvuz|Дарбыз|Wassermelon|بطيخ|هندوانه|Pastèque|Sandía|तरबूज़
+Харбуза|Melon|Дыня|Kavun|甜瓜|멜론|Qovun|Коон|Melone|شمام|خربزه|Melon|Melón|खरबूज़ा
+Тоза кардан|To clean|Убирать|Temizlemek|打扫|청소하다|Tozalamoq|Тазалоо|Putzen|ينظف|تمیز کردن|Nettoyer|Limpiar|साफ़ करना
+Гузоштан|To put|Класть|Koymak|放|놓다|Qo‘ymoq|Коюу|Legen|يضع|گذاشتن|Mettre|Poner|रखना
+Афтидан|To fall|Падать|Düşmek|摔倒|넘어지다|Yiqilmoq|Кулоо|Fallen|يسقط|افتادن|Tomber|Caer|गिरना
+Оғоз кардан|To start|Начинать|Başlamak|开始|시작하다|Boshlamoq|Баштоо|Anfangen|يبدأ|شروع کردن|Commencer|Empezar|शुरू करना
+Тамом кардан|To finish|Заканчивать|Bitirmek|结束|끝내다|Tugatmoq|Бүтүрүү|Beenden|ينهي|تمام کردن|Terminer|Terminar|ख़त्म करना
+Овардан|To bring|Приносить|Getirmek|带来|가져오다|Olib kelmoq|Алып келүү|Bringen|يحضر|آوردن|Apporter|Traer|लाना
+Ҷустуҷӯ кардан|To search|Искать|Aramak|搜索|검색하다|Qidirmoq|Издөө|Suchen|يبحث|جستجو کردن|Chercher|Buscar|खोजना
+Гум кардан|To lose|Терять|Kaybetmek|丢失|잃다|Yo‘qotmoq|Жоготуу|Verlieren|يفقد|گم کردن|Perdre|Perder|खोना
+Сохтан|To build|Строить|İnşa etmek|建造|짓다|Qurmoq|Куруу|Bauen|يبني|ساختن|Construire|Construir|बनाना
+Фурӯхтан|To sell|Продавать|Satmak|卖|팔다|Sotmoq|Сатуу|Verkaufen|يبيع|فروختن|Vendre|Vender|बेचना
+Пардохтан|To pay|Платить|Ödemek|付款|지불하다|To‘lamoq|Төлөө|Bezahlen|يدفع|پرداختن|Payer|Pagar|भुगतान करना
+Кӯшиш кардан|To try|Пытаться|Denemek|尝试|시도하다|Urinmoq|Аракет кылуу|Versuchen|يحاول|تلاش کردن|Essayer|Intentar|कोशिश करना
+Нарм|Soft|Мягкий|Yumuşak|软|부드러운|Yumshoq|Жумшак|Weich|ناعم|نرم|Doux|Suave|नरम
+Сахт|Hard|Твёрдый|Sert|硬|단단한|Qattiq|Катуу|Hart|صلب|سفت|Dur|Duro|सख़्त
+Тар|Wet|Мокрый|Islak|湿|젖은|Ho‘l|Нымдуу|Nass|مبلل|خیس|Mouillé|Mojado|गीला
+Хушк|Dry|Сухой|Kuru|干|마른|Quruq|Кургак|Trocken|جاف|خشک|Sec|Seco|सूखा
+Гурусна|Hungry|Голодный|Aç|饿|배고픈|Och|Ачка|Hungrig|جائع|گرسنه|Affamé|Hambriento|भूखा
+Ташна|Thirsty|Жаждущий|Susamış|渴|목마른|Chanqagan|Суусаган|Durstig|عطشان|تشنه|Assoiffé|Sediento|प्यासा
+Хаста|Tired|Усталый|Yorgun|累|피곤한|Charchagan|Чарчаган|Müde|متعب|خسته|Fatigué|Cansado|थका हुआ
+Ғамгин|Sad|Грустный|Üzgün|悲伤|슬픈|Xafa|Капа|Traurig|حزين|غمگین|Triste|Triste|उदास
+Хавфнок|Dangerous|Опасный|Tehlikeli|危险|위험한|Xavfli|Коркунучтуу|Gefährlich|خطير|خطرناک|Dangereux|Peligroso|ख़तरनाक
+Ширин|Sweet|Сладкий|Tatlı|甜|단|Shirin|Таттуу|Süß|حلو|شیرین|Sucré|Dulce|मीठा
+Талх|Bitter|Горький|Acı|苦|쓴|Achchiq|Ачуу|Bitter|مر|تلخ|Amer|Amargo|कड़वा
+Шӯр|Salty|Солёный|Tuzlu|咸|짠|Sho‘r|Туздуу|Salzig|مالح|شور|Salé|Salado|नमकीन
+Мақсад|Goal|Цель|Hedef|目标|목표|Maqsad|Максат|Ziel|هدف|هدف|But|Meta|लक्ष्य
+Фикр|Idea|Идея|Fikir|想法|아이디어|G‘oya|Идея|Idee|فكرة|ایده|Idée|Idea|विचार
+Ёрдам|Help|Помощь|Yardım|帮助|도움|Yordam|Жардам|Hilfe|مساعدة|کمک|Aide|Ayuda|मदद
+Хато|Mistake|Ошибка|Hata|错误|실수|Xato|Ката|Fehler|خطأ|اشتباه|Erreur|Error|गलती
+Бозӣ|Game|Игра|Oyun|游戏|게임|O‘yin|Оюн|Spiel|لعبة|بازی|Jeu|Juego|खेल
+Табассум|Smile|Улыбка|Gülümseme|微笑|미소|Tabassum|Жылмаюу|Lächeln|ابتسامة|لبخند|Sourire|Sonrisa|मुस्कान
+Хоб|Sleep|Сон|Uyku|睡眠|잠|Uyqu|Уйку|Schlaf|نوم|خواب|Sommeil|Sueño|नींद
+Интернет|Internet|Интернет|İnternet|互联网|인터넷|Internet|Интернет|Internet|إنترنت|اینترنت|Internet|Internet|इंटरनेट
+Паём|Message|Сообщение|Mesaj|信息|메시지|Xabar|Билдирүү|Nachricht|رسالة|پیام|Message|Mensaje|संदेश
+Ҳамроҳ|Together|Вместе|Birlikte|一起|함께|Birga|Бирге|Zusammen|معاً|با هم|Ensemble|Juntos|साथ
+Ҳатман|Certainly|Обязательно|Mutlaka|一定|반드시|Albatta|Сөзсүз|Unbedingt|بالتأكيد|حتماً|Certainement|Seguro|ज़रूर
+Бурдан|To carry|Нести|Taşımak|搬运|나르다|Ko‘tarmoq|Алып жүрүү|Tragen|يحمل|بردن|Porter|Llevar|ले जाना
+Кашидан|To pull|Тянуть|Çekmek|拉|당기다|Tortmoq|Тартуу|Ziehen|يسحب|کشیدن|Tirer|Jalar|खींचना
+Андохтан|To throw|Бросать|Atmak|扔|던지다|Otmoq|Ыргытуу|Werfen|يرمي|انداختن|Jeter|Lanzar|फेंकना
+Тайёр кардан|To prepare|Готовить|Hazırlamak|准备|준비하다|Tayyorlamoq|Даярдоо|Vorbereiten|يحضّر|آماده کردن|Préparer|Preparar|तैयार करना
+Интихоб кардан|To choose|Выбирать|Seçmek|选择|고르다|Tanlamoq|Тандоо|Wählen|يختار|انتخاب کردن|Choisir|Elegir|चुनना
+Занг задан|To call|Звонить|Aramak|打电话|전화하다|Qo‘ng‘iroq qilmoq|Чалуу|Anrufen|يتصل|زنگ زدن|Appeler|Llamar|फ़ोन करना
+Сабр кардан|To be patient|Терпеть|Sabretmek|忍耐|참다|Sabr qilmoq|Чыдоо|Geduldig sein|يصبر|صبر کردن|Patienter|Tener paciencia|धैर्य रखना
+Тағйир додан|To change|Менять|Değiştirmek|改变|바꾸다|O‘zgartirmoq|Өзгөртүү|Ändern|يغيّر|تغییر دادن|Changer|Cambiar|बदलना
+Ҷамъ кардан|To collect|Собирать|Toplamak|收集|모으다|Yig‘moq|Чогултуу|Sammeln|يجمع|جمع کردن|Collecter|Recoger|इकट्ठा करना
+Ҳисоб кардан|To count|Считать|Saymak|数|세다|Sanamoq|Саноо|Zählen|يعد|شمردن|Compter|Contar|गिनना
+Рондан|To drive|Водить|Sürmek|驾驶|운전하다|Haydamoq|Айдоо|Fahren|يقود|راندن|Conduire|Conducir|चलाना
+Парвоз кардан|To fly|Летать|Uçmak|飞|날다|Uchmoq|Учуу|Fliegen|يطير|پرواز کردن|Voler|Volar|उड़ना
+Дӯхтан|To sew|Шить|Dikmek|缝|바느질하다|Tikmoq|Тигүү|Nähen|يخيط|دوختن|Coudre|Coser|सिलना
+Кишт кардан|To plant|Сажать|Ekmek|种植|심다|Ekmoq|Эгүү|Pflanzen|يزرع|کاشتن|Planter|Plantar|बोना
+Шикастан|To break|Ломать|Kırmak|打破|부수다|Sindirmoq|Сындыруу|Brechen|يكسر|شکستن|Casser|Romper|तोड़ना
+Сӯхтан|To burn|Гореть|Yanmak|燃烧|타다|Yonmoq|Күйүү|Brennen|يحترق|سوختن|Brûler|Quemar|जलना
+Ғалаба кардан|To win|Побеждать|Kazanmak|获胜|이기다|G‘alaba qozonmoq|Жеңүү|Gewinnen|يفوز|پیروز شدن|Gagner|Ganar|जीतना
+Ба хотир овардан|To remember|Помнить|Hatırlamak|记得|기억하다|Eslamoq|Эстөө|Sich erinnern|يتذكر|به یاد آوردن|Se souvenir|Recordar|याद रखना
+Фаромӯш кардан|To forget|Забывать|Unutmak|忘记|잊다|Unutmoq|Унутуу|Vergessen|ينسى|فراموش کردن|Oublier|Olvidar|भूलना
+Қабул кардан|To accept|Принимать|Kabul etmek|接受|받아들이다|Qabul qilmoq|Кабыл алуу|Akzeptieren|يقبل|پذیرفتن|Accepter|Aceptar|स्वीकार करना
+Рад кардан|To refuse|Отказывать|Reddetmek|拒绝|거절하다|Rad etmoq|Баш тартуу|Ablehnen|يرفض|رد کردن|Refuser|Rechazar|मना करना
+Тарсидан|To fear|Бояться|Korkmak|害怕|두려워하다|Qo‘rqmoq|Коркуу|Fürchten|يخاف|ترسیدن|Craindre|Temer|डरना
+Бовар кардан|To believe|Верить|İnanmak|相信|믿다|Ishonmoq|Ишенүү|Glauben|يؤمن|باور کردن|Croire|Creer|विश्वास करना
+Тавонистан|To be able|Мочь|Yapabilmek|能|할 수 있다|Qila olmoq|Алуу|Können|يستطيع|توانستن|Pouvoir|Poder|सकना
+Табақ|Plate|Тарелка|Tabak|盘子|접시|Likopcha|Табак|Teller|صحن|بشقاب|Assiette|Plato|थाली
+Корд|Knife|Нож|Bıçak|刀|칼|Pichoq|Бычак|Messer|سكين|چاقو|Couteau|Cuchillo|चाकू
+Қошуқ|Spoon|Ложка|Kaşık|勺子|숟가락|Qoshiq|Кашык|Löffel|ملعقة|قاشق|Cuillère|Cuchara|चम्मच
+Чангол|Fork|Вилка|Çatal|叉子|포크|Vilka|Вилка|Gabel|شوكة|چنگال|Fourchette|Tenedor|काँटा
+Пиёла|Cup|Чашка|Fincan|杯子|컵|Piyola|Чыныаяк|Tasse|كوب|فنجان|Tasse|Taza|प्याला
+Шиша|Bottle|Бутылка|Şişe|瓶子|병|Shisha|Бөтөлкө|Flasche|زجاجة|بطری|Bouteille|Botella|बोतल
+Сабад|Basket|Корзина|Sepet|篮子|바구니|Savat|Себет|Korb|سلة|سبد|Panier|Cesta|टोकरी
+Чатр|Umbrella|Зонт|Şemsiye|雨伞|우산|Soyabon|Кол чатыр|Regenschirm|مظلة|چتر|Parapluie|Paraguas|छाता
+Айнак|Glasses|Очки|Gözlük|眼镜|안경|Ko‘zoynak|Көз айнек|Brille|نظارات|عینک|Lunettes|Gafas|चश्मा
+Ангушт|Finger|Палец|Parmak|手指|손가락|Barmoq|Бармак|Finger|إصبع|انگشت|Doigt|Dedo|उँगली
+Гардан|Neck|Шея|Boyun|脖子|목|Bo‘yin|Моюн|Hals|رقبة|گردن|Cou|Cuello|गर्दन
+Сина|Chest|Грудь|Göğüs|胸|가슴|Ko‘krak|Көкүрөк|Brust|صدر|سینه|Poitrine|Pecho|छाती
+Пушт|Back|Спина|Sırt|背|등|Orqa|Бел|Rücken|ظهر|پشت|Dos|Espalda|पीठ
+Шикам|Stomach|Живот|Karın|肚子|배|Qorin|Ич|Bauch|بطن|شکم|Ventre|Estómago|पेट
+Зону|Knee|Колено|Diz|膝盖|무릎|Tizza|Тизе|Knie|ركبة|زانو|Genou|Rodilla|घुटना
+Китф|Shoulder|Плечо|Omuz|肩膀|어깨|Yelka|Далы|Schulter|كتف|شانه|Épaule|Hombro|कंधा
+Овоз|Voice|Голос|Ses|声音|목소리|Ovoz|Үн|Stimme|صوت|صدا|Voix|Voz|आवाज़
+Бӯй|Smell|Запах|Koku|气味|냄새|Hid|Жыт|Geruch|رائحة|بو|Odeur|Olor|गंध
+Таъм|Taste|Вкус|Tat|味道|맛|Ta’m|Даам|Geschmack|طعم|طعم|Goût|Sabor|स्वाद
+Ранг|Color|Цвет|Renk|颜色|색|Rang|Түс|Farbe|لون|رنگ|Couleur|Color|रंग
+Шакл|Shape|Форма|Şekil|形状|모양|Shakl|Форма|Form|شكل|شکل|Forme|Forma|आकार
+Андоза|Size|Размер|Beden|尺寸|크기|O‘lcham|Өлчөм|Größe|حجم|اندازه|Taille|Tamaño|नाप
+Нарх|Price|Цена|Fiyat|价格|가격|Narx|Баа|Preis|سعر|قیمت|Prix|Precio|कीमत
+Бахт|Luck|Удача|Şans|运气|행운|Omad|Бак|Glück|حظ|شانس|Chance|Suerte|क़िस्मत
+Тӯҳфа|Gift|Подарок|Hediye|礼物|선물|Sovg‘a|Белек|Geschenk|هدية|هدیه|Cadeau|Regalo|तोहफ़ा
+Мактуб|Letter|Письмо|Mektup|信|편지|Xat|Кат|Brief|رسالة بريدية|نامه|Lettre|Carta|चिट्ठी
+Рақам|Number|Номер|Numara|号码|번호|Raqam|Номер|Nummer|رقم|شماره|Numéro|Número|नंबर
+Қонун|Law|Закон|Yasa|法律|법|Qonun|Мыйзам|Gesetz|قانون|قانون|Loi|Ley|क़ानून
+Нақша|Plan|План|Plan|计划|계획|Reja|План|Plan|خطة|برنامه|Plan|Plan|योजना
+Мағз|Brain|Мозг|Beyin|大脑|뇌|Miya|Мээ|Gehirn|دماغ|مغز|Cerveau|Cerebro|दिमाग़
+Васеъ|Wide|Широкий|Geniş|宽|넓은|Keng|Кең|Breit|واسع|پهن|Large|Ancho|चौड़ा
+Танг|Narrow|Узкий|Dar|窄|좁은|Tor|Тар|Eng|ضيق|تنگ|Étroit|Estrecho|तंग
+Чуқур|Deep|Глубокий|Derin|深|깊은|Chuqur|Терең|Tief|عميق|عمیق|Profond|Profundo|गहरा
+Ғафс|Thick|Толстый|Kalın|厚|두꺼운|Qalin|Жоон|Dick|سميك|ضخیم|Épais|Grueso|मोटा
+Борик|Thin|Тонкий|İnce|薄|얇은|Ingichka|Ичке|Dünn|رقيق|باریک|Mince|Delgado|पतला
+Бой|Rich|Богатый|Zengin|富有|부유한|Boy|Бай|Reich|غني|ثروتمند|Riche|Rico|अमीर
+Камбағал|Poor|Бедный|Fakir|贫穷|가난한|Kambag‘al|Кедей|Arm|فقير|فقیر|Pauvre|Pobre|ग़रीब
+Қавӣ|Strong|Сильный|Güçlü|强|강한|Kuchli|Күчтүү|Stark|قوي|قوی|Fort|Fuerte|मज़बूत
+Заиф|Weak|Слабый|Zayıf|弱|약한|Zaif|Алсыз|Schwach|ضعيف|ضعیف|Faible|Débil|कमज़ोर
+Шод|Glad|Радостный|Sevinçli|高兴|기쁜|Quvnoq|Кубанычтуу|Froh|مسرور|شاد|Joyeux|Alegre|प्रसन्न
+Ҷиддӣ|Serious|Серьёзный|Ciddi|认真|진지한|Jiddiy|Олуттуу|Ernst|جاد|جدی|Sérieux|Serio|गंभीर
+Меҳрубон|Kind|Добрый|Nazik|善良|친절한|Mehribon|Боорукер|Freundlich|لطيف|مهربان|Gentil|Amable|दयालु
+Равшан|Bright|Светлый|Aydınlık|明亮|밝은|Yorqin|Жарык|Hell|مشرق|روشن|Clair|Brillante|उजला
+Торик|Dark|Тёмный|Karanlık|黑暗|어두운|Qorong‘i|Караңгы|Dunkel|مظلم|تاریک|Sombre|Oscuro|अँधेरा
+Ором|Calm|Спокойный|Sakin|平静|차분한|Tinch|Тынч|Ruhig|هادئ|آرام|Calme|Tranquilo|शांत
+Банд|Busy|Занятой|Meşgul|忙|바쁜|Band|Бош эмес|Beschäftigt|مشغول|مشغول|Occupé|Ocupado|व्यस्त
+Ҳамшира|Nurse|Медсестра|Hemşire|护士|간호사|Hamshira|Медайым|Krankenschwester|ممرضة|پرستار|Infirmière|Enfermera|नर्स
+Вакил|Lawyer|Адвокат|Avukat|律师|변호사|Advokat|Адвокат|Anwalt|محامي|وکیل|Avocat|Abogado|वकील
+Хабарнигор|Journalist|Журналист|Gazeteci|记者|기자|Jurnalist|Журналист|Journalist|صحفي|خبرنگار|Journaliste|Periodista|पत्रकार
+Рассом|Painter|Художник|Ressam|画家|화가|Rassom|Сүрөтчү|Maler|رسام|نقاش|Peintre|Pintor|चित्रकार
+Сароянда|Singer|Певец|Şarkıcı|歌手|가수|Qo‘shiqchi|Ырчы|Sänger|مغني|خواننده|Chanteur|Cantante|गायक
+Деҳқон|Farmer|Фермер|Çiftçi|农民|농부|Dehqon|Дыйкан|Bauer|مزارع|کشاورز|Agriculteur|Agricultor|किसान
+Бинокор|Builder|Строитель|İnşaatçı|建筑工人|건설 노동자|Quruvchi|Куруучу|Bauarbeiter|بنّاء|سازنده|Maçon|Constructor|राजमिस्त्री
+Сайёҳ|Tourist|Турист|Turist|游客|관광객|Sayyoh|Турист|Tourist|سائح|گردشگر|Touriste|Turista|पर्यटक
+Директор|Director|Директор|Müdür|主任|사장|Direktor|Директор|Direktor|مدير|مدیر|Directeur|Director|निदेशक
+Варзишгар|Athlete|Спортсмен|Sporcu|运动员|운동선수|Sportchi|Спортчу|Sportler|رياضي|ورزشکار|Sportif|Deportista|खिलाड़ी
+Баҳор|Spring|Весна|İlkbahar|春天|봄|Bahor|Жаз|Frühling|ربيع|بهار|Printemps|Primavera|वसंत
+Тобистон|Summer|Лето|Yaz|夏天|여름|Yoz|Жай|Sommer|صيف|تابستان|Été|Verano|गर्मी
+Тирамоҳ|Autumn|Осень|Sonbahar|秋天|가을|Kuz|Күз|Herbst|خريف|پاییز|Automne|Otoño|पतझड़
+Зимистон|Winter|Зима|Kış|冬天|겨울|Qish|Кыш|Winter|شتاء|زمستان|Hiver|Invierno|सर्दी
+Туман|Fog|Туман|Sis|雾|안개|Tuman|Туман|Nebel|ضباب|مه|Brouillard|Niebla|कोहरा
+Ях|Ice|Лёд|Buz|冰|얼음|Muz|Муз|Eis|جليد|یخ|Glace|Hielo|बर्फ़
+Чашма|Spring|Родник|Pınar|泉水|샘|Buloq|Булак|Quelle|ينبوع|چشمه|Source|Manantial|झरना
+Рег|Sand|Песок|Kum|沙子|모래|Qum|Кум|Sand|رمل|ماسه|Sable|Arena|रेत
+Ситора|Star|Звезда|Yıldız|星星|별|Yulduz|Жылдыз|Stern|نجمة|ستاره|Étoile|Estrella|तारा
+Хок|Soil|Почва|Toprak|土壤|흙|Tuproq|Топурак|Erde|تربة|خاک|Sol|Suelo|मिट्टी
+Шояд|Maybe|Может быть|Belki|也许|아마도|Ehtimol|Балким|Vielleicht|ربما|شاید|Peut-être|Quizás|शायद
+Албатта|Of course|Конечно|Tabii|当然|물론|Albatta|Албетте|Natürlich|بالطبع|البته|Bien sûr|Claro|बिल्कुल
+Боз|Again|Снова|Tekrar|再|다시|Yana|Кайра|Wieder|مرة أخرى|دوباره|Encore|Otra vez|फिर से
+Ҳанӯз|Still|Ещё|Hâlâ|仍然|아직|Hali|Дагы|Noch|لا يزال|هنوز|Encore|Todavía|अभी भी
+Қариб|Almost|Почти|Neredeyse|几乎|거의|Deyarli|Дээрлик|Fast|تقريباً|تقریباً|Presque|Casi|लगभग
+Хеле|Very|Очень|Çok|非常|매우|Juda|Абдан|Sehr|جداً|خیلی|Très|Muy|बहुत
+Ҳатто|Even|Даже|Hatta|甚至|심지어|Hatto|Атүгүл|Sogar|حتى|حتی|Même|Incluso|यहाँ तक कि
+Бояд|Must|Должен|Zorunda|必须|해야 한다|Kerak|Керек|Müssen|يجب|باید|Devoir|Deber|चाहिए
+Мумкин|Possible|Возможно|Mümkün|可能|가능한|Mumkin|Мүмкүн|Möglich|ممكن|ممکن|Possible|Posible|संभव
+Бештар|More|Больше|Daha fazla|更多|더 많이|Ko‘proq|Көбүрөөк|Mehr|أكثر|بیشتر|Plus|Más|ज़्यादा
+Январ|January|Январь|Ocak|一月|1월|Yanvar|Январь|Januar|يناير|ژانویه|Janvier|Enero|जनवरी
+Феврал|February|Февраль|Şubat|二月|2월|Fevral|Февраль|Februar|فبراير|فوریه|Février|Febrero|फ़रवरी
+Март|March|Март|Mart|三月|3월|Mart|Март|März|مارس|مارس|Mars|Marzo|मार्च
+Апрел|April|Апрель|Nisan|四月|4월|Aprel|Апрель|April|أبريل|آوریل|Avril|Abril|अप्रैल
+Май|May|Май|Mayıs|五月|5월|May|Май|Mai|مايو|مه|Mai|Mayo|मई
+Июн|June|Июнь|Haziran|六月|6월|Iyun|Июнь|Juni|يونيو|ژوئن|Juin|Junio|जून
+Июл|July|Июль|Temmuz|七月|7월|Iyul|Июль|Juli|يوليو|ژوئیه|Juillet|Julio|जुलाई
+Август|August|Август|Ağustos|八月|8월|Avgust|Август|August|أغسطس|اوت|Août|Agosto|अगस्त
+Сентябр|September|Сентябрь|Eylül|九月|9월|Sentabr|Сентябрь|September|سبتمبر|سپتامبر|Septembre|Septiembre|सितंबर
+Октябр|October|Октябрь|Ekim|十月|10월|Oktabr|Октябрь|Oktober|أكتوبر|اکتبر|Octobre|Octubre|अक्टूबर
+Ноябр|November|Ноябрь|Kasım|十一月|11월|Noyabr|Ноябрь|November|نوفمبر|نوامبر|Novembre|Noviembre|नवंबर
+Декабр|December|Декабрь|Aralık|十二月|12월|Dekabr|Декабрь|Dezember|ديسمبر|دسامبر|Décembre|Diciembre|दिसंबर
+Ёздаҳ|Eleven|Одиннадцать|On bir|十一|열하나|O‘n bir|Он бир|Elf|أحد عشر|یازده|Onze|Once|ग्यारह
+Дувоздаҳ|Twelve|Двенадцать|On iki|十二|열둘|O‘n ikki|Он эки|Zwölf|اثنا عشر|دوازده|Douze|Doce|बारह
+Сенздаҳ|Thirteen|Тринадцать|On üç|十三|열셋|O‘n uch|Он үч|Dreizehn|ثلاثة عشر|سیزده|Treize|Trece|तेरह
+Чордаҳ|Fourteen|Четырнадцать|On dört|十四|열넷|O‘n to‘rt|Он төрт|Vierzehn|أربعة عشر|چهارده|Quatorze|Catorce|चौदह
+Понздаҳ|Fifteen|Пятнадцать|On beş|十五|열다섯|O‘n besh|Он беш|Fünfzehn|خمسة عشر|پانزده|Quinze|Quince|पंद्रह
+Шонздаҳ|Sixteen|Шестнадцать|On altı|十六|열여섯|O‘n olti|Он алты|Sechzehn|ستة عشر|شانزده|Seize|Dieciséis|सोलह
+Ҳабдаҳ|Seventeen|Семнадцать|On yedi|十七|열일곱|O‘n yetti|Он жети|Siebzehn|سبعة عشر|هفده|Dix-sept|Diecisiete|सत्रह
+Ҳаждаҳ|Eighteen|Восемнадцать|On sekiz|十八|열여덟|O‘n sakkiz|Он сегиз|Achtzehn|ثمانية عشر|هجده|Dix-huit|Dieciocho|अठारह
+Нуздаҳ|Nineteen|Девятнадцать|On dokuz|十九|열아홉|O‘n to‘qqiz|Он тогуз|Neunzehn|تسعة عشر|نوزده|Dix-neuf|Diecinueve|उन्नीस
+Чил|Forty|Сорок|Kırk|四十|마흔|Qirq|Кырк|Vierzig|أربعون|چهل|Quarante|Cuarenta|चालीस
+Шаст|Sixty|Шестьдесят|Altmış|六十|예순|Oltmish|Алтымыш|Sechzig|ستون|شصت|Soixante|Sesenta|साठ
+Ҳафтод|Seventy|Семьдесят|Yetmiş|七十|일흔|Yetmish|Жетимиш|Siebzig|سبعون|هفتاد|Soixante-dix|Setenta|सत्तर
+Ҳаштод|Eighty|Восемьдесят|Seksen|八十|여든|Sakson|Сексен|Achtzig|ثمانون|هشتاد|Quatre-vingts|Ochenta|अस्सी
+Навад|Ninety|Девяносто|Doksan|九十|아흔|To‘qson|Токсон|Neunzig|تسعون|نود|Quatre-vingt-dix|Noventa|नब्बे
+Харид|Purchase|Покупка|Satın alma|购买|구매|Xarid|Сатып алуу|Kauf|شراء|خرید|Achat|Compra|ख़रीदारी
+Тахфиф|Discount|Скидка|İndirim|折扣|할인|Chegirma|Арзандатуу|Rabatt|خصم|تخفیف|Réduction|Descuento|छूट
+Қарз|Debt|Долг|Borç|债务|빚|Qarz|Карыз|Schuld|دين|بدهی|Dette|Deuda|कर्ज़
+Музд|Salary|Зарплата|Maaş|工资|월급|Maosh|Маяна|Gehalt|راتب|حقوق|Salaire|Salario|वेतन
+Андоз|Tax|Налог|Vergi|税|세금|Soliq|Салык|Steuer|ضريبة|مالیات|Impôt|Impuesto|कर
+Нақд|Cash|Наличные|Nakit|现金|현금|Naqd pul|Накта акча|Bargeld|نقد|نقد|Espèces|Efectivo|नकद
+Корт|Card|Карта|Kart|卡|카드|Karta|Карта|Karte|بطاقة|کارت|Carte|Tarjeta|कार्ड
+Чек|Receipt|Чек|Fiş|收据|영수증|Chek|Чек|Quittung|إيصال|رسید|Reçu|Recibo|रसीद
+Таксӣ|Taxi|Такси|Taksi|出租车|택시|Taksi|Такси|Taxi|تاكسي|تاکسی|Taxi|Taxi|टैक्सी
+Метро|Metro|Метро|Metro|地铁|지하철|Metro|Метро|U-Bahn|مترو|مترو|Métro|Metro|मेट्रो
+Ҳавопаймо|Airplane|Самолёт|Uçak|飞机|비행기|Samolyot|Учак|Flugzeug|طائرة|هواپیما|Avion|Avión|हवाई जहाज़
+Киштӣ|Ship|Корабль|Gemi|船|배|Kema|Кеме|Schiff|سفينة|کشتی|Navire|Barco|जहाज़
+Дучарха|Bicycle|Велосипед|Bisiklet|自行车|자전거|Velosiped|Велосипед|Fahrrad|دراجة|دوچرخه|Vélo|Bicicleta|साइकिल
+Мотосикл|Motorcycle|Мотоцикл|Motosiklet|摩托车|오토바이|Mototsikl|Мотоцикл|Motorrad|دراجة نارية|موتورسیکلت|Moto|Moto|मोटरसाइकिल
+Имтиҳон|Exam|Экзамен|Sınav|考试|시험|Imtihon|Экзамен|Prüfung|امتحان|امتحان|Examen|Examen|परीक्षा
+Синф|Class|Класс|Sınıf|班级|반|Sinf|Класс|Klasse|صف|کلاس|Classe|Clase|कक्षा
+Хонанда|Pupil|Ученик|Öğrenci|学生|학생|O‘quvchi|Окуучу|Schüler|تلميذ|دانش‌آموز|Élève|Alumno|विद्यार्थी
+Тахта|Board|Доска|Tahta|黑板|칠판|Doska|Такта|Tafel|سبورة|تخته|Tableau|Pizarra|ब्लैकबोर्ड
+Луғат|Dictionary|Словарь|Sözlük|词典|사전|Lug‘at|Сөздүк|Wörterbuch|قاموس|واژه‌نامه|Dictionnaire|Diccionario|शब्दकोश
+Ҷумла|Sentence|Предложение|Cümle|句子|문장|Gap|Сүйлөм|Satz|جملة|جمله|Phrase|Oración|वाक्य
+Ҳарф|Letter|Буква|Harf|字母|글자|Harf|Тамга|Buchstabe|حرف|حرف|Lettre|Letra|अक्षर
+Риёзӣ|Mathematics|Математика|Matematik|数学|수학|Matematika|Математика|Mathematik|رياضيات|ریاضی|Mathématiques|Matemáticas|गणित
+Таърих|History|История|Tarih|历史|역사|Tarix|Тарых|Geschichte|تاريخ|تاریخ|Histoire|Historia|इतिहास
+Ҷуғрофия|Geography|География|Coğrafya|地理|지리|Geografiya|География|Geographie|جغرافيا|جغرافیا|Géographie|Geografía|भूगोल
+Хурсандӣ|Joy|Радость|Sevinç|喜悦|기쁨|Quvonch|Кубаныч|Freude|فرح|شادی|Joie|Alegría|ख़ुशी
+Тарс|Fear|Страх|Korku|恐惧|두려움|Qo‘rquv|Коркунуч|Angst|خوف|ترس|Peur|Miedo|डर
+Ғазаб|Anger|Гнев|Öfke|愤怒|분노|G‘azab|Ачуу|Wut|غضب|خشم|Colère|Ira|गुस्सा
+Умед|Hope|Надежда|Umut|希望|희망|Umid|Үмүт|Hoffnung|أمل|امید|Espoir|Esperanza|उम्मीद
+Эҳтиром|Respect|Уважение|Saygı|尊重|존경|Hurmat|Урмат|Respekt|احترام|احترام|Respect|Respeto|सम्मान
+Сулҳ|Peace|Мир|Barış|和平|평화|Tinchlik|Тынчтык|Frieden|سلام|صلح|Paix|Paz|शांति
+Ҷанг|War|Война|Savaş|战争|전쟁|Urush|Согуш|Krieg|حرب|جنگ|Guerre|Guerra|युद्ध
+Озодӣ|Freedom|Свобода|Özgürlük|自由|자유|Erkinlik|Эркиндик|Freiheit|حرية|آزادی|Liberté|Libertad|आज़ादी
+Адолат|Justice|Справедливость|Adalet|正义|정의|Adolat|Адилеттүүлүк|Gerechtigkeit|عدالة|عدالت|Justice|Justicia|न्याय
+Дӯстӣ|Friendship|Дружба|Arkadaşlık|友谊|우정|Do‘stlik|Достук|Freundschaft|صداقة|دوستی|Amitié|Amistad|दोस्ती
+Телевизор|Television|Телевизор|Televizyon|电视|텔레비전|Televizor|Телевизор|Fernseher|تلفاز|تلویزیون|Télévision|Televisión|टीवी
+Яхдон|Refrigerator|Холодильник|Buzdolabı|冰箱|냉장고|Muzlatgich|Муздаткыч|Kühlschrank|ثلاجة|یخچال|Réfrigérateur|Refrigerador|फ़्रिज
+Ҷевон|Cupboard|Шкаф|Dolap|柜子|장롱|Shkaf|Шкаф|Schrank|خزانة|کمد|Armoire|Armario|अलमारी
+Парда|Curtain|Занавеска|Perde|窗帘|커튼|Parda|Парда|Vorhang|ستارة|پرده|Rideau|Cortina|पर्दा
+Гилем|Carpet|Ковёр|Halı|地毯|카펫|Gilam|Килем|Teppich|سجادة|فرش|Tapis|Alfombra|क़ालीन
+Болиш|Pillow|Подушка|Yastık|枕头|베개|Yostiq|Жаздык|Kissen|وسادة|بالش|Oreiller|Almohada|तकिया
+Кӯрпа|Blanket|Одеяло|Battaniye|毯子|담요|Ko‘rpa|Жууркан|Decke|بطانية|پتو|Couverture|Manta|कंबल
+Дастмол|Towel|Полотенце|Havlu|毛巾|수건|Sochiq|Сүлгү|Handtuch|منشفة|حوله|Serviette|Toalla|तौलिया
+Собун|Soap|Мыло|Sabun|肥皂|비누|Sovun|Самын|Seife|صابون|صابون|Savon|Jabón|साबुन
+Бом|Roof|Крыша|Çatı|屋顶|지붕|Tom|Чатыр|Dach|سقف|بام|Toit|Techo|छत
+Ҷашн гирифтан|To celebrate|Праздновать|Kutlamak|庆祝|기념하다|Nishonlamoq|Майрамдоо|Feiern|يحتفل|جشن گرفتن|Célébrer|Celebrar|मनाना
+Табрик кардан|To congratulate|Поздравлять|Tebrik etmek|祝贺|축하하다|Tabriklamoq|Куттуктоо|Gratulieren|يهنئ|تبریک گفتن|Féliciter|Felicitar|बधाई देना
+Сайр кардан|To stroll|Гулять|Gezmek|散步|산책하다|Sayr qilmoq|Сейилдөө|Spazieren|يتنزه|گردش کردن|Se promener|Pasear|टहलना
+Нигоҳ доштан|To keep|Хранить|Saklamak|保存|보관하다|Saqlamoq|Сактоо|Aufbewahren|يحتفظ|نگه داشتن|Garder|Guardar|रखना
+Сафар кардан|To travel|Путешествовать|Seyahat etmek|旅行|여행하다|Sayohat qilmoq|Саякаттоо|Reisen|يسافر|سفر کردن|Voyager|Viajar|यात्रा करना
+Қарз гирифтан|To borrow|Занимать|Ödünç almak|借|빌리다|Qarz olmoq|Карызга алуу|Leihen|يستعير|قرض گرفتن|Emprunter|Pedir prestado|उधार लेना
+Тарҷума кардан|To translate|Переводить|Çevirmek|翻译|번역하다|Tarjima qilmoq|Которуу|Übersetzen|يترجم|ترجمه کردن|Traduire|Traducir|अनुवाद करना
+Такрор кардан|To repeat|Повторять|Tekrarlamak|重复|반복하다|Takrorlamoq|Кайталоо|Wiederholen|يكرر|تکرار کردن|Répéter|Repetir|दोहराना
+Шинос кардан|To introduce|Знакомить|Tanıştırmak|介绍|소개하다|Tanishtirmoq|Тааныштыруу|Vorstellen|يعرّف|معرفی کردن|Présenter|Presentar|परिचय कराना
+Баромадан|To go up|Подниматься|Yukarı çıkmak|上去|올라가다|Chiqmoq|Чыгуу|Hinaufgehen|يصعد|بالا رفتن|Monter|Subir|ऊपर जाना
+Фаромадан|To go down|Спускаться|Aşağı inmek|下去|내려가다|Tushmoq|Түшүү|Hinuntergehen|ينزل|پایین آمدن|Descendre|Bajar|नीचे जाना
+Бедор шудан|To wake up|Просыпаться|Uyanmak|醒来|깨다|Uyg‘onmoq|Ойгонуу|Aufwachen|يستيقظ|بیدار شدن|Se réveiller|Despertarse|जागना
+Либос пӯшидан|To get dressed|Одеваться|Giyinmek|穿衣服|옷을 입다|Kiyinmoq|Кийинүү|Sich anziehen|يرتدي|لباس پوشیدن|S’habiller|Vestirse|कपड़े पहनना
+Тамошо кардан|To watch|Смотреть|İzlemek|观看|시청하다|Tomosha qilmoq|Тамаша кылуу|Zuschauen|يشاهد|تماشا کردن|Regarder|Mirar|देखना
+Сарф кардан|To spend|Тратить|Harcamak|花费|쓰다|Sarflamoq|Короо|Ausgeben|ينفق|خرج کردن|Dépenser|Gastar|ख़र्च करना
+Пас додан|To return|Возвращать|İade etmek|归还|돌려주다|Qaytarmoq|Кайтаруу|Zurückgeben|يعيد|پس دادن|Rendre|Devolver|लौटाना
+Аҷиб|Strange|Странный|Garip|奇怪|이상한|G‘alati|Кызык|Seltsam|غريب|عجیب|Étrange|Extraño|अजीब
+Ҷолиб|Interesting|Интересный|İlginç|有趣|흥미로운|Qiziqarli|Кызыктуу|Interessant|مثير|جالب|Intéressant|Interesante|दिलचस्प
+Хушбахт|Lucky|Счастливый|Şanslı|幸运|운이 좋은|Baxtli|Бактылуу|Glücklich|محظوظ|خوشبخت|Chanceux|Afortunado|भाग्यशाली
+Тайёр|Ready|Готовый|Hazır|准备好|준비된|Tayyor|Даяр|Bereit|جاهز|آماده|Prêt|Listo|तैयार
+Озод|Free|Свободный|Özgür|自由|자유로운|Erkin|Эркин|Frei|حر|آزاد|Libre|Libre|आज़ाद
+Ҳақиқӣ|Real|Настоящий|Gerçek|真实|진짜|Haqiqiy|Чыныгы|Echt|حقيقي|واقعی|Réel|Real|असली
+Нодир|Rare|Редкий|Nadir|稀有|드문|Nodir|Сейрек|Selten|نادر|نادر|Rare|Raro|दुर्लभ
+Оддӣ|Simple|Простой|Basit|简单|간단한|Oddiy|Жөнөкөй|Einfach|بسيط|ساده|Simple|Sencillo|सरल
+Мураккаб|Complicated|Сложный|Karmaşık|复杂|복잡한|Murakkab|Татаал|Kompliziert|معقد|پیچیده|Compliqué|Complicado|जटिल
+Беҳтар|Better|Лучше|Daha iyi|更好|더 나은|Yaxshiroq|Жакшыраак|Besser|أفضل|بهتر|Mieux|Mejor|बेहतर
+Ногаҳон|Suddenly|Вдруг|Birden|突然|갑자기|Birdan|Капыстан|Plötzlich|فجأة|ناگهان|Soudain|De repente|अचानक
+Фавран|Immediately|Немедленно|Hemen|立即|즉시|Darhol|Дароо|Sofort|فوراً|فوراً|Immédiatement|Inmediatamente|तुरंत
+Одатан|Usually|Обычно|Genellikle|通常|보통|Odatda|Адатта|Normalerweise|عادةً|معمولاً|Habituellement|Normalmente|आमतौर पर
+Бозу|Arm|Рука|Kol|手臂|팔|Qo‘l|Кол|Arm|ذراع|بازو|Bras|Brazo|बाँह
+Лаб|Lip|Губа|Dudak|嘴唇|입술|Lab|Эрин|Lippe|شفة|لب|Lèvre|Labio|होंठ
+Тана|Trunk|Туловище|Gövde|躯干|몸통|Tana|Дене|Rumpf|جذع|تنه|Tronc|Tronco|धड़
+Ангушти по|Toe|Палец ноги|Ayak parmağı|脚趾|발가락|Oyoq barmog‘i|Бут бармак|Zeh|إصبع القدم|انگشت پا|Orteil|Dedo del pie|पैर की उँगली
+Кал|Bald|Лысый|Kel|秃头|대머리의|Kal|Таз|Kahl|أصلع|کچل|Chauve|Calvo|गंजा
+Бомаза|Tasty|Вкусный|Lezzetli|美味|맛있는|Mazali|Даамдуу|Lecker|لذيذ|خوشمزه|Délicieux|Sabroso|स्वादिष्ट
+Гуворо|Pleasant|Приятный|Hoş|愉快|기분 좋은|Yoqimli|Жагымдуу|Angenehm|لطيف|دلپذیر|Agréable|Agradable|सुखद
+Қадбаланд|Tall|Высокий|Uzun boylu|高个子|키가 큰|Novcha|Узун бойлуу|Groß|طويل القامة|قدبلند|Grand|Alto|लंबा
+Хушрӯй|Handsome|Красивый|Yakışıklı|英俊|잘생긴|Xushro‘y|Келбеттүү|Gutaussehend|وسيم|خوش‌قیافه|Beau|Guapo|आकर्षक
+Тухмшакл|Oval|Овальный|Oval|椭圆形|타원형|Oval|Сүйрү|Oval|بيضاوي|بیضی|Ovale|Ovalado|अंडाकार
+Хонум|Lady|Дама|Hanım|女士|숙녀|Xonim|Айым|Dame|سيدة|بانو|Dame|Señora|महिला
+Ҳамсинфон|Classmate|Одноклассник|Sınıf arkadaşı|同学|반 친구|Sinfdosh|Классташ|Klassenkamerad|زميل الصف|همکلاسی|Camarade de classe|Compañero de clase|सहपाठी
+Тоқӣ|Skullcap|Тюбетейка|Takke|小圆帽|두건 모자|Do‘ppi|Тебетей|Kappe|طاقية|کلاه تاجیکی|Calotte|Gorro|गोल टोपी
+Кепка|Cap|Кепка|Kasket|鸭舌帽|야구 모자|Kepka|Кепка|Mütze|قبعة|کلاه کپ|Casquette|Gorra|कैप
+Куртаи занона|Dress|Платье|Elbise|连衣裙|원피스|Ko‘ylak|Көйнөк|Kleid|فستان|لباس زنانه|Robe|Vestido|पोशाक
+Блуза|Blouse|Блузка|Bluz|女衬衫|블라우스|Bluzka|Блузка|Bluse|بلوزة|بلوز|Chemisier|Blusa|ब्लाउज़
+Домана|Skirt|Юбка|Etek|裙子|치마|Yubka|Юбка|Rock|تنورة|دامن|Jupe|Falda|स्कर्ट
+Свитер|Sweater|Свитер|Kazak|毛衣|스웨터|Sviter|Свитер|Pullover|سترة صوفية|ژاکت بافتنی|Pull|Suéter|स्वेटर
+Костюм|Suit|Костюм|Takım elbise|西装|정장|Kostyum|Костюм|Anzug|بدلة|کت و شلوار|Costume|Traje|सूट
+Палто|Coat|Пальто|Palto|大衣|코트|Palto|Пальто|Mantel|معطف|پالتو|Manteau|Abrigo|कोट
+Плащ|Raincoat|Плащ|Yağmurluk|雨衣|우비|Plash|Плащ|Regenmantel|معطف المطر|بارانی|Imperméable|Impermeable|रेनकोट
+Пижама|Pajamas|Пижама|Pijama|睡衣|잠옷|Pijama|Пижама|Schlafanzug|بيجامة|پیژامه|Pyjama|Pijama|पजामा
+Дастпӯшак|Gloves|Перчатки|Eldiven|手套|장갑|Qo‘lqop|Мээлей|Handschuhe|قفازات|دستکش|Gants|Guantes|दस्ताने
+Пешбанд|Apron|Фартук|Önlük|围裙|앞치마|Fartuk|Алжапкыч|Schürze|مريلة|پیش‌بند|Tablier|Delantal|एप्रन
+Рӯймолча|Handkerchief|Носовой платок|Mendil|手帕|손수건|Ro‘molcha|Жоолук|Taschentuch|منديل|دستمال|Mouchoir|Pañuelo|रूमाल
+Камарбанд|Belt|Ремень|Kemer|腰带|벨트|Kamar|Курчоо|Gürtel|حزام|کمربند|Ceinture|Cinturón|बेल्ट
+Соати даст|Wristwatch|Наручные часы|Kol saati|手表|손목시계|Qo‘l soati|Кол саат|Armbanduhr|ساعة يد|ساعت مچی|Montre|Reloj de pulsera|कलाई घड़ी
+Ҷуроб|Socks|Носки|Çorap|袜子|양말|Paypoq|Байпак|Socken|جوارب|جوراب|Chaussettes|Calcetines|मोज़े
+Мӯза|Boots|Сапоги|Çizme|靴子|부츠|Etik|Өтүк|Stiefel|حذاء طويل|چکمه|Bottes|Botas|बूट
+Шиппак|Slippers|Тапочки|Terlik|拖鞋|슬리퍼|Shippak|Тапочка|Hausschuhe|خف|دمپایی|Pantoufles|Zapatillas|चप्पल
+Галстук|Tie|Галстук|Kravat|领带|넥타이|Galstuk|Галстук|Krawatte|ربطة عنق|کراوات|Cravate|Corbata|टाई
+Футболка|T-shirt|Футболка|Tişört|T恤|티셔츠|Futbolka|Футболка|T-Shirt|تي شيرت|تی‌شرت|T-shirt|Camiseta|टी-शर्ट
+Комбинезон|Overalls|Комбинезон|Tulum|连体工作服|작업복|Kombinezon|Комбинезон|Overall|بذلة عمل|لباس کار|Combinaison|Mono|ओवरऑल
+Либоси мактабӣ|School uniform|Школьная форма|Okul üniforması|校服|교복|Maktab formasi|Мектеп формасы|Schuluniform|زي مدرسي|لباس مدرسه|Uniforme scolaire|Uniforme escolar|स्कूल की वर्दी
+Дарзмол кардан|To iron|Гладить|Ütülemek|熨烫|다림질하다|Dazmollamoq|Үтүктөө|Bügeln|يكوي|اتو کردن|Repasser|Planchar|इस्त्री करना
+Бастан|To tie|Завязывать|Bağlamak|系|묶다|Bog‘lamoq|Байлоо|Binden|يربط|بستن|Attacher|Atar|बाँधना
+Либосро баровардан|To take off|Снимать|Çıkarmak|脱下|벗다|Yechmoq|Чечүү|Ausziehen|يخلع|درآوردن|Enlever|Quitarse|उतारना
+Андоза кардан|To try on|Примерять|Denemek|试穿|입어 보다|Kiyib ko‘rmoq|Кийип көрүү|Anprobieren|يجرب|پرو کردن|Essayer|Probarse|पहनकर देखना
+Пок кардан|To wipe|Вытирать|Silmek|擦|닦다|Artmoq|Сүртүү|Abwischen|يمسح|پاک کردن|Essuyer|Limpiar|पोंछना
+Чотка кардан|To brush|Чистить щёткой|Fırçalamak|刷|솔질하다|Cho‘tkalamoq|Щётка менен тазалоо|Bürsten|يفرش|برس زدن|Brosser|Cepillar|ब्रश करना
+Таом|Meal|Блюдо|Yemek|饭菜|식사|Taom|Тамак|Mahlzeit|وجبة|غذا|Repas|Comida|खाना
+Мураббо|Jam|Варенье|Reçel|果酱|잼|Murabbo|Кыям|Marmelade|مربى|مربا|Confiture|Mermelada|जैम
+Конфет|Candy|Конфета|Şeker|糖果|사탕|Konfet|Таттуу|Bonbon|حلوى|آب‌نبات|Bonbon|Caramelo|टॉफ़ी
+Печенье|Biscuit|Печенье|Bisküvi|饼干|과자|Pechene|Печенье|Keks|بسكويت|بیسکویت|Biscuit|Galleta|बिस्कुट
+Торт|Cake|Торт|Pasta|蛋糕|케이크|Tort|Торт|Kuchen|كعكة|کیک|Gâteau|Pastel|केक
+Колбаса|Sausage|Колбаса|Sosis|香肠|소시지|Kolbasa|Колбаса|Wurst|نقانق|سوسیس|Saucisse|Salchicha|सॉसेज
+Равғани маска|Butter|Сливочное масло|Tereyağı|黄油|버터|Sariyog‘|Сары май|Butter|زبدة|کره|Beurre|Mantequilla|मक्खन
+Яхмос|Ice cream|Мороженое|Dondurma|冰淇淋|아이스크림|Muzqaymoq|Балмуздак|Eis|آيس كريم|بستنی|Glace|Helado|आइसक्रीम
+Шоколад|Chocolate|Шоколад|Çikolata|巧克力|초콜릿|Shokolad|Шоколад|Schokolade|شوكولاتة|شکلات|Chocolat|Chocolate|चॉकलेट
+Ботқа|Porridge|Каша|Yulaf lapası|粥|죽|Bo‘tqa|Ботко|Brei|عصيدة|فرنی|Bouillie|Gachas|दलिया
+Булочка|Bun|Булочка|Çörek|小面包|롤빵|Bulochka|Булочка|Brötchen|كعكة صغيرة|نان شیرینی|Petit pain|Panecillo|बन
+Дӯкони хӯрокворӣ|Grocery store|Продуктовый магазин|Bakkal|食品店|식료품점|Oziq-ovqat do‘koni|Азык-түлүк дүкөнү|Lebensmittelgeschäft|بقالة|خواربارفروشی|Épicerie|Tienda de comestibles|किराने की दुकान
+Халтача|Packet|Пакетик|Paket|小袋|봉지|Paketcha|Пакет|Päckchen|كيس صغير|بسته|Paquet|Paquete|पैकेट
+Равғани растанӣ|Vegetable oil|Растительное масло|Bitkisel yağ|植物油|식용유|O‘simlik yog‘i|Өсүмдүк майы|Pflanzenöl|زيت نباتي|روغن نباتی|Huile végétale|Aceite vegetal|वनस्पति तेल
+Сомонӣ|Somoni|Сомони|Somoni|索莫尼|소모니|Somoniy|Сомони|Somoni|سوموني|سامانی|Somoni|Somoni|सोमोनी
+Арзидан|To cost|Стоить|Mal olmak|价格为|가격이 ~이다|Turmoq|Туруу|Kosten|يكلف|ارزیدن|Coûter|Costar|कीमत होना
+Чойник|Teapot|Чайник|Çaydanlık|茶壶|찻주전자|Choynak|Чайнек|Teekanne|إبريق الشاي|قوری|Théière|Tetera|चायदानी
+Гӯштин|Wrestling|Борьба|Güreş|摔跤|레슬링|Kurash|Күрөш|Ringen|مصارعة|کشتی|Lutte|Lucha|कुश्ती
+Муштзанӣ|Boxing|Бокс|Boks|拳击|복싱|Boks|Бокс|Boxen|ملاكمة|بوکس|Boxe|Boxeo|मुक्केबाज़ी
+Оббозӣ|Swimming|Плавание|Yüzme|游泳运动|수영|Suzish|Сүзүү|Schwimmen|سباحة|شنا|Natation|Natación|तैराकी
+Камонварӣ|Archery|Стрельба из лука|Okçuluk|射箭|양궁|Kamondan otish|Жаа атуу|Bogenschießen|رماية|تیراندازی با کمان|Tir à l’arc|Tiro con arco|तीरंदाज़ी
+Гурзпартоӣ|Hammer throw|Метание молота|Çekiç atma|链球|해머던지기|Bolg‘a otish|Балка ыргытуу|Hammerwurf|رمي المطرقة|پرتاب چکش|Lancer du marteau|Lanzamiento de martillo|हैमर थ्रो
+Қаиқронӣ|Rowing|Гребля|Kürek sporu|划船|조정|Eshkak eshish|Кайык сүзүү|Rudern|تجديف|قایقرانی|Aviron|Remo|नौकायन
+Машҳур|Famous|Известный|Ünlü|著名|유명한|Mashhur|Атактуу|Berühmt|مشهور|مشهور|Célèbre|Famoso|प्रसिद्ध
+Варзиш|Sport|Спорт|Spor|体育|스포츠|Sport|Спорт|Sport|رياضة|ورزش|Sport|Deporte|खेल-कूद
+Майдончаи бозӣ|Playground|Игровая площадка|Oyun alanı|游乐场|놀이터|O‘yin maydonchasi|Оюн аянтчасы|Spielplatz|ملعب|زمین بازی|Aire de jeux|Parque infantil|खेल का मैदान
+Даста|Team|Команда|Takım|队|팀|Jamoa|Команда|Mannschaft|فريق|تیم|Équipe|Equipo|टीम
+Ғолиб|Winner|Победитель|Kazanan|获胜者|승자|G‘olib|Жеңүүчү|Gewinner|فائز|برنده|Gagnant|Ganador|विजेता
+Мусобиқа|Competition|Соревнование|Yarışma|比赛|대회|Musobaqa|Мелдеш|Wettbewerb|مسابقة|مسابقه|Compétition|Competición|प्रतियोगिता
+Қаҳрамон|Champion|Чемпион|Şampiyon|冠军|챔피언|Chempion|Чемпион|Meister|بطل|قهرمان|Champion|Campeón|चैंपियन
+Футбол|Football|Футбол|Futbol|足球|축구|Futbol|Футбол|Fußball|كرة القدم|فوتبال|Football|Fútbol|फ़ुटबॉल
+Парта|Desk|Парта|Sıra|课桌|책상|Parta|Парта|Schulbank|مقعد|میز مدرسه|Pupitre|Pupitre|डेस्क
+Қалами сурб|Pencil|Карандаш|Kurşun kalem|铅笔|연필|Qora qalam|Калем|Bleistift|قلم رصاص|مداد|Crayon|Lápiz|पेंसिल
+Дарси хонагӣ|Homework|Домашнее задание|Ev ödevi|家庭作业|숙제|Uy vazifasi|Үй тапшырмасы|Hausaufgabe|واجب منزلي|تکلیف خانگی|Devoirs|Tarea|गृहकार्य
+Тарҷума|Translation|Перевод|Çeviri|翻译|번역|Tarjima|Котормо|Übersetzung|ترجمة|ترجمه|Traduction|Traducción|अनुवाद
+Талаффуз|Pronunciation|Произношение|Telaffuz|发音|발음|Talaffuz|Айтылыш|Aussprache|نطق|تلفظ|Prononciation|Pronunciación|उच्चारण
+Шеър|Poem|Стихотворение|Şiir|诗|시|She’r|Ыр|Gedicht|قصيدة|شعر|Poème|Poema|कविता
+Муколама|Dialogue|Диалог|Diyalog|对话|대화|Dialog|Диалог|Dialog|حوار|گفتگو|Dialogue|Diálogo|संवाद
+Матн|Text|Текст|Metin|文本|본문|Matn|Текст|Text|نص|متن|Texte|Texto|पाठ
+Машқ|Exercise|Упражнение|Alıştırma|练习|연습 문제|Mashq|Көнүгүү|Übung|تمرين|تمرین|Exercice|Ejercicio|अभ्यास
+Ҳаммом|Bathroom|Ванная|Banyo|浴室|욕실|Hammom|Ванна бөлмө|Badezimmer|حمام|حمام|Salle de bain|Baño|स्नानघर
+Зинапоя|Stairs|Лестница|Merdiven|楼梯|계단|Zina|Тепкич|Treppe|درج|پله|Escalier|Escaleras|सीढ़ियाँ
+Дарвоза|Gate|Ворота|Bahçe kapısı|大门|대문|Darvoza|Дарбаза|Tor|بوابة|دروازه|Portail|Portón|फाटक
+Ҳавлӣ|Yard|Двор|Avlu|院子|마당|Hovli|Короо|Hof|فناء|حیاط|Cour|Patio|आँगन
+Фарш|Floor|Пол|Zemin|地板|바닥|Pol|Пол|Boden|أرضية|کف|Sol|Suelo|फ़र्श
+Шифт|Ceiling|Потолок|Tavan|天花板|천장|Shift|Шып|Decke|سقف|سقف|Plafond|Techo|कमरे की छत
+Чӯб|Wood|Дерево (материал)|Odun|木头|목재|Yog‘och|Жыгач|Holz|خشب|چوب|Bois|Madera|लकड़ी
+Оҳан|Iron|Железо|Demir|铁|철|Temir|Темир|Eisen|حديد|آهن|Fer|Hierro|लोहा
+Тилло|Gold|Золото|Altın|金|금|Oltin|Алтын|Gold|ذهب|طلا|Or|Oro|सोना
+Нуқра|Silver|Серебро|Gümüş|银|은|Kumush|Күмүш|Silber|فضة|نقره|Argent|Plata|चाँदी
+Нур|Light|Свет|Işık|光|빛|Nur|Жарык|Licht|ضوء|نور|Lumière|Luz|रोशनी
+Соя|Shadow|Тень|Gölge|影子|그림자|Soya|Көлөкө|Schatten|ظل|سایه|Ombre|Sombra|छाया
+Садо|Sound|Звук|Ses|声响|소리|Tovush|Үн|Klang|صوت|صدا|Son|Sonido|ध्वनि
+Таътил|Holidays|Каникулы|Tatil|假期|방학|Ta’til|Каникул|Ferien|عطلة|تعطیلات|Vacances|Vacaciones|छुट्टियाँ
+Либоси миллӣ|National clothes|Национальная одежда|Ulusal kıyafet|民族服装|전통 의상|Milliy kiyim|Улуттук кийим|Nationaltracht|زي وطني|لباس ملی|Costume national|Traje nacional|राष्ट्रीय पोशाक
+Бозии миллӣ|National game|Национальная игра|Ulusal oyun|民族游戏|전통 놀이|Milliy o‘yin|Улуттук оюн|Nationalspiel|لعبة وطنية|بازی ملی|Jeu national|Juego nacional|राष्ट्रीय खेल
+Оғоз|Beginning|Начало|Başlangıç|开始|시작|Boshlanish|Башталыш|Anfang|بداية|آغاز|Début|Comienzo|शुरुआत
+Охир|End|Конец|Son|结束|끝|Oxir|Аягы|Ende|نهاية|پایان|Fin|Final|अंत
+Диққат|Attention|Внимание|Dikkat|注意|주의|Diqqat|Көңүл|Achtung|انتباه|توجه|Attention|Atención|ध्यान
+Ёддошт|Note|Заметка|Not|笔记|메모|Qayd|Эскертүү|Notiz|ملاحظة|یادداشت|Note|Nota|टिप्पणी
+Душанбе (рӯз)|Monday|Понедельник|Pazartesi|星期一|월요일|Dushanba|Дүйшөмбү|Montag|الإثنين|دوشنبه|Lundi|Lunes|सोमवार
+Сешанбе|Tuesday|Вторник|Salı|星期二|화요일|Seshanba|Шейшемби|Dienstag|الثلاثاء|سه‌شنبه|Mardi|Martes|मंगलवार
+Чоршанбе|Wednesday|Среда|Çarşamba|星期三|수요일|Chorshanba|Шаршемби|Mittwoch|الأربعاء|چهارشنبه|Mercredi|Miércoles|बुधवार
+Панҷшанбе|Thursday|Четверг|Perşembe|星期四|목요일|Payshanba|Бейшемби|Donnerstag|الخميس|پنجشنبه|Jeudi|Jueves|गुरुवार
+Ҷумъа|Friday|Пятница|Cuma|星期五|금요일|Juma|Жума|Freitag|الجمعة|جمعه|Vendredi|Viernes|शुक्रवार
+Шанбе|Saturday|Суббота|Cumartesi|星期六|토요일|Shanba|Ишемби|Samstag|السبت|شنبه|Samedi|Sábado|शनिवार
+Якшанбе|Sunday|Воскресенье|Pazar|星期日|일요일|Yakshanba|Жекшемби|Sonntag|الأحد|یکشنبه|Dimanche|Domingo|रविवार
+Ҳар рӯз|Every day|Каждый день|Her gün|每天|매일|Har kuni|Күн сайын|Jeden Tag|كل يوم|هر روز|Tous les jours|Todos los días|हर दिन
+Имшаб|Tonight|Сегодня вечером|Bu gece|今晚|오늘 밤|Bugun kechqurun|Бүгүн кечинде|Heute Abend|الليلة|امشب|Ce soir|Esta noche|आज रात
+Нисфирӯзӣ|Afternoon|После обеда|Öğleden sonra|下午|오후|Tushdan keyin|Түштөн кийин|Nachmittag|بعد الظهر|بعدازظهر|Après-midi|Por la tarde|दोपहर बाद
+Нисфишаб|Midnight|Полночь|Gece yarısı|午夜|자정|Yarim tun|Түн ортосу|Mitternacht|منتصف الليل|نیمه‌شب|Minuit|Medianoche|आधी रात
+Нимрӯз|Noon|Полдень|Öğle|中午|정오|Peshin|Түш|Mittag|ظهر|ظهر|Midi|Mediodía|दोपहर
+Ҳафтаи оянда|Next week|На следующей неделе|Gelecek hafta|下周|다음 주|Keyingi hafta|Кийинки жума|Nächste Woche|الأسبوع القادم|هفته آینده|La semaine prochaine|La próxima semana|अगले सप्ताह
+Соли гузашта|Last year|В прошлом году|Geçen yıl|去年|작년|O‘tgan yil|Өткөн жылы|Letztes Jahr|العام الماضي|سال گذشته|L’année dernière|El año pasado|पिछले साल
+Соати чанд?|What time?|Который час?|Saat kaç?|几点？|몇 시예요?|Soat nechi?|Саат канча?|Wie spät ist es?|كم الساعة؟|ساعت چند است؟|Quelle heure est-il ?|¿Qué hora es?|कितने बजे हैं?
+Насаб|Surname|Фамилия|Soyadı|姓|성|Familiya|Фамилия|Nachname|اللقب|نام خانوادگی|Nom de famille|Apellido|उपनाम
+Синну сол|Age|Возраст|Yaş|年龄|나이|Yosh|Жаш|Alter|عمر|سن|Âge|Edad|उम्र
+Миллат|Nationality|Национальность|Milliyet|国籍|국적|Millat|Улут|Nationalität|جنسية|ملیت|Nationalité|Nacionalidad|राष्ट्रीयता
+Рақами телефон|Phone number|Номер телефона|Telefon numarası|电话号码|전화번호|Telefon raqami|Телефон номери|Telefonnummer|رقم الهاتف|شماره تلفن|Numéro de téléphone|Número de teléfono|फ़ोन नंबर
+Почтаи электронӣ|Email|Электронная почта|E-posta|电子邮件|이메일|Elektron pochta|Электрондук почта|E-Mail|بريد إلكتروني|ایمیل|E-mail|Correo electrónico|ईमेल
+Ҳамсар|Spouse|Супруг(а)|Eş|配偶|배우자|Turmush o‘rtog‘i|Жубай|Ehepartner|الزوج / الزوجة|همسر|Conjoint|Cónyuge|जीवनसाथी
+Ҳамкор|Colleague|Коллега|İş arkadaşı|同事|동료|Hamkasb|Кесиптеш|Kollege|زميل العمل|همکار|Collègue|Colega|सहकर्मी
+Роҳбар|Boss|Начальник|Patron|老板|상사|Boshliq|Жетекчи|Chef|مدير|رئیس|Patron|Jefe|बॉस
+Мизоҷ|Customer|Клиент|Müşteri|顾客|고객|Mijoz|Кардар|Kunde|عميل|مشتری|Client|Cliente|ग्राहक
+Зодрӯз|Birthday|День рождения|Doğum günü|生日|생일|Tug‘ilgan kun|Туулган күн|Geburtstag|عيد ميلاد|تولد|Anniversaire|Cumpleaños|जन्मदिन
+Набера|Grandchild|Внук|Torun|孙辈|손주|Nabira|Небере|Enkelkind|حفيد|نوه|Petit-enfant|Nieto|पोता / नाती
+Тағо|Uncle (mother’s brother)|Дядя (брат матери)|Dayı|舅舅|외삼촌|Tog‘a|Таякe|Onkel (mütterlicherseits)|خال|دایی|Oncle maternel|Tío materno|मामा
+Ҷиян|Nephew|Племянник|Yeğen|侄子|조카|Jiyan|Жээн|Neffe|ابن الأخ|خواهرزاده|Neveu|Sobrino|भतीजा
+Хонаи хоб|Bedroom|Спальня|Yatak odası|卧室|침실|Yotoqxona|Уктоочу бөлмө|Schlafzimmer|غرفة نوم|اتاق خواب|Chambre|Dormitorio|शयनकक्ष
+Толори меҳмон|Living room|Гостиная|Oturma odası|客厅|거실|Mehmonxona|Конок бөлмө|Wohnzimmer|غرفة المعيشة|اتاق نشیمن|Salon|Sala de estar|बैठक
+Ҳуҷра|Room|Комната|Oda|房间|방|Xona|Бөлмө|Zimmer|غرفة|اتاق|Pièce|Habitación|कमरा
+Долон|Hallway|Коридор|Koridor|走廊|복도|Yo‘lak|Коридор|Flur|ممر|راهرو|Couloir|Pasillo|गलियारा
+Балкон|Balcony|Балкон|Balkon|阳台|발코니|Balkon|Балкон|Balkon|شرفة|بالکن|Balcon|Balcón|बालकनी
+Таҳхона|Basement|Подвал|Bodrum|地下室|지하실|Yerto‘la|Жертөлө|Keller|قبو|زیرزمین|Sous-sol|Sótano|तहखाना
+Бархостан|To get up|Вставать|Kalkmak|起床|일어나다|Turmoq|Туруу|Aufstehen|ينهض|برخاستن|Se lever|Levantarse|उठना
+Хоб рафтан|To go to bed|Ложиться спать|Yatmak|睡觉去|자러 가다|Yotmoq|Жатуу|Schlafen gehen|يذهب إلى النوم|به رختخواب رفتن|Se coucher|Acostarse|सोने जाना
+Дандон шустан|To brush teeth|Чистить зубы|Diş fırçalamak|刷牙|이를 닦다|Tish yuvmoq|Тиш жуу|Zähne putzen|ينظف أسنانه|دندان شستن|Se brosser les dents|Cepillarse los dientes|दाँत साफ़ करना
+Дӯш гирифтан|To take a shower|Принимать душ|Duş almak|洗澡|샤워하다|Dush qabul qilmoq|Душка түшүү|Duschen|يستحم|دوش گرفتن|Prendre une douche|Ducharse|नहाना
+Ба кор рафтан|To go to work|Идти на работу|İşe gitmek|去上班|출근하다|Ishga bormoq|Ишке баруу|Zur Arbeit gehen|يذهب إلى العمل|به سر کار رفتن|Aller au travail|Ir al trabajo|काम पर जाना
+Баргаштан|To return|Возвращаться|Geri dönmek|回来|돌아오다|Qaytmoq|Кайтуу|Zurückkehren|يعود|برگشتن|Revenir|Volver|लौटना
+Нонушта кардан|To have breakfast|Завтракать|Kahvaltı yapmak|吃早饭|아침을 먹다|Nonushta qilmoq|Эртең мененки тамак ичүү|Frühstücken|يتناول الفطور|صبحانه خوردن|Prendre le petit-déjeuner|Desayunar|नाश्ता करना
+Мондан|To stay|Оставаться|Kalmak|留下|머물다|Qolmoq|Калуу|Bleiben|يبقى|ماندن|Rester|Quedarse|रुकना
+Суруд хондан|To sing|Петь|Şarkı söylemek|唱歌|노래하다|Qo‘shiq aytmoq|Ыр ырдоо|Singen|يغني|آواز خواندن|Chanter|Cantar|गाना गाना
+Расм кашидан|To draw|Рисовать|Resim çizmek|画画|그리다|Rasm chizmoq|Сүрөт тартуу|Zeichnen|يرسم|نقاشی کردن|Dessiner|Dibujar|चित्र बनाना
+Сурат гирифтан|To take a photo|Фотографировать|Fotoğraf çekmek|拍照|사진을 찍다|Suratga olmoq|Сүрөткө тартуу|Fotografieren|يلتقط صورة|عکس گرفتن|Prendre une photo|Hacer una foto|फ़ोटो खींचना
+Хоҳиш кардан|To request|Просить|Rica etmek|请求|부탁하다|Iltimos qilmoq|Суроо|Bitten|يطلب|درخواست کردن|Demander|Pedir|अनुरोध करना
+Тафтиш кардан|To check|Проверять|Kontrol etmek|检查|확인하다|Tekshirmoq|Текшерүү|Prüfen|يتحقق|بررسی کردن|Vérifier|Comprobar|जाँचना
+Дидор кардан|To meet|Встречаться|Buluşmak|见面|만나다|Uchrashmoq|Жолугуу|Treffen|يلتقي|دیدار کردن|Rencontrer|Quedar|मिलना
+Ёд додан|To teach|Учить (кого-то)|Öğretmek|教|가르치다|O‘rgatmoq|Үйрөтүү|Unterrichten|يعلّم|یاد دادن|Enseigner|Enseñar|सिखाना
+Саёҳат|Trip|Поездка|Gezi|旅行|여행|Sayohat|Саякат|Reise|رحلة|سفر|Voyage|Viaje|सैर
+Шахмот|Chess|Шахматы|Satranç|国际象棋|체스|Shaxmat|Шахмат|Schach|شطرنج|شطرنج|Échecs|Ajedrez|शतरंज
+Рассомӣ|Painting|Живопись|Resim sanatı|绘画|그림 그리기|Rassomlik|Сүрөт искусствосу|Malerei|رسم|نقاشی|Peinture|Pintura|चित्रकला
+Мутолиа|Reading|Чтение|Okuma|阅读|독서|Mutolaa|Окуу|Lesen|قراءة|مطالعه|Lecture|Lectura|पढ़ाई
+Ҳунар|Craft|Ремесло|Zanaat|手艺|공예|Hunar|Кол өнөрчүлүк|Handwerk|حرفة|هنر|Artisanat|Artesanía|शिल्प
+Истироҳат|Rest|Отдых|Dinlenme|休息|휴식|Dam olish|Эс алуу|Erholung|راحة|استراحت|Repos|Descanso|आराम
+Вохӯрӣ|Meeting|Встреча|Buluşma|会面|만남|Uchrashuv|Жолугушуу|Treffen|لقاء|دیدار|Rencontre|Encuentro|मुलाक़ात
+Меҳмонӣ|Party|Приём гостей|Misafirlik|聚会|모임|Mehmondorchilik|Конокко баруу|Besuch|ضيافة|مهمانی|Réception|Fiesta|दावत
+Боодоб|Polite|Вежливый|Kibar|有礼貌|예의 바른|Odobli|Сылык|Höflich|مهذب|مؤدب|Poli|Educado|विनम्र
+Ҳушёр|Clever|Умный|Zeki|聪明|영리한|Zehnli|Акылдуу|Klug|ذكي|باهوش|Intelligent|Inteligente|चतुर
+Доно|Wise|Мудрый|Bilge|智慧|현명한|Dono|Акылман|Weise|حكيم|دانا|Sage|Sabio|बुद्धिमान
+Лоғар|Slim|Худой|Zayıf|瘦|마른|Oriq|Арык|Schlank|نحيف|لاغر|Mince|Delgado|दुबला
+Фарбеҳ|Fat|Полный|Şişman|胖|뚱뚱한|Semiz|Семиз|Dick|سمين|چاق|Gros|Gordo|मोटा
+Танбал|Lazy|Ленивый|Tembel|懒惰|게으른|Dangasa|Жалкоо|Faul|كسول|تنبل|Paresseux|Perezoso|आलसी
+Шармгин|Shy|Застенчивый|Utangaç|害羞|수줍은|Uyatchan|Уялчаак|Schüchtern|خجول|خجالتی|Timide|Tímido|शर्मीला
+Далер|Brave|Смелый|Cesur|勇敢|용감한|Jasur|Эр жүрөк|Mutig|شجاع|شجاع|Courageux|Valiente|बहादुर
+Ростгӯ|Honest|Честный|Dürüst|诚实|정직한|Halol|Чынчыл|Ehrlich|صادق|راستگو|Honnête|Honesto|ईमानदार
+Меҳмоннавоз|Hospitable|Гостеприимный|Misafirperver|好客|손님을 환대하는|Mehmondo‘st|Конокчул|Gastfreundlich|مضياف|مهمان‌نواز|Hospitalier|Hospitalario|मेहमाननवाज़
+Парк|Park|Парк|Park|公园|공원|Bog‘|Парк|Park|حديقة عامة|پارک|Parc|Parque|पार्क
+Кинотеатр|Cinema|Кинотеатр|Sinema|电影院|영화관|Kinoteatr|Кинотеатр|Kino|سينما|سینما|Cinéma|Cine|सिनेमा
+Театр|Theatre|Театр|Tiyatro|剧院|극장|Teatr|Театр|Theater|مسرح|تئاتر|Théâtre|Teatro|थिएटर
+Варзишгоҳ|Stadium|Стадион|Stadyum|体育场|경기장|Stadion|Стадион|Stadion|ملعب رياضي|ورزشگاه|Stade|Estadio|स्टेडियम
+Масҷид|Mosque|Мечеть|Cami|清真寺|모스크|Masjid|Мечит|Moschee|مسجد|مسجد|Mosquée|Mezquita|मस्जिद
+Бекат|Bus stop|Остановка|Durak|车站|정류장|Bekat|Аялдама|Haltestelle|موقف|ایستگاه اتوبوس|Arrêt de bus|Parada de autobús|बस स्टॉप
+Чорраҳа|Crossroads|Перекрёсток|Kavşak|十字路口|교차로|Chorraha|Жолдордун кесилиши|Kreuzung|تقاطع|چهارراه|Carrefour|Cruce|चौराहा
+Роҳи оҳан|Railway|Железная дорога|Demiryolu|铁路|철도|Temir yo‘l|Темир жол|Eisenbahn|سكة حديد|راه‌آهن|Chemin de fer|Ferrocarril|रेलवे
+Лутфан такрор кунед|Please repeat|Повторите, пожалуйста|Lütfen tekrar edin|请重复|다시 말해 주세요|Iltimos, takrorlang|Сураныч, кайталаңыз|Bitte wiederholen|من فضلك كرر|لطفاً تکرار کنید|Répétez, s’il vous plaît|Repita, por favor|कृपया दोहराइए
+Оҳистатар гӯед|Speak more slowly|Говорите медленнее|Daha yavaş konuşun|请说慢一点|천천히 말해 주세요|Sekinroq gapiring|Жайыраак сүйлөңүз|Sprechen Sie langsamer|تحدث ببطء أكثر|آهسته‌تر صحبت کنید|Parlez plus lentement|Hable más despacio|धीरे बोलिए
+Номи шумо чист?|What is your name?|Как вас зовут?|Adınız nedir?|您叫什么名字？|이름이 뭐예요?|Ismingiz nima?|Атыңыз ким?|Wie heißen Sie?|ما اسمك؟|نام شما چیست؟|Comment vous appelez-vous ?|¿Cómo se llama?|आपका नाम क्या है?
+Шумо чанд сола ҳастед?|How old are you?|Сколько вам лет?|Kaç yaşındasınız?|您多大了？|몇 살이에요?|Necha yoshdasiz?|Канча жаштасыз?|Wie alt sind Sie?|كم عمرك؟|چند ساله هستید؟|Quel âge avez-vous ?|¿Cuántos años tiene?|आपकी उम्र कितनी है?
+Шумо дар куҷо зиндагӣ мекунед?|Where do you live?|Где вы живёте?|Nerede yaşıyorsunuz?|您住在哪里？|어디에 사세요?|Qayerda yashaysiz?|Кайда жашайсыз?|Wo wohnen Sie?|أين تسكن؟|کجا زندگی می‌کنید؟|Où habitez-vous ?|¿Dónde vive?|आप कहाँ रहते हैं?
+Саломат бошед|Take care|Будьте здоровы|Kendinize iyi bakın|保重|건강하세요|Sog‘ bo‘ling|Дени сак болуңуз|Pass auf dich auf|اعتنِ بنفسك|سلامت باشید|Prenez soin de vous|Cuídese|ख़याल रखिए
+Муваффақият|Good luck|Удачи|İyi şanslar|祝你好运|행운을 빌어요|Omad|Ийгилик|Viel Glück|حظاً سعيداً|موفق باشید|Bonne chance|Buena suerte|शुभकामनाएँ
+Рӯзатон хуш|Have a nice day|Хорошего дня|İyi günler|祝你今天愉快|좋은 하루 보내세요|Kuningiz xayrli o‘tsin|Күнүңүз жакшы өтсүн|Schönen Tag|يوم سعيد|روز خوبی داشته باشید|Bonne journée|Que tenga un buen día|आपका दिन शुभ हो
+Ташаккури зиёд|Thanks a lot|Большое спасибо|Çok teşekkürler|非常感谢|정말 감사합니다|Katta rahmat|Чоң рахмат|Vielen Dank|شكراً جزيلاً|بسیار ممنون|Merci beaucoup|Muchas gracias|बहुत धन्यवाद
+Ҳеҷ гап набуд|You’re welcome|Пожалуйста|Rica ederim|不客气|천만에요|Arzimaydi|Эч нерсе эмес|Gern geschehen|عفواً|خواهش می‌کنم|De rien|De nada|कोई बात नहीं
+Телефони мобилӣ|Mobile phone|Мобильный телефон|Cep telefonu|手机|휴대폰|Mobil telefon|Мобилдик телефон|Handy|هاتف محمول|تلفن همراه|Téléphone portable|Teléfono móvil|मोबाइल फ़ोन
+Ноутбук|Laptop|Ноутбук|Dizüstü bilgisayar|笔记本电脑|노트북|Noutbuk|Ноутбук|Laptop|حاسوب محمول|لپ‌تاپ|Ordinateur portable|Portátil|लैपटॉप
+Қуттӣ|Box|Коробка|Kutu|盒子|상자|Quti|Куту|Kiste|صندوق|جعبه|Boîte|Caja|डिब्बा
+Ҷои кор|Workplace|Рабочее место|İş yeri|工作地点|직장|Ish joyi|Жумуш орду|Arbeitsplatz|مكان العمل|محل کار|Lieu de travail|Lugar de trabajo|कार्यस्थल
+Ҷадвал|Schedule|Расписание|Program|日程表|일정표|Jadval|Расписание|Stundenplan|جدول|جدول|Emploi du temps|Horario|समय-सारणी
+Ҷаласа|Meeting|Собрание|Toplantı|会议|회의|Yig‘ilish|Жыйын|Besprechung|اجتماع|جلسه|Réunion|Reunión|बैठक
+Рӯйхат|List|Список|Liste|清单|목록|Ro‘yxat|Тизме|Liste|قائمة|فهرست|Liste|Lista|सूची
+Нусха|Copy|Копия|Kopya|副本|사본|Nusxa|Көчүрмө|Kopie|نسخة|نسخه|Copie|Copia|प्रतिलिपि
+Сарлавҳа|Title|Заголовок|Başlık|标题|제목|Sarlavha|Аталыш|Titel|عنوان|عنوان|Titre|Título|शीर्षक
+Саҳифа|Page|Страница|Sayfa|页面|페이지|Sahifa|Барак|Seite|صفحة|صفحه|Page|Página|पृष्ठ
+Харидор|Buyer|Покупатель|Alıcı|买家|구매자|Xaridor|Сатып алуучу|Käufer|مشتري|خریدار|Acheteur|Comprador|खरीदार
+Намуна|Example|Пример|Örnek|例子|예시|Namuna|Мисал|Beispiel|مثال|نمونه|Exemple|Ejemplo|उदाहरण
+Шартнома|Contract|Договор|Sözleşme|合同|계약|Shartnoma|Келишим|Vertrag|عقد|قرارداد|Contrat|Contrato|अनुबंध
+Фоида|Profit|Прибыль|Kâr|利润|이익|Foyda|Пайда|Gewinn|ربح|سود|Bénéfice|Beneficio|मुनाफ़ा
+Зиён|Loss|Убыток|Zarar|亏损|손실|Zarar|Зыян|Verlust|خسارة|زیان|Perte|Pérdida|नुकसान
+Савдо|Trade|Торговля|Ticaret|贸易|무역|Savdo|Соода|Handel|تجارة|تجارت|Commerce|Comercio|व्यापार
+Ширкат|Company|Компания|Şirket|公司|회사|Kompaniya|Компания|Firma|شركة|شرکت|Entreprise|Empresa|कंपनी
+Хизматчӣ|Employee|Сотрудник|Çalışan|员工|직원|Xodim|Кызматкер|Mitarbeiter|موظف|کارمند|Employé|Empleado|कर्मचारी
+Ҳисоб|Account|Счёт|Hesap|账户|계좌|Hisob|Эсеп|Konto|حساب|حساب|Compte|Cuenta|खाता
+Бизнес|Business|Бизнес|İş dünyası|商业|사업|Biznes|Бизнес|Geschäft|أعمال|کسب‌وکار|Affaires|Negocios|व्यवसाय
+Корхона|Enterprise|Предприятие|İşletme|企业|기업|Korxona|Ишкана|Betrieb|منشأة|بنگاه|Établissement|Establecimiento|उद्यम
+Ҳисобот|Report|Отчёт|Rapor|报告|보고서|Hisobot|Отчет|Bericht|تقرير|گزارش|Rapport|Informe|रिपोर्ट
+Маълумот|Information|Информация|Bilgi|信息|정보|Ma’lumot|Маалымат|Information|معلومات|اطلاعات|Information|Información|जानकारी
+Ҳарорат|Temperature|Температура|Ateş|体温|체온|Harorat|Температура|Temperatur|حرارة|دما|Température|Temperatura|तापमान
+Сурфа|Cough|Кашель|Öksürük|咳嗽|기침|Yo‘tal|Жөтөл|Husten|سعال|سرفه|Toux|Tos|खाँसी
+Зуком|Cold|Простуда|Soğuk algınlığı|感冒|감기|Shamollash|Суук тийүү|Erkältung|زكام|سرماخوردگی|Rhume|Resfriado|ज़ुकाम
+Дарди сар|Headache|Головная боль|Baş ağrısı|头痛|두통|Bosh og‘rig‘i|Баш оору|Kopfschmerzen|صداع|سردرد|Mal de tête|Dolor de cabeza|सिरदर्द
+Дарди дандон|Toothache|Зубная боль|Diş ağrısı|牙痛|치통|Tish og‘rig‘i|Тиш оору|Zahnschmerzen|ألم الأسنان|دندان‌درد|Mal de dents|Dolor de muelas|दाँत दर्द
+Ваксина|Vaccine|Вакцина|Aşı|疫苗|백신|Vaksina|Вакцина|Impfstoff|لقاح|واکسن|Vaccin|Vacuna|टीका
+Табобат|Treatment|Лечение|Tedavi|治疗|치료|Davolash|Дарылоо|Behandlung|علاج|درمان|Traitement|Tratamiento|इलाज
+Санҷиш|Test|Анализ|Test|检查|검사|Tekshiruv|Текшерүү|Untersuchung|فحص|آزمایش|Examen|Prueba|जाँच
+Нафас|Breath|Дыхание|Nefes|呼吸|숨|Nafas|Дем|Atem|نفس|نفس|Souffle|Respiración|साँस
+Тандурустӣ|Healthcare|Здравоохранение|Sağlık hizmetleri|医疗|보건|Sog‘liqni saqlash|Саламаттык сактоо|Gesundheitswesen|الرعاية الصحية|بهداشت|Santé publique|Sanidad|स्वास्थ्य सेवा
+Ташхис|Diagnosis|Диагноз|Teşhis|诊断|진단|Tashxis|Диагноз|Diagnose|تشخيص|تشخیص|Diagnostic|Diagnóstico|निदान
+Парҳез|Diet|Диета|Diyet|饮食|식이요법|Parhez|Диета|Diät|حمية|رژیم|Régime|Dieta|परहेज़
+Экран|Screen|Экран|Ekran|屏幕|화면|Ekran|Экран|Bildschirm|شاشة|صفحه نمایش|Écran|Pantalla|स्क्रीन
+Клавиатура|Keyboard|Клавиатура|Klavye|键盘|키보드|Klaviatura|Клавиатура|Tastatur|لوحة المفاتيح|صفحه‌کلید|Clavier|Teclado|कीबोर्ड
+Пароль|Password|Пароль|Şifre|密码|비밀번호|Parol|Сырсөз|Passwort|كلمة المرور|رمز عبور|Mot de passe|Contraseña|पासवर्ड
+Сайт|Website|Сайт|Web sitesi|网站|웹사이트|Veb-sayt|Вебсайт|Webseite|موقع إلكتروني|وب‌سایت|Site web|Sitio web|वेबसाइट
+Барнома|Application|Приложение|Uygulama|应用程序|앱|Ilova|Тиркеме|App|تطبيق|برنامه|Application|Aplicación|ऐप
+Файл|File|Файл|Dosya|文件|파일|Fayl|Файл|Datei|ملف|فایل|Fichier|Archivo|फ़ाइल
+Боргирӣ|Download|Загрузка|İndirme|下载|다운로드|Yuklab olish|Жүктөө|Download|تنزيل|دانلود|Téléchargement|Descarga|डाउनलोड
+Шабака|Network|Сеть|Ağ|网络|네트워크|Tarmoq|Тармак|Netzwerk|شبكة|شبکه|Réseau|Red|नेटवर्क
+Камера|Camera|Камера|Kamera|相机|카메라|Kamera|Камера|Kamera|كاميرا|دوربین|Caméra|Cámara|कैमरा
+Ҳисобкунак|Calculator|Калькулятор|Hesap makinesi|计算器|계산기|Kalkulyator|Калькулятор|Taschenrechner|آلة حاسبة|ماشین‌حساب|Calculatrice|Calculadora|कैलकुलेटर
+Принтер|Printer|Принтер|Yazıcı|打印机|프린터|Printer|Принтер|Drucker|طابعة|چاپگر|Imprimante|Impresora|प्रिंटर
+Батарея|Battery|Батарея|Pil|电池|배터리|Batareya|Батарея|Batterie|بطارية|باتری|Batterie|Batería|बैटरी
+Давлат|State|Государство|Devlet|国家|국가|Davlat|Мамлекет|Staat|دولة|دولت|État|Estado|राज्य
+Ҳукумат|Government|Правительство|Hükümet|政府|정부|Hukumat|Өкмөт|Regierung|حكومة|حکومت|Gouvernement|Gobierno|सरकार
+Президент|President|Президент|Cumhurbaşkanı|总统|대통령|Prezident|Президент|Präsident|رئيس|رئیس‌جمهور|Président|Presidente|राष्ट्रपति
+Шаҳрванд|Citizen|Гражданин|Vatandaş|公民|시민|Fuqaro|Жаран|Bürger|مواطن|شهروند|Citoyen|Ciudadano|नागरिक
+Ҷомеа|Society|Общество|Toplum|社会|사회|Jamiyat|Коом|Gesellschaft|مجتمع|جامعه|Société|Sociedad|समाज
+Фарҳанг|Culture|Культура|Kültür|文化|문화|Madaniyat|Маданият|Kultur|ثقافة|فرهنگ|Culture|Cultura|संस्कृति
+Сарҳад|Border|Граница|Sınır|边界|국경|Chegara|Чек ара|Grenze|حدود|مرز|Frontière|Frontera|सीमा
+Пойтахт|Capital|Столица|Başkent|首都|수도|Poytaxt|Борбор шаар|Hauptstadt|عاصمة|پایتخت|Capitale|Capital|राजधानी
+Минтақа|Region|Регион|Bölge|地区|지역|Mintaqa|Аймак|Region|منطقة|منطقه|Région|Región|क्षेत्र
+Шимол|North|Север|Kuzey|北|북쪽|Shimol|Түндүк|Norden|شمال|شمال|Nord|Norte|उत्तर
+Ҷануб|South|Юг|Güney|南|남쪽|Janub|Түштүк|Süden|جنوب|جنوب|Sud|Sur|दक्षिण
+Шарқ|East|Восток|Doğu|东|동쪽|Sharq|Чыгыш|Osten|شرق|شرق|Est|Este|पूर्व
+Ғарб|West|Запад|Batı|西|서쪽|G‘arb|Батыш|Westen|غرب|غرب|Ouest|Oeste|पश्चिम
+Кабутар|Pigeon|Голубь|Güvercin|鸽子|비둘기|Kaptar|Көгүчкөн|Taube|حمامة|کبوتر|Pigeon|Paloma|कबूतर
+Уқоб|Eagle|Орёл|Kartal|鹰|독수리|Burgut|Бүркүт|Adler|نسر|عقاب|Aigle|Águila|उक़ाब
+Тӯтӣ|Parrot|Попугай|Papağan|鹦鹉|앵무새|To‘ti|Тоту куш|Papagei|ببغاء|طوطی|Perroquet|Loro|तोता
+Харгӯш|Rabbit|Кролик|Tavşan|兔子|토끼|Quyon|Коён|Kaninchen|أرنب|خرگوش|Lapin|Conejo|ख़रगोश
+Шутур|Camel|Верблюд|Deve|骆驼|낙타|Tuya|Төө|Kamel|جمل|شتر|Chameau|Camello|ऊँट
+Мурғобӣ|Duck|Утка|Ördek|鸭子|오리|O‘rdak|Өрдөк|Ente|بطة|اردک|Canard|Pato|बत्तख़
+Хар|Donkey|Осёл|Eşek|驴|당나귀|Eshak|Эшек|Esel|حمار|الاغ|Âne|Burro|गधा
+Паланг|Leopard|Леопард|Leopar|豹|표범|Qoplon|Илбирс|Leopard|فهد|پلنگ|Léopard|Leopardo|तेंदुआ
+Ош|Pilaf|Плов|Pilav|抓饭|필라프|Osh|Палоо|Pilaw|بلوف|پلو|Pilaf|Pilaf|पुलाव
+Сомса|Samsa|Самса|Samsa|萨姆萨|삼사|Somsa|Самса|Samosa|سمبوسة|سمبوسه|Samsa|Samsa|समोसा
+Манту|Manti|Манты|Mantı|曼塔|만티|Manti|Манты|Manti|مانتي|منتو|Manti|Manti|मंटी
+Лағмон|Lagman|Лагман|Lağman|拉条子|라그만|Lag‘mon|Лагман|Lagman|لاغمان|لغمان|Lagman|Lagman|लगमन
+Кабоб|Kebab|Шашлык|Kebap|烤肉串|케밥|Kabob|Шашлык|Kebab|كباب|کباب|Kebab|Kebab|कबाब
+Чойхона|Teahouse|Чайхана|Çayhane|茶馆|찻집|Choyxona|Чайкана|Teehaus|بيت الشاي|چایخانه|Maison de thé|Casa de té|चायख़ाना
+Бодиринг|Cucumber|Огурец|Salatalık|黄瓜|오이|Bodring|Бадыраң|Gurke|خيار|خیار|Concombre|Pepino|खीरा
+Сабзӣ|Carrot|Морковь|Havuç|胡萝卜|당근|Sabzi|Сабиз|Karotte|جزر|هویج|Carotte|Zanahoria|गाजर
+Зардолу|Apricot|Абрикос|Kayısı|杏|살구|O‘rik|Өрүк|Aprikose|مشمش|زردآلو|Abricot|Albaricoque|ख़ुबानी
+Анор|Pomegranate|Гранат|Nar|石榴|석류|Anor|Анар|Granatapfel|رمان|انار|Grenade|Granada|अनार
+Анҷир|Fig|Инжир|İncir|无花果|무화과|Anjir|Анжир|Feige|تين|انجیر|Figue|Higo|अंजीर
+Нахӯд|Chickpea|Нут|Nohut|鹰嘴豆|병아리콩|No‘xat|Буурчак|Kichererbse|حمص|نخود|Pois chiche|Garbanzo|चना
+Хобидан|To lie down|Лежать|Uzanmak|躺|눕다|Yotmoq|Жатуу|Liegen|يستلقي|دراز کشیدن|S’allonger|Tumbarse|लेटना
+Ширкат кардан|To participate|Участвовать|Katılmak|参加|참여하다|Qatnashmoq|Катышуу|Teilnehmen|يشارك|شرکت کردن|Participer|Participar|भाग लेना
+Қарор додан|To decide|Решать|Karar vermek|决定|결정하다|Qaror qilmoq|Чечим кабыл алуу|Entscheiden|يقرر|تصمیم گرفتن|Décider|Decidir|तय करना
+Ҳал кардан|To solve|Решать (задачу)|Çözmek|解决|해결하다|Hal qilmoq|Чечүү|Lösen|يحل|حل کردن|Résoudre|Resolver|हल करना
+Муқоиса кардан|To compare|Сравнивать|Karşılaştırmak|比较|비교하다|Solishtirmoq|Салыштыруу|Vergleichen|يقارن|مقایسه کردن|Comparer|Comparar|तुलना करना
+Шарҳ додан|To explain|Объяснять|Açıklamak|解释|설명하다|Tushuntirmoq|Түшүндүрүү|Erklären|يشرح|توضیح دادن|Expliquer|Explicar|समझाना
+Нақл кардан|To tell|Рассказывать|Anlatmak|讲述|이야기하다|Hikoya qilmoq|Айтып берүү|Erzählen|يروي|تعریف کردن|Raconter|Contar|सुनाना
+Огоҳ кардан|To warn|Предупреждать|Uyarmak|警告|경고하다|Ogohlantirmoq|Эскертүү|Warnen|يحذّر|هشدار دادن|Avertir|Advertir|चेतावनी देना
+Дастгирӣ кардан|To support|Поддерживать|Desteklemek|支持|지지하다|Qo‘llab-quvvatlamoq|Колдоо|Unterstützen|يدعم|حمایت کردن|Soutenir|Apoyar|समर्थन करना
+Ҳимоя кардан|To protect|Защищать|Korumak|保护|보호하다|Himoya qilmoq|Коргоо|Schützen|يحمي|محافظت کردن|Protéger|Proteger|रक्षा करना
+Сабт кардан|To record|Записывать|Kaydetmek|记录|기록하다|Yozib olmoq|Жазып алуу|Aufnehmen|يسجل|ضبط کردن|Enregistrer|Grabar|रिकॉर्ड करना
+Нест кардан|To delete|Удалять|Silmek|删除|삭제하다|O‘chirmoq|Өчүрүү|Löschen|يحذف|حذف کردن|Supprimer|Eliminar|मिटाना
+Мустақил|Independent|Независимый|Bağımsız|独立|독립적인|Mustaqil|Көз карандысыз|Unabhängig|مستقل|مستقل|Indépendant|Independiente|स्वतंत्र
+Миллӣ|National|Национальный|Ulusal|国家的|국가의|Milliy|Улуттук|National|وطني|ملی|National|Nacional|राष्ट्रीय
+Байналмилалӣ|International|Международный|Uluslararası|国际的|국제적인|Xalqaro|Эл аралык|International|دولي|بین‌المللی|International|Internacional|अंतरराष्ट्रीय
+Расмӣ|Official|Официальный|Resmi|官方的|공식적인|Rasmiy|Расмий|Offiziell|رسمي|رسمی|Officiel|Oficial|आधिकारिक
+Хусусӣ|Private|Частный|Özel|私人的|사적인|Xususiy|Жеке|Privat|خاص|خصوصی|Privé|Privado|निजी
+Умумӣ|General|Общий|Genel|一般的|일반적인|Umumiy|Жалпы|Allgemein|عام|عمومی|Général|General|सामान्य
+Асосӣ|Main|Основной|Ana|主要的|주요한|Asosiy|Негизги|Haupt-|رئيسي|اصلی|Principal|Principal|मुख्य
+Иловагӣ|Additional|Дополнительный|Ek|额外的|추가의|Qo‘shimcha|Кошумча|Zusätzlich|إضافي|اضافی|Supplémentaire|Adicional|अतिरिक्त
+Охирин|Last|Последний|Son|最后的|마지막|Oxirgi|Акыркы|Letzte|الأخير|آخرین|Dernier|Último|आख़िरी
+Аввалин|First|Первый|İlk|第一|첫 번째|Birinchi|Биринчи|Erste|الأول|نخستین|Premier|Primero|पहला
+Нисф|Half|Половина|Yarım|一半|절반|Yarim|Жарым|Hälfte|نصف|نیم|Moitié|Mitad|आधा
+Чоряк|Quarter|Четверть|Çeyrek|四分之一|4분의 1|Chorak|Чейрек|Viertel|ربع|یک‌چهارم|Quart|Cuarto|चौथाई
+Ҷуфт|Pair|Пара|Çift|一对|한 쌍|Juft|Жуп|Paar|زوج|جفت|Paire|Par|जोड़ी
+Якчанд|Several|Несколько|Birkaç|几个|몇몇|Bir necha|Бир нече|Mehrere|عدة|چند|Plusieurs|Varios|कई
+Ҳар як|Each|Каждый|Her biri|每个|각각|Har bir|Ар бир|Jeder|كل|هر|Chaque|Cada|हर एक
+Дигар|Other|Другой|Diğer|其他|다른|Boshqa|Башка|Andere|آخر|دیگر|Autre|Otro|दूसरा
+Ҳамон|Same|Тот же|Aynı|相同|같은|Xuddi shu|Ошол эле|Gleiche|نفسه|همان|Même|Mismo|वही
+Ҳеҷ чиз|Nothing|Ничего|Hiçbir şey|什么都没有|아무것도|Hech narsa|Эч нерсе|Nichts|لا شيء|هیچ چیز|Rien|Nada|कुछ नहीं
+Ҳама чиз|Everything|Всё|Her şey|一切|모든 것|Hamma narsa|Баардыгы|Alles|كل شيء|همه چیز|Tout|Todo|सब कुछ
+Чизе|Something|Что-то|Bir şey|某事|무언가|Nimadir|Бир нерсе|Etwas|شيء ما|چیزی|Quelque chose|Algo|कुछ
+Шаҳрак|Town|Городок|Kasaba|小镇|소도시|Shaharcha|Шаарча|Kleinstadt|بلدة|شهرک|Petite ville|Pueblo|कस्बा
+Оиладор|Married|Женатый|Evli|已婚|결혼한|Oilali|Үй-бүлөлүү|Verheiratet|متزوج|متأهل|Marié|Casado|विवाहित
+Квартира|Apartment|Квартира|Daire|公寓|아파트|Kvartira|Батир|Wohnung|شقة|آپارتمان|Appartement|Apartamento|फ़्लैट
+Соҳил|Beach|Пляж|Plaj|海滩|해변|Plyaj|Пляж|Strand|شاطئ|ساحل|Plage|Playa|समुद्र तट
+Ҷинс|Jeans|Джинсы|Kot pantolon|牛仔裤|청바지|Jinsi|Джинсы|Jeans|جينز|شلوار جین|Jean|Vaqueros|जींस
+Смартфон|Smartphone|Смартфон|Akıllı telefon|智能手机|스마트폰|Smartfon|Смартфон|Smartphone|هاتف ذكي|گوشی هوشمند|Smartphone|Smartphone|स्मार्टफ़ोन
+Волидайн|Parents|Родители|Ebeveynler|父母|부모님|Ota-ona|Ата-эне|Eltern|الوالدان|والدین|Parents|Padres|माता-पिता
+Кӯдакон|Children|Дети|Çocuklar|孩子们|아이들|Bolalar|Балдар|Kinder|أطفال|کودکان|Enfants|Niños|बच्चे
+Хӯроки шом|Dinner|Ужин|Akşam yemeği|晚餐|저녁 식사|Kechki ovqat|Кечки тамак|Abendessen|عشاء|شام|Dîner|Cena|रात का खाना
+Хӯроки нисфирӯзӣ|Lunch|Обед|Öğle yemeği|午餐|점심 식사|Tushlik|Түшкү тамак|Mittagessen|غداء|ناهار|Déjeuner|Almuerzo|दोपहर का खाना
+Диван|Sofa|Диван|Kanepe|沙发|소파|Divan|Диван|Sofa|أريكة|مبل|Canapé|Sofá|सोफ़ा
+Сэндвич|Sandwich|Сэндвич|Sandviç|三明治|샌드위치|Sendvich|Сэндвич|Sandwich|ساندويتش|ساندویچ|Sandwich|Sándwich|सैंडविच
+Болаззат|Delicious|Восхитительный|Nefis|美味可口|아주 맛있는|Mazali|Абдан даамдуу|Köstlich|شهي|لذیذ|Délicieux|Delicioso|लज़ीज़
+Тару тоза|Fresh|Свежий|Taze|新鲜|신선한|Yangi|Жаңы|Frisch|طازج|تازه|Frais|Fresco|ताज़ा
+Хушвақтӣ|Fun|Веселье|Eğlence|乐趣|재미|Qiziqarli vaqt|Көңүл ачуу|Spaß|متعة|سرگرمی|Plaisir|Diversión|मज़ा
+Пиво|Beer|Пиво|Bira|啤酒|맥주|Pivo|Пиво|Bier|بيرة|آبجو|Bière|Cerveza|बीयर
+Дӯстписар|Boyfriend|Парень|Erkek arkadaş|男朋友|남자친구|Yigit do‘st|Жигит|Freund|صديق|دوست پسر|Petit ami|Novio|बॉयफ़्रेंड
+Дӯстдухтар|Girlfriend|Девушка|Kız arkadaş|女朋友|여자친구|Qiz do‘st|Кыз дос|Freundin|صديقة|دوست دختر|Petite amie|Novia|गर्लफ़्रेंड
+Қаймоқ|Cream|Сливки|Krema|奶油|크림|Qaymoq|Каймак|Sahne|كريمة|خامه|Crème|Nata|मलाई
+Кишвар|Country|Страна|Ülke|国家|나라|Mamlakat|Өлкө|Land|بلد|کشور|Pays|País|देश
+Меъмор|Architect|Архитектор|Mimar|建筑师|건축가|Me’mor|Архитектор|Architekt|مهندس معماري|معمار|Architecte|Arquitecto|वास्तुकार
+Мусоҳиба|Interview|Интервью|Röportaj|采访|인터뷰|Intervyu|Интервью|Interview|مقابلة|مصاحبه|Entretien|Entrevista|साक्षात्कार
+Шароб|Wine|Вино|Şarap|葡萄酒|와인|Vino|Шарап|Wein|نبيذ|شراب|Vin|Vino|वाइन
+Нони бирёншуда|Toast|Тост (хлеб)|Tost|吐司|토스트|Tost|Тост|Toast|توست|نان تست|Toast|Tostada|टोस्ट
+Ором гирифтан|To relax|Расслабляться|Rahatlamak|放松|쉬다|Dam olmoq|Эс алуу|Entspannen|يسترخي|آرامش گرفتن|Se détendre|Relajarse|आराम करना
+Бад дидан|To hate|Ненавидеть|Nefret etmek|讨厌|싫어하다|Yomon ko‘rmoq|Жек көрүү|Hassen|يكره|بد دیدن|Détester|Odiar|नफ़रत करना
+Маҷалла|Magazine|Журнал|Dergi|杂志|잡지|Jurnal|Журнал|Zeitschrift|مجلة|مجله|Magazine|Revista|पत्रिका
+Киоск|Newsstand|Киоск|Büfe|报刊亭|신문 가판대|Kiosk|Киоск|Kiosk|كشك|دکه|Kiosque|Quiosco|कियोस्क
+Мода|Fashion|Мода|Moda|时尚|패션|Moda|Мода|Mode|موضة|مد|Mode|Moda|फ़ैशन
+Хандаовар|Funny|Смешной|Komik|好笑|웃긴|Kulgili|Күлкүлүү|Lustig|مضحك|خنده‌دار|Drôle|Gracioso|मज़ेदार
+Аъло|Excellent|Отличный|Mükemmel|优秀|훌륭한|A’lo|Мыкты|Ausgezeichnet|ممتاز|عالی|Excellent|Excelente|उत्कृष्ट
+Зӯр|Cool|Классный|Harika|酷|멋진|Zo‘r|Сонун|Cool|رائع|باحال|Génial|Genial|शानदार
+Душ|Shower|Душ|Duş|淋浴|샤워|Dush|Душ|Dusche|دش|دوش|Douche|Ducha|शावर
+Ба зудӣ|Soon|Скоро|Yakında|很快|곧|Tez orada|Жакында|Bald|قريباً|به زودی|Bientôt|Pronto|जल्द ही
+Ферма|Farm|Ферма|Çiftlik|农场|농장|Ferma|Ферма|Bauernhof|مزرعة|مزرعه|Ferme|Granja|खेत
+Кроссовка|Trainers|Кроссовки|Spor ayakkabı|运动鞋|운동화|Krossovka|Кроссовка|Turnschuhe|حذاء رياضي|کفش ورزشی|Baskets|Zapatillas deportivas|स्पोर्ट्स शूज़
+Хӯрокҳои баҳрӣ|Seafood|Морепродукты|Deniz ürünleri|海鲜|해산물|Dengiz mahsulotlari|Деңиз азыктары|Meeresfrüchte|مأكولات بحرية|غذاهای دریایی|Fruits de mer|Mariscos|समुद्री भोजन
+Корҳои хона|Housework|Домашние дела|Ev işleri|家务|집안일|Uy ishlari|Үй иштери|Hausarbeit|أعمال منزلية|کارهای خانه|Tâches ménagères|Tareas domésticas|घर का काम
+Лижаронӣ|Skiing|Лыжи|Kayak|滑雪|스키|Chang‘i sporti|Лыжа тебүү|Skifahren|تزلج|اسکی|Ski|Esquí|स्कीइंग
+Дучарханавардӣ|Cycling|Езда на велосипеде|Bisiklet sürmek|骑自行车|자전거 타기|Velosiped haydash|Велосипед тебүү|Radfahren|ركوب الدراجة|دوچرخه‌سواری|Cyclisme|Ciclismo|साइकिल चलाना
+Моҳигирӣ|Fishing|Рыбалка|Balık tutmak|钓鱼|낚시|Baliq ovlash|Балык уулоо|Angeln|صيد السمك|ماهیگیری|Pêche|Pesca|मछली पकड़ना
+Афсар|Officer|Офицер|Subay|军官|장교|Ofitser|Офицер|Offizier|ضابط|افسر|Officier|Oficial|अधिकारी
+Пешхизмат|Waiter|Официант|Garson|服务员|웨이터|Ofitsiant|Официант|Kellner|نادل|گارسون|Serveur|Camarero|वेटर
+Ҳавзи шиноварӣ|Swimming pool|Бассейн|Yüzme havuzu|游泳池|수영장|Basseyn|Бассейн|Schwimmbad|مسبح|استخر|Piscine|Piscina|स्विमिंग पूल
+Супермаркет|Supermarket|Супермаркет|Süpermarket|超市|슈퍼마켓|Supermarket|Супермаркет|Supermarkt|سوبر ماركت|سوپرمارکت|Supermarché|Supermercado|सुपरमार्केट
+Роҳат|Comfortable|Удобный|Rahat|舒适|편안한|Qulay|Ыңгайлуу|Bequem|مريح|راحت|Confortable|Cómodo|आरामदायक
+Питса|Pizza|Пицца|Pizza|披萨|피자|Pitsa|Пицца|Pizza|بيتزا|پیتزا|Pizza|Pizza|पिज़्ज़ा
+Гамбургер|Hamburger|Гамбургер|Hamburger|汉堡|햄버거|Gamburger|Гамбургер|Hamburger|همبرغر|همبرگر|Hamburger|Hamburguesa|हैमबर्गर
+Дугоник|Twins|Близнецы|İkizler|双胞胎|쌍둥이|Egizaklar|Эгиздер|Zwillinge|توأم|دوقلو|Jumeaux|Gemelos|जुड़वाँ
+Дилгиркунанда|Boring|Скучный|Sıkıcı|无聊|지루한|Zerikarli|Зериктирүүчү|Langweilig|ممل|خسته‌کننده|Ennuyeux|Aburrido|उबाऊ
+Аспирин|Aspirin|Аспирин|Aspirin|阿司匹林|아스피린|Aspirin|Аспирин|Aspirin|أسبرين|آسپرین|Aspirine|Aspirina|एस्पिरिन
+Бандина|Parcel|Посылка|Paket|包裹|소포|Posilka|Посылка|Paket|طرد|بسته پستی|Colis|Paquete|पार्सल
+Мулоим|Warm|Тёплый|Ilık|温暖|따뜻한|Iliq|Жылуу|Warm|دافئ|گرم و ملایم|Tiède|Templado|गुनगुना
+Офтобӣ|Sunny|Солнечный|Güneşli|晴朗|화창한|Quyoshli|Күнөстүү|Sonnig|مشمس|آفتابی|Ensoleillé|Soleado|धूपदार
+Калисо|Church|Церковь|Kilise|教堂|교회|Cherkov|Чиркөө|Kirche|كنيسة|کلیسا|Église|Iglesia|गिरजाघर
+Маймун|Monkey|Обезьяна|Maymun|猴子|원숭이|Maymun|Маймыл|Affe|قرد|میمون|Singe|Mono|बंदर
+Гитара|Guitar|Гитара|Gitar|吉他|기타|Gitara|Гитара|Gitarre|غيتار|گیتار|Guitare|Guitarra|गिटार
+Регби|Rugby|Регби|Ragbi|橄榄球|럭비|Regbi|Регби|Rugby|رجبي|راگبی|Rugby|Rugby|रग्बी
+Кулбача|Cabin|Хижина|Kulübe|小木屋|오두막|Kulba|Күркө|Hütte|كوخ|کلبه|Cabane|Cabaña|झोंपड़ी
+Экскурсия|Tour|Экскурсия|Tur|游览|관광|Ekskursiya|Экскурсия|Rundfahrt|جولة|گشت|Visite|Excursión|दौरा
+Рӯзнома|Newspaper|Газета|Gazete|报纸|신문|Gazeta|Гезит|Zeitung|جريدة|روزنامه|Journal|Periódico|अख़बार
+Ҳоҷатхона|Toilet|Туалет|Tuvalet|厕所|화장실|Hojatxona|Ажаткана|Toilette|مرحاض|توالت|Toilettes|Baño público|शौचालय
+Алифбо|Alphabet|Алфавит|Alfabe|字母表|알파벳|Alifbo|Алфавит|Alphabet|أبجدية|الفبا|Alphabet|Alfabeto|वर्णमाला
+Коллеҷ|College|Колледж|Kolej|学院|단과대학|Kollej|Колледж|College|كلية|کالج|Collège|Colegio|कॉलेज
+Коктейли ширӣ|Milkshake|Молочный коктейль|Milkshake|奶昔|밀크셰이크|Sutli kokteyl|Сүт коктейли|Milchshake|ميلك شيك|میلک‌شیک|Milk-shake|Batido|मिल्कशेक
+Ҳайвони хонагӣ|Pet|Домашнее животное|Evcil hayvan|宠物|반려동물|Uy hayvoni|Үй жаныбары|Haustier|حيوان أليف|حیوان خانگی|Animal de compagnie|Mascota|पालतू जानवर
+Хӯрок барои бурдан|Takeaway|Еда навынос|Paket servis|外卖|포장 음식|Olib ketish uchun ovqat|Алып кетүүчү тамак|Essen zum Mitnehmen|طعام للأخذ|غذای بیرون‌بر|Plat à emporter|Comida para llevar|टेकअवे
+Шампун|Shampoo|Шампунь|Şampuan|洗发水|샴푸|Shampun|Шампунь|Shampoo|شامبو|شامپو|Shampooing|Champú|शैम्पू
+Курсии нарм|Armchair|Кресло|Koltuk|扶手椅|안락의자|Kreslo|Кресло|Sessel|كرسي بذراعين|مبل تکنفره|Fauteuil|Sillón|आरामकुर्सी
+Озода|Tidy|Аккуратный|Düzenli|整洁|깔끔한|Ozoda|Тыкан|Ordentlich|مرتب|مرتب|Rangé|Ordenado|सुव्यवस्थित
+Ҷевонча|Drawer|Ящик|Çekmece|抽屉|서랍|Tortma|Суурма|Schublade|درج|کشو|Tiroir|Cajón|दराज़
+Пингвин|Penguin|Пингвин|Penguen|企鹅|펭귄|Pingvin|Пингвин|Pinguin|بطريق|پنگوئن|Pingouin|Pingüino|पेंगुइन
+Хайма|Tent|Палатка|Çadır|帐篷|텐트|Chodir|Чатыр|Zelt|خيمة|چادر|Tente|Tienda de campaña|तंबू
+Паром|Ferry|Паром|Feribot|渡轮|여객선|Parom|Паром|Fähre|عبّارة|کشتی باری|Ferry|Ferri|नौका
+Ёдгорӣ|Souvenir|Сувенир|Hediyelik eşya|纪念品|기념품|Esdalik|Сувенир|Souvenir|تذكار|یادگاری|Souvenir|Recuerdo|स्मृति-चिह्न
+Актёр|Actor|Актёр|Aktör|演员|배우|Aktyor|Актёр|Schauspieler|ممثل|بازیگر|Acteur|Actor|अभिनेता
+Қаиқ|Boat|Лодка|Tekne|船|보트|Qayiq|Кайык|Boot|قارب|قایق|Bateau|Barco|नाव
+Вилла|Villa|Вилла|Villa|别墅|빌라|Villa|Вилла|Villa|فيلا|ویلا|Villa|Villa|विला
+Тарҷумон|Interpreter|Переводчик|Tercüman|口译员|통역사|Tarjimon|Котормочу|Dolmetscher|مترجم فوري|مترجم|Interprète|Intérprete|दुभाषिया
+Радио|Radio|Радио|Radyo|收音机|라디오|Radio|Радио|Radio|راديو|رادیو|Radio|Radio|रेडियो
+Нақлиёт|Transport|Транспорт|Ulaşım|交通|교통|Transport|Транспорт|Verkehr|مواصلات|حمل‌ونقل|Transport|Transporte|परिवहन
+Бино|Building|Здание|Bina|建筑|건물|Bino|Имарат|Gebäude|مبنى|ساختمان|Bâtiment|Edificio|इमारत
+Бурҷ|Tower|Башня|Kule|塔|탑|Minora|Мунара|Turm|برج|برج|Tour|Torre|मीनार
+Асабӣ|Nervous|Нервный|Gergin|紧张|긴장한|Asabiy|Тынчы жок|Nervös|متوتر|عصبی|Nerveux|Nervioso|घबराया हुआ
+Паб|Pub|Паб|Pub|酒吧|펍|Pab|Паб|Kneipe|حانة|میخانه|Pub|Bar|पब
+Плита|Cooker|Плита|Ocak|炉灶|가스레인지|Plita|Плита|Herd|موقد|اجاق|Cuisinière|Cocina|चूल्हा
+Хаймазанӣ|Camping|Кемпинг|Kamp|露营|캠핑|Kemping|Кемпинг|Camping|تخييم|کمپینگ|Camping|Acampada|कैंपिंग
+Ихтироъкор|Inventor|Изобретатель|Mucit|发明家|발명가|Ixtirochi|Ойлоп табуучу|Erfinder|مخترع|مخترع|Inventeur|Inventor|आविष्कारक
+Олим|Scientist|Учёный|Bilim insanı|科学家|과학자|Olim|Окумуштуу|Wissenschaftler|عالم|دانشمند|Scientifique|Científico|वैज्ञानिक
+Сиёсатмадор|Politician|Политик|Politikacı|政治家|정치인|Siyosatchi|Саясатчы|Politiker|سياسي|سیاستمدار|Politicien|Político|राजनेता
+Кайҳоннавард|Astronaut|Космонавт|Astronot|宇航员|우주비행사|Kosmonavt|Космонавт|Astronaut|رائد فضاء|فضانورد|Astronaute|Astronauta|अंतरिक्ष यात्री
+Халабон|Pilot|Лётчик|Pilot|飞行员|조종사|Uchuvchi|Учкуч|Pilot|طيار|خلبان|Pilote|Piloto|पायलट
+Скрипка|Violin|Скрипка|Keman|小提琴|바이올린|Skripka|Скрипка|Geige|كمان|ویولن|Violon|Violín|वायलिन
+Килограмм|Kilogram|Килограмм|Kilogram|公斤|킬로그램|Kilogramm|Килограмм|Kilogramm|كيلوغرام|کیلوگرم|Kilogramme|Kilogramo|किलोग्राम
+Стакан|Glass|Стакан|Bardak|玻璃杯|유리잔|Stakan|Стакан|Glas|كأس|لیوان|Verre|Vaso|गिलास
+Лосос|Salmon|Лосось|Somon|三文鱼|연어|Losos|Лосось|Lachs|سلمون|ماهی سالمون|Saumon|Salmón|सैल्मन
+Сир|Garlic|Чеснок|Sarımsak|大蒜|마늘|Sarimsoq|Сарымсак|Knoblauch|ثوم|سیر|Ail|Ajo|लहसुन
+Круиз|Cruise|Круиз|Gemi turu|游轮旅行|크루즈|Kruiz|Круиз|Kreuzfahrt|رحلة بحرية|کروز|Croisière|Crucero|क्रूज़
+Парчам|Flag|Флаг|Bayrak|旗帜|깃발|Bayroq|Желек|Flagge|علم|پرچم|Drapeau|Bandera|झंडा
+Сайри кӯҳӣ|Hike|Поход|Doğa yürüyüşü|徒步|하이킹|Piyoda sayohat|Жөө жүрүш|Wanderung|نزهة جبلية|کوهنوردی|Randonnée|Excursión a pie|पैदल यात्रा
+Бозингар|Player|Игрок|Oyuncu|球员|선수|O‘yinchi|Оюнчу|Spieler|لاعب|بازیکن|Joueur|Jugador|खिलाड़ी
+Ҳудуд|Area|Территория|Bölge|区域|구역|Hudud|Аймак|Gebiet|منطقة|محدوده|Zone|Área|क्षेत्रफल
+Ҳунарманд|Artist|Артист|Sanatçı|艺术家|예술가|San’atkor|Өнөрпоз|Künstler|فنان|هنرمند|Artiste|Artista|कलाकार
+Санъат|Art|Искусство|Sanat|艺术|예술|San’at|Искусство|Kunst|فن|هنر|Art|Arte|कला
+Коса|Bowl|Миска|Kase|碗|그릇|Kosa|Чыны табак|Schüssel|وعاء|کاسه|Bol|Cuenco|कटोरा
+Ғавғо|Noise|Шум|Gürültü|噪音|소음|Shovqin|Ызы-чуу|Lärm|ضوضاء|سر و صدا|Bruit|Ruido|शोर
+Дӯстона|Friendly|Дружелюбный|Arkadaş canlısı|友好|친근한|Do‘stona|Достук мамилелүү|Freundlich|ودود|دوستانه|Amical|Amistoso|मित्रवत
+Клуб|Club|Клуб|Kulüp|俱乐部|클럽|Klub|Клуб|Club|نادي|باشگاه|Club|Club|क्लब
+Комил|Perfect|Идеальный|Mükemmel|完美|완벽한|Mukammal|Мыкты|Perfekt|مثالي|کامل|Parfait|Perfecto|सर्वश्रेष्ठ
+Биёбон|Desert|Пустыня|Çöl|沙漠|사막|Cho‘l|Чөл|Wüste|صحراء|بیابان|Désert|Desierto|रेगिस्तान
+Тиллоӣ|Golden|Золотой|Altın renkli|金色|황금빛|Oltin|Алтын түстүү|Golden|ذهبي|طلایی|Doré|Dorado|सुनहरा
+Откритка|Postcard|Открытка|Kartpostal|明信片|엽서|Otkritka|Ачык кат|Postkarte|بطاقة بريدية|کارت‌پستال|Carte postale|Postal|पोस्टकार्ड
+Тарозу|Scales|Весы|Terazi|秤|저울|Tarozi|Таразы|Waage|ميزان|ترازو|Balance|Báscula|तराज़ू
+Азим|Huge|Огромный|Kocaman|巨大|거대한|Ulkan|Алп|Riesig|ضخم|عظیم|Énorme|Enorme|विशाल
+Девона|Crazy|Сумасшедший|Çılgın|疯狂|미친|Telba|Жинди|Verrückt|مجنون|دیوانه|Fou|Loco|पागल
+Исм|Noun|Существительное|İsim|名词|명사|Ot|Зат атооч|Nomen|اسم|اسم|Nom|Sustantivo|संज्ञा
+Феъл|Verb|Глагол|Fiil|动词|동사|Fe’l|Этиш|Verb|فعل|فعل|Verbe|Verbo|क्रिया
+Сифат|Adjective|Прилагательное|Sıfat|形容词|형용사|Sifat|Сын атооч|Adjektiv|صفة|صفت|Adjectif|Adjetivo|विशेषण
+Зарф|Adverb|Наречие|Zarf|副词|부사|Ravish|Тактооч|Adverb|ظرف|قید|Adverbe|Adverbio|क्रियाविशेषण
+Ҷонишин|Pronoun|Местоимение|Zamir|代词|대명사|Olmosh|Ат атооч|Pronomen|ضمير|ضمیر|Pronom|Pronombre|सर्वनाम
+Пешоянд|Preposition|Предлог|Edat|介词|전치사|Predlog|Предлог|Präposition|حرف جر|حرف اضافه|Préposition|Preposición|संबंधबोधक
+Шумораи ҷамъ|Plural|Множественное число|Çoğul|复数|복수|Ko‘plik|Көптүк|Plural|جمع|جمع|Pluriel|Plural|बहुवचन
+Ҳодиса|Accident|Авария|Kaza|事故|사고|Hodisa|Кырсык|Unfall|حادث|تصادف|Accident|Accidente|दुर्घटना
+Фаъолият|Activity|Занятие|Etkinlik|活动|활동|Faoliyat|Иш-аракет|Aktivität|نشاط|فعالیت|Activité|Actividad|गतिविधि
+Мақола|Article|Статья|Makale|文章|기사|Maqola|Макала|Artikel|مقال|مقاله|Article|Artículo|लेख
+Биология|Biology|Биология|Biyoloji|生物学|생물학|Biologiya|Биология|Biologie|أحياء|زیست‌شناسی|Biologie|Biología|जीव विज्ञान
+Тугма|Button|Кнопка|Düğme|按钮|버튼|Tugma|Баскыч|Knopf|زر|دکمه|Bouton|Botón|बटन
+Марказ|Centre|Центр|Merkez|中心|중심|Markaz|Борбор|Zentrum|مركز|مرکز|Centre|Centro|केंद्र
+Гуфтугӯ|Conversation|Разговор|Konuşma|对话|대화|Suhbat|Сүйлөшүү|Gespräch|محادثة|گفتگو|Conversation|Conversación|बातचीत
+Химия|Chemistry|Химия|Kimya|化学|화학|Kimyo|Химия|Chemie|كيمياء|شیمی|Chimie|Química|रसायन विज्ञान
+Синфхона|Classroom|Класс (комната)|Sınıf (oda)|教室|교실|Sinf xonasi|Класс бөлмөсү|Klassenzimmer|فصل دراسي|کلاس درس|Salle de classe|Aula|कक्षा-कक्ष
+Мураббӣ|Coach|Тренер|Antrenör|教练|코치|Murabbiy|Машыктыруучу|Trainer|مدرب|مربی|Entraîneur|Entrenador|कोच
+Курс|Course|Курс|Kurs|课程|과정|Kurs|Курс|Kurs|دورة|دوره|Cours|Curso|पाठ्यक्रम
+Рақс|Dance|Танец|Dans|舞蹈|춤|Raqs|Бий|Tanz|رقصة|رقص|Danse|Baile|नृत्य
+Сана|Date|Дата|Tarih|日期|날짜|Sana|Күн (дата)|Datum|تاريخ|تاریخ|Date|Fecha|तारीख़
+Самт|Direction|Направление|Yön|方向|방향|Yo‘nalish|Багыт|Richtung|اتجاه|جهت|Direction|Dirección|दिशा
+Иқтисод|Economics|Экономика|Ekonomi|经济学|경제학|Iqtisodiyot|Экономика|Wirtschaft|اقتصاد|اقتصاد|Économie|Economía|अर्थशास्त्र
+Таълим|Education|Образование|Eğitim|教育|교육|Ta’lim|Билим берүү|Bildung|تعليم|آموزش|Éducation|Educación|शिक्षा
+Рӯйдод|Event|Событие|Etkinlik|事件|행사|Voqea|Окуя|Ereignis|حدث|رویداد|Événement|Evento|घटना
+Баромадгоҳ|Exit|Выход|Çıkış|出口|출구|Chiqish|Чыгуучу жер|Ausgang|مخرج|خروج|Sortie|Salida|निकास
+Парвоз|Flight|Рейс|Uçuş|航班|항공편|Reys|Рейс|Flug|رحلة جوية|پرواز|Vol|Vuelo|उड़ान
+Ошёна|Floor (storey)|Этаж|Kat|楼层|층|Qavat|Кабат|Stockwerk|طابق|طبقه|Étage|Piso|मंज़िल
+Лифт|Lift|Лифт|Asansör|电梯|엘리베이터|Lift|Лифт|Aufzug|مصعد|آسانسور|Ascenseur|Ascensor|लिफ़्ट
+Меню|Menu|Меню|Menü|菜单|메뉴|Menyu|Меню|Speisekarte|قائمة الطعام|منو|Menu|Menú|मेनू
+Метр|Metre|Метр|Metre|米|미터|Metr|Метр|Meter|متر|متر|Mètre|Metro|मीटर
+Миллион|Million|Миллион|Milyon|百万|백만|Million|Миллион|Million|مليون|میلیون|Million|Millón|दस लाख
+Лаҳза|Moment|Момент|An|时刻|순간|Lahza|Көз ирмем|Moment|لحظة|لحظه|Moment|Momento|क्षण
+Қаср|Palace|Дворец|Saray|宫殿|궁전|Saroy|Сарай|Palast|قصر|کاخ|Palais|Palacio|महल
+Таваққуфгоҳ|Parking|Парковка|Otopark|停车场|주차장|Avtoturargoh|Токтотуучу жай|Parkplatz|موقف سيارات|پارکینگ|Parking|Aparcamiento|पार्किंग
+Қисм|Part|Часть|Parça|部分|부분|Qism|Бөлүк|Teil|جزء|بخش|Partie|Parte|हिस्सा
+Сурат|Photo|Фото|Fotoğraf|照片|사진|Surat|Сүрөт|Foto|صورة فوتوغرافية|عکس|Photo|Foto|फ़ोटो
+Физика|Physics|Физика|Fizik|物理|물리학|Fizika|Физика|Physik|فيزياء|فیزیک|Physique|Física|भौतिकी
+Фортепиано|Piano|Пианино|Piyano|钢琴|피아노|Pianino|Пианино|Klavier|بيانو|پیانو|Piano|Piano|पियानो
+Пора|Piece|Кусок|Parça|一块|조각|Bo‘lak|Бөлүк|Stück|قطعة|تکه|Morceau|Pedazo|टुकड़ा
+Лаззат|Pleasure|Удовольствие|Zevk|愉快|즐거움|Lazzat|Ыракат|Vergnügen|متعة|لذت|Plaisir|Placer|आनंद
+Ҷайб|Pocket|Карман|Cep|口袋|주머니|Cho‘ntak|Чөнтөк|Tasche|جيب|جیب|Poche|Bolsillo|जेब
+Нуқта|Point|Точка|Nokta|点|점|Nuqta|Чекит|Punkt|نقطة|نقطه|Point|Punto|बिंदु
+Ҳавз|Pool|Бассейн|Havuz|游泳池|수영장|Basseyn|Бассейн|Schwimmbad|مسبح|استخر|Piscine|Piscina|तालाब
+Масъала|Problem|Проблема|Sorun|问题|문제|Muammo|Маселе|Problem|مشكلة|مشکل|Problème|Problema|समस्या
+Нақш|Role|Роль|Rol|角色|역할|Rol|Роль|Rolle|دور|نقش|Rôle|Papel|भूमिका
+Фурӯш|Sale|Распродажа|İndirimli satış|促销|세일|Chegirmali sotuv|Сатуу|Ausverkauf|تخفيضات|حراج|Soldes|Rebajas|सेल
+Сония|Second|Секунда|Saniye|秒|초|Soniya|Секунда|Sekunde|ثانية|ثانیه|Seconde|Segundo|सेकंड
+Манзара|Scene|Сцена|Sahne|场景|장면|Sahna|Көрүнүш|Szene|مشهد|صحنه|Scène|Escena|दृश्य
+Шорт|Shorts|Шорты|Şort|短裤|반바지|Shorti|Шорты|Shorts|شورت|شورت|Short|Pantalones cortos|शॉर्ट्स
+Аломат|Sign|Знак|İşaret|标志|표지판|Belgi|Белги|Zeichen|علامة|نشانه|Signe|Señal|चिह्न
+Малака|Skill|Навык|Beceri|技能|기술|Ko‘nikma|Көндүм|Fähigkeit|مهارة|مهارت|Compétence|Habilidad|कौशल
+Ҳикоя|Story|История|Hikaye|故事|이야기|Hikoya|Аңгеме|Geschichte|قصة|داستان|Histoire|Historia|कहानी
+Теннис|Tennis|Теннис|Tenis|网球|테니스|Tennis|Теннис|Tennis|تنس|تنیس|Tennis|Tenis|टेनिस
+Чиз|Thing|Вещь|Şey|东西|물건|Narsa|Нерсе|Ding|شيء|چیز|Chose|Cosa|चीज़
+Видео|Video|Видео|Video|视频|동영상|Video|Видео|Video|فيديو|ویدیو|Vidéo|Vídeo|वीडियो
+Волейбол|Volleyball|Волейбол|Voleybol|排球|배구|Voleybol|Волейбол|Volleyball|كرة الطائرة|والیبال|Volley-ball|Voleibol|वॉलीबॉल
+Сифр|Zero|Ноль|Sıfır|零|영|Nol|Нөл|Null|صفر|صفر|Zéro|Cero|शून्य
+Илова кардан|To add|Добавлять|Eklemek|添加|추가하다|Qo‘shmoq|Кошуу|Hinzufügen|يضيف|افزودن|Ajouter|Añadir|जोड़ना
+Расидан|To arrive|Прибывать|Varmak|到达|도착하다|Yetib kelmoq|Жетүү|Ankommen|يصل|رسیدن|Arriver|Llegar|पहुँचना
+Тавсиф кардан|To describe|Описывать|Tanımlamak|描述|묘사하다|Tasvirlamoq|Сүрөттөө|Beschreiben|يصف|توصیف کردن|Décrire|Describir|वर्णन करना
+Лаззат бурдан|To enjoy|Наслаждаться|Hoşlanmak|享受|즐기다|Rohatlanmoq|Ырахат алуу|Genießen|يستمتع|لذت بردن|Profiter|Disfrutar|आनंद लेना
+Пайравӣ кардан|To follow|Следовать|Takip etmek|跟随|따르다|Ergashmoq|Ээрчүү|Folgen|يتبع|پیروی کردن|Suivre|Seguir|अनुसरण करना
+Ҳадс задан|To guess|Угадывать|Tahmin etmek|猜|추측하다|Taxmin qilmoq|Божомолдоо|Raten|يخمّن|حدس زدن|Deviner|Adivinar|अंदाज़ा लगाना
+Нафрат доштан|To hate|Ненавидеть|Nefret etmek|讨厌|싫어하다|Nafratlanmoq|Жек көрүү|Hassen|يكره|متنفر بودن|Détester|Odiar|नफ़रत करना
+Шунидан|To hear|Слышать|Duymak|听见|들리다|Eshitmoq|Угуу|Hören|يسمع|شنیدن|Entendre|Oír|सुनाई देना
+Тасаввур кардан|To imagine|Воображать|Hayal etmek|想象|상상하다|Tasavvur qilmoq|Элестетүү|Sich vorstellen|يتخيل|تصور کردن|Imaginer|Imaginar|कल्पना करना
+Даъват кардан|To invite|Приглашать|Davet etmek|邀请|초대하다|Taklif qilmoq|Чакыруу|Einladen|يدعو|دعوت کردن|Inviter|Invitar|आमंत्रित करना
+Маъно доштан|To mean|Означать|Anlamına gelmek|意思是|의미하다|Anglatmoq|Мааниси болуу|Bedeuten|يعني|معنی داشتن|Signifier|Significar|मतलब होना
+Ҳаракат кардан|To move|Двигаться|Hareket etmek|移动|움직이다|Harakat qilmoq|Кыймылдоо|Sich bewegen|يتحرك|حرکت کردن|Bouger|Moverse|हिलना
+Пешниҳод кардан|To offer|Предлагать|Önermek|提供|제안하다|Taklif qilmoq|Сунуштоо|Anbieten|يعرض|پیشنهاد کردن|Offrir|Ofrecer|प्रस्ताव देना
+Фармоиш додан|To order|Заказывать|Sipariş vermek|订购|주문하다|Buyurtma bermoq|Заказ берүү|Bestellen|يطلب|سفارش دادن|Commander|Pedir|ऑर्डर देना
+Тела додан|To push|Толкать|İtmek|推|밀다|Itarmoq|Түртүү|Schieben|يدفع|هل دادن|Pousser|Empujar|धकेलना
+Тақсим кардан|To share|Делиться|Paylaşmak|分享|나누다|Bo‘lishmoq|Бөлүшүү|Teilen|يشارك|تقسیم کردن|Partager|Compartir|साझा करना
+Нишон додан|To show|Показывать|Göstermek|展示|보여주다|Ko‘rsatmoq|Көрсөтүү|Zeigen|يُظهر|نشان دادن|Montrer|Mostrar|दिखाना
+Имзо кардан|To sign|Подписывать|İmzalamak|签名|서명하다|Imzolamoq|Кол коюу|Unterschreiben|يوقّع|امضا کردن|Signer|Firmar|हस्ताक्षर करना
+Ҳиҷо кардан|To spell|Произносить по буквам|Hecelemek|拼写|철자를 말하다|Harflab aytmoq|Тамгалап айтуу|Buchstabieren|يتهجى|هجی کردن|Épeler|Deletrear|वर्तनी बोलना
+Бозистодан|To stop|Останавливаться|Durmak|停止|멈추다|To‘xtamoq|Токтоо|Anhalten|يتوقف|توقف کردن|S’arrêter|Parar|रुकना
+Гап задан|To chat|Болтать|Sohbet etmek|聊天|수다 떨다|Gaplashmoq|Маектешүү|Plaudern|يتحدث|حرف زدن|Bavarder|Charlar|बातें करना
+Истифода бурдан|To use|Использовать|Kullanmak|使用|사용하다|Foydalanmoq|Колдонуу|Benutzen|يستخدم|استفاده کردن|Utiliser|Usar|इस्तेमाल करना
+Боздид кардан|To visit|Посещать|Ziyaret etmek|参观|방문하다|Tashrif buyurmoq|Барып көрүү|Besuchen|يزور|بازدید کردن|Visiter|Visitar|दौरा करना
+Хавотир шудан|To worry|Беспокоиться|Endişelenmek|担心|걱정하다|Xavotirlanmoq|Тынчсыздануу|Sich Sorgen machen|يقلق|نگران بودن|S’inquiéter|Preocuparse|चिंता करना
+Тарк кардан|To leave|Покидать|Ayrılmak|离开|떠나다|Tark etmoq|Таштап кетүү|Verlassen|يغادر|ترک کردن|Quitter|Salir|छोड़ना
+Аҷоиб|Amazing|Удивительный|Şaşırtıcı|惊人|놀라운|Ajoyib|Таң калыштуу|Erstaunlich|مدهش|شگفت‌انگیز|Étonnant|Asombroso|हैरतअंगेज़
+Хашмгин|Angry|Сердитый|Kızgın|生气|화난|G‘azabli|Ачуулуу|Wütend|غاضب|عصبانی|Fâché|Enfadado|ग़ुस्सा
+Хобида|Asleep|Спящий|Uyuyor|睡着|잠든|Uxlayotgan|Уктап жаткан|Eingeschlafen|نائم|خوابیده|Endormi|Dormido|सोया हुआ
+Даҳшатнок|Awful|Ужасный|Berbat|糟糕|끔찍한|Dahshatli|Коркунучтуу|Schrecklich|فظيع|وحشتناک|Affreux|Horrible|भयानक
+Эҳтиёткор|Careful|Осторожный|Dikkatli|小心|조심하는|Ehtiyotkor|Этият|Vorsichtig|حذر|مراقب|Prudent|Cuidadoso|सावधान
+Эҷодӣ|Creative|Творческий|Yaratıcı|有创意|창의적인|Ijodiy|Чыгармачыл|Kreativ|مبدع|خلاق|Créatif|Creativo|रचनात्मक
+Ҳаяҷонбахш|Exciting|Захватывающий|Heyecan verici|令人兴奋|흥미진진한|Hayajonli|Кызыктуу|Aufregend|مثير|هیجان‌انگیز|Passionnant|Emocionante|रोमांचक
+Ҳаяҷонзада|Excited|Взволнованный|Heyecanlı|兴奋|신난|Hayajonlangan|Толкунданган|Aufgeregt|متحمس|هیجان‌زده|Excité|Emocionado|उत्साहित
+Маҳбуб|Favourite|Любимый|Favori|最喜欢的|가장 좋아하는|Sevimli|Сүйүктүү|Lieblings-|مفضل|محبوب|Préféré|Favorito|पसंदीदा
+Солим|Healthy|Здоровый|Sağlıklı|健康的|건강한|Sog‘lom|Дени сак|Gesund|صحي|سالم|Sain|Saludable|स्वस्थ
+Чап|Left|Левый|Sol|左|왼쪽|Chap|Сол|Links|يسار|چپ|Gauche|Izquierda|बायाँ
+Рост|Right (side)|Правый|Sağ|右|오른쪽|O‘ng|Оң|Rechts|يمين|راست|Droite|Derecha|दायाँ
+Гумшуда|Lost|Потерянный|Kayıp|丢失的|잃어버린|Yo‘qolgan|Жоголгон|Verloren|ضائع|گمشده|Perdu|Perdido|खोया हुआ
+Муосир|Modern|Современный|Modern|现代的|현대적인|Zamonaviy|Заманбап|Modern|حديث|مدرن|Moderne|Moderno|आधुनिक
+Манфӣ|Negative|Отрицательный|Olumsuz|消极的|부정적인|Salbiy|Терс|Negativ|سلبي|منفی|Négatif|Negativo|नकारात्मक
+Мусбат|Positive|Положительный|Olumlu|积极的|긍정적인|Ijobiy|Оң|Positiv|إيجابي|مثبت|Positif|Positivo|सकारात्मक
+Нағз|Nice|Приятный|Güzel|不错|좋은|Yaxshi|Жакшы|Nett|لطيف|خوب|Gentil|Agradable|अच्छा
+Муқобил|Opposite|Противоположный|Karşıt|相反的|반대의|Qarama-qarshi|Карама-каршы|Gegenteilig|معاكس|مقابل|Opposé|Opuesto|विपरीत
+Бехатар|Safe|Безопасный|Güvenli|安全的|안전한|Xavfsiz|Коопсуз|Sicher|آمن|امن|Sûr|Seguro|सुरक्षित
+Беақлона|Silly|Глупый|Aptalca|愚蠢的|어리석은|Ahmoqona|Акылсыз|Albern|سخيف|احمقانه|Bête|Tonto|मूर्खतापूर्ण
+Монанд|Similar|Похожий|Benzer|相似的|비슷한|O‘xshash|Окшош|Ähnlich|مشابه|مشابه|Semblable|Similar|समान
+Анъанавӣ|Traditional|Традиционный|Geleneksel|传统的|전통적인|An’anaviy|Салттуу|Traditionell|تقليدي|سنتی|Traditionnel|Tradicional|पारंपरिक
+Нодуруст|Wrong|Неправильный|Yanlış|错误的|틀린|Noto‘g‘ri|Туура эмес|Falsch|خاطئ|نادرست|Faux|Incorrecto|ग़लत
+Шамолдор|Windy|Ветреный|Rüzgârlı|有风的|바람이 부는|Shamolli|Шамалдуу|Windig|عاصف|بادی|Venteux|Ventoso|हवादार
+Шигифтангез|Wonderful|Чудесный|Muhteşem|精彩的|훌륭한|Zo‘r|Кереметтүү|Wunderbar|مذهل|شگفت|Merveilleux|Maravilloso|अद्भुत
+Дар хориҷ|Abroad|За границей|Yurt dışında|在国外|해외에서|Chet elda|Чет өлкөдө|Im Ausland|في الخارج|در خارج|À l’étranger|En el extranjero|विदेश में
+Зуд|Quickly|Быстро|Çabuk|快速地|빨리|Tezda|Тез|Rasch|بسرعة|سریعاً|Rapidement|Rápidamente|जल्दी से
+Фақат|Only|Только|Sadece|只有|오직|Faqat|Гана|Nur|فقط|فقط|Seulement|Solo|सिर्फ़
+Берун|Outside|Снаружи|Dışarıda|外面|바깥에|Tashqarida|Сыртта|Draußen|خارج|بیرون|Dehors|Fuera|बाहर
+Дарун|Inside|Внутри|İçeride|里面|안에|Ichkarida|Ичинде|Drinnen|داخل|درون|Dedans|Dentro|अंदर
+Дарвоқеъ|Really|Действительно|Gerçekten|真的|정말|Haqiqatan|Чындап|Wirklich|حقاً|واقعاً|Vraiment|Realmente|सचमुच
+Аллакай|Already|Уже|Zaten|已经|이미|Allaqachon|Мурунтан эле|Schon|بالفعل|قبلاً|Déjà|Ya|पहले से
+Эҳтиёҷ доштан|To need|Нуждаться|İhtiyaç duymak|需要|필요하다|Ehtiyoj sezmoq|Муктаж болуу|Brauchen|يحتاج|نیاز داشتن|Avoir besoin|Necesitar|ज़रूरत होना
+Савор шудан|To ride|Ехать верхом|Binmek|骑|타다|Minmoq|Минүү|Reiten|يركب|سوار شدن|Monter|Montar|सवारी करना
+Истироҳат кардан|To relax|Отдыхать|Dinlenmek|放松|쉬다|Dam olmoq|Эс алуу|Sich entspannen|يسترخي|استراحت کردن|Se détendre|Relajarse|आराम करना
+Конкитозӣ кардан|To skate|Кататься на коньках|Buz pateni yapmak|滑冰|스케이트를 타다|Konki uchmoq|Тайгак тебүү|Schlittschuh laufen|يتزلج|اسکیت کردن|Patiner|Patinar|स्केटिंग करना
+Офтоб гирифтан|To sunbathe|Загорать|Güneşlenmek|晒太阳|일광욕하다|Quyoshda toblanmoq|Күнгө кактануу|Sonnenbaden|يتشمس|آفتاب گرفتن|Bronzer|Tomar el sol|धूप सेंकना
+Машқ кардан|To practise|Тренироваться|Alıştırma yapmak|练习|연습하다|Mashq qilmoq|Көнүгүү жасоо|Üben|يتدرب|تمرین کردن|S’entraîner|Practicar|अभ्यास करना
+Пахш кардан|To press|Нажимать|Basmak|按|누르다|Bosmoq|Басуу|Drücken|يضغط|فشار دادن|Appuyer|Presionar|दबाना
+Иҷора гирифтан|To rent|Арендовать|Kiralamak|租|임대하다|Ijaraga olmoq|Ижарага алуу|Mieten|يستأجر|اجاره کردن|Louer|Alquilar|किराये पर लेना
+Қуфл кардан|To lock|Запирать|Kilitlemek|锁|잠그다|Qulflamoq|Кулпулоо|Abschließen|يقفل|قفل کردن|Verrouiller|Cerrar con llave|ताला लगाना
+Бардоштан|To lift|Поднимать|Kaldırmak|举起|들어 올리다|Ko‘tarmoq|Көтөрүү|Heben|يرفع|بلند کردن|Soulever|Levantar|उठाना
+Калон шудан|To grow|Расти|Büyümek|成长|자라다|O‘smoq|Өсүү|Wachsen|ينمو|بزرگ شدن|Grandir|Crecer|बढ़ना
+Гардонидан|To turn|Поворачивать|Döndürmek|转动|돌리다|Burmoq|Буруу|Drehen|يدير|چرخاندن|Tourner|Girar|मोड़ना
+Хат кашидан|To underline|Подчёркивать|Altını çizmek|划线|밑줄을 긋다|Tagiga chizmoq|Асты сызуу|Unterstreichen|يضع خطاً|خط کشیدن|Souligner|Subrayar|रेखांकित करना
+Ёд гирифтан|To memorize|Запоминать|Ezberlemek|记住|암기하다|Yodlamoq|Жатка алуу|Auswendig lernen|يحفظ|حفظ کردن|Mémoriser|Memorizar|याद करना
+Нигоҳубин кардан|To take care of|Заботиться|Bakmak|照顾|돌보다|Qarab turmoq|Кароо|Sich kümmern|يعتني|مراقبت کردن|Prendre soin|Cuidar|देखभाल करना
+Мулоқот кардан|To communicate|Общаться|İletişim kurmak|交流|소통하다|Muloqot qilmoq|Баарлашуу|Kommunizieren|يتواصل|ارتباط برقرار کردن|Communiquer|Comunicarse|संवाद करना
+Мубориза бурдан|To fight|Бороться|Mücadele etmek|斗争|싸우다|Kurashmoq|Күрөшүү|Kämpfen|يناضل|مبارزه کردن|Lutter|Luchar|संघर्ष करना
+Тасдиқ кардан|To confirm|Подтверждать|Onaylamak|确认|확인하다|Tasdiqlamoq|Ырастоо|Bestätigen|يؤكد|تأیید کردن|Confirmer|Confirmar|पुष्टि करना
+Кӯчидан|To move house|Переезжать|Taşınmak|搬家|이사하다|Ko‘chmoq|Көчүү|Umziehen|ينتقل|اسباب‌کشی کردن|Déménager|Mudarse|घर बदलना
+Рӯй додан|To happen|Происходить|Meydana gelmek|发生|일어나다|Yuz bermoq|Болуу|Passieren|يحدث|رخ دادن|Se produire|Ocurrir|घटित होना
+Партофтан|To drop|Бросать|Düşürmek|丢下|떨어뜨리다|Tashlamoq|Ыргытуу|Fallen lassen|يُسقط|رها کردن|Laisser tomber|Dejar caer|गिराना
+Хурсанд шудан|To be glad|Радоваться|Sevinmek|高兴|기뻐하다|Xursand bo‘lmoq|Кубануу|Sich freuen|يفرح|خوشحال شدن|Se réjouir|Alegrarse|खुश होना
+Изҳор кардан|To express|Выражать|İfade etmek|表达|표현하다|Izhor qilmoq|Билдирүү|Ausdrücken|يعبّر|ابراز کردن|Exprimer|Expresar|व्यक्त करना
+Ҷӯшондан|To boil|Кипятить|Kaynatmak|煮沸|끓이다|Qaynatmoq|Кайнатуу|Kochen|يغلي|جوشاندن|Faire bouillir|Hervir|उबालना
+Бирён кардан|To fry|Жарить|Kızartmak|炸|튀기다|Qovurmoq|Кууруу|Braten|يقلي|سرخ کردن|Frire|Freír|तलना
+Буридан|To cut|Резать|Kesmek|切|자르다|Kesmoq|Кесүү|Schneiden|يقطع|بریدن|Couper|Cortar|काटना
+Омехтан|To mix|Смешивать|Karıştırmak|混合|섞다|Aralashtirmoq|Аралаштыруу|Mischen|يخلط|مخلوط کردن|Mélanger|Mezclar|मिलाना
+Ҷорӯб кардан|To sweep|Подметать|Süpürmek|扫地|쓸다|Supurmoq|Шыпыруу|Fegen|يكنس|جارو کردن|Balayer|Barrer|झाड़ू लगाना
+Дегча|Pot|Кастрюля|Tencere|锅|냄비|Qozon|Казан|Topf|قدر|قابلمه|Casserole|Olla|बर्तन
+Дастурхон|Tablecloth|Скатерть|Masa örtüsü|桌布|식탁보|Dasturxon|Дастархан|Tischdecke|مفرش المائدة|سفره|Nappe|Mantel|मेज़पोश
+Ҷорӯб|Broom|Метла|Süpürge|扫帚|빗자루|Supurgi|Шыпыргы|Besen|مكنسة|جارو|Balai|Escoba|झाड़ू
+Шамъ|Candle|Свеча|Mum|蜡烛|양초|Sham|Шам|Kerze|شمعة|شمع|Bougie|Vela|मोमबत्ती
+Муҳр|Stamp|Печать|Mühür|印章|도장|Muhr|Мөөр|Stempel|ختم|مهر|Tampon|Sello|मुहर
+Лифофа|Envelope|Конверт|Zarf|信封|봉투|Konvert|Конверт|Umschlag|ظرف|پاکت|Enveloppe|Sobre|लिफ़ाफ़ा
+Бор|Cargo|Груз|Yük|货物|화물|Yuk|Жүк|Fracht|حمولة|بار|Cargaison|Carga|माल
+Чодар|Tent|Палатка|Çadır|帐篷|텐트|Chodir|Чатыр|Zelt|خيمة|چادر|Tente|Tienda de campaña|तंबू
+Алаф|Grass|Трава|Çimen|草|풀|O‘t|Чөп|Gras|عشب|علف|Herbe|Hierba|घास
+Барг|Leaf|Лист|Yaprak|叶子|잎|Barg|Жалбырак|Blatt|ورقة شجر|برگ|Feuille|Hoja|पत्ता
+Реша|Root|Корень|Kök|根|뿌리|Ildiz|Тамыр|Wurzel|جذر|ریشه|Racine|Raíz|जड़
+Мевазор|Orchard|Плодовый сад|Meyve bahçesi|果园|과수원|Meva bog‘i|Жемиш бак|Obstgarten|بستان|باغ میوه|Verger|Huerto|बाग़
+Саҳро|Desert|Пустыня|Çöl|沙漠|사막|Sahro|Чөл|Wüste|صحراء|صحرا|Désert|Desierto|रेगिस्तान
+Теппа|Hill|Холм|Tepe|山丘|언덕|Tepalik|Адыр|Hügel|تل|تپه|Colline|Colina|पहाड़ी
+Водӣ|Valley|Долина|Vadi|山谷|계곡|Vodiy|Өрөөн|Tal|وادي|دره|Vallée|Valle|घाटी
+Ғор|Cave|Пещера|Mağara|洞穴|동굴|G‘or|Үңкүр|Höhle|كهف|غار|Grotte|Cueva|गुफ़ा
+Ҷазира|Island|Остров|Ada|岛|섬|Orol|Арал|Insel|جزيرة|جزیره|Île|Isla|द्वीप
+Уқёнус|Ocean|Океан|Okyanus|海洋|대양|Okean|Океан|Ozean|محيط|اقیانوس|Océan|Océano|महासागर
+Раъд|Thunder|Гром|Gök gürültüsü|雷|천둥|Momaqaldiroq|Күн күркүрөө|Donner|رعد|رعد|Tonnerre|Trueno|बादल की गरज
+Барқ|Lightning|Молния|Şimşek|闪电|번개|Chaqmoq|Чагылган|Blitz|برق|برق|Éclair|Relámpago|बिजली
+Ҳайкал|Statue|Статуя|Heykel|雕像|조각상|Haykal|Айкел|Statue|تمثال|مجسمه|Statue|Estatua|मूर्ति
+Қалъа|Fortress|Крепость|Kale|堡垒|요새|Qal’a|Чеп|Festung|قلعة|قلعه|Forteresse|Fortaleza|क़िला
+Мақбара|Mausoleum|Мавзолей|Türbe|陵墓|영묘|Maqbara|Күмбөз|Mausoleum|ضريح|آرامگاه|Mausolée|Mausoleo|मकबरा
+Муҳосиб|Accountant|Бухгалтер|Muhasebeci|会计|회계사|Buxgalter|Бухгалтер|Buchhalter|محاسب|حسابدار|Comptable|Contador|लेखाकार
+Ҷарроҳ|Surgeon|Хирург|Cerrah|外科医生|외과 의사|Jarroh|Хирург|Chirurg|جراح|جراح|Chirurgien|Cirujano|सर्जन
+Дандонпизишк|Dentist|Стоматолог|Diş hekimi|牙医|치과 의사|Stomatolog|Тиш доктур|Zahnarzt|طبيب أسنان|دندانپزشک|Dentiste|Dentista|दंत चिकित्सक
+Барномасоз|Programmer|Программист|Programcı|程序员|프로그래머|Dasturchi|Программист|Programmierer|مبرمج|برنامه‌نویس|Programmeur|Programador|प्रोग्रामर
+Нависанда|Writer|Писатель|Yazar|作家|작가|Yozuvchi|Жазуучу|Schriftsteller|كاتب|نویسنده|Écrivain|Escritor|लेखक
+Шоир|Poet|Поэт|Şair|诗人|시인|Shoir|Акын|Dichter|شاعر|شاعر|Poète|Poeta|कवि
+Раққоса|Dancer|Танцовщица|Dansçı|舞者|무용수|Raqqosa|Бийчи|Tänzerin|راقصة|رقصنده|Danseuse|Bailarina|नर्तकी
+Сайёра|Planet|Планета|Gezegen|行星|행성|Sayyora|Планета|Planet|كوكب|سیاره|Planète|Planeta|ग्रह
+Кайҳон|Universe|Вселенная|Evren|宇宙|우주|Koinot|Аалам|Universum|كون|جهان هستی|Univers|Universo|ब्रह्मांड
+Моҳвора|Satellite|Спутник|Uydu|卫星|위성|Yo‘ldosh|Спутник|Satellit|قمر صناعي|ماهواره|Satellite|Satélite|उपग्रह
+Болға|Hammer|Молоток|Çekiç|锤子|망치|Bolg‘a|Балка|Hammer|مطرقة|چکش|Marteau|Martillo|हथौड़ा
+Арра|Saw|Пила|Testere|锯|톱|Arra|Араа|Säge|منشار|اره|Scie|Sierra|आरी
+Мех|Nail|Гвоздь|Çivi|钉子|못|Mix|Мык|Nagel|مسمار|میخ|Clou|Clavo|कील
+Бел|Shovel|Лопата|Kürek|铁锹|삽|Belkurak|Кежир|Schaufel|مجرفة|بیل|Pelle|Pala|फावड़ा
+Табар|Axe|Топор|Balta|斧头|도끼|Bolta|Балта|Axt|فأس|تبر|Hache|Hacha|कुल्हाड़ी
+Ресмон|Rope|Верёвка|İp|绳子|밧줄|Arqon|Аркан|Seil|حبل|طناب|Corde|Cuerda|रस्सी
+Занҷир|Chain|Цепь|Zincir|链条|사슬|Zanjir|Чынжыр|Kette|سلسلة|زنجیر|Chaîne|Cadena|ज़ंजीर
+Қайчӣ|Scissors|Ножницы|Makas|剪刀|가위|Qaychi|Кайчы|Schere|مقص|قیچی|Ciseaux|Tijeras|कैंची
+Сӯзан|Needle|Игла|İğne|针|바늘|Igna|Ийне|Nadel|إبرة|سوزن|Aiguille|Aguja|सुई
+Ришта|Thread|Нитка|İplik|线|실|Ip|Жип|Faden|خيط|نخ|Fil|Hilo|धागा
+Гулдон|Vase|Ваза|Vazo|花瓶|꽃병|Guldon|Ваза|Vase|مزهرية|گلدان|Vase|Jarrón|फूलदान
+Беҳтарин|Best|Лучший|En iyi|最好的|최고의|Eng yaxshi|Эң мыкты|Beste|الأفضل|بهترین|Meilleur|Mejor|सर्वश्रेष्ठ
+Бадтарин|Worst|Худший|En kötü|最差的|최악의|Eng yomon|Эң жаман|Schlechteste|الأسوأ|بدترین|Pire|Peor|सबसे बुरा
+Бузург|Great|Великий|Büyük|伟大的|위대한|Buyuk|Улуу|Großartig|عظيم|بزرگ|Grand|Grandioso|महान
+Зарур|Necessary|Необходимый|Gerekli|必要的|필요한|Zarur|Зарыл|Notwendig|ضروري|ضروری|Nécessaire|Necesario|ज़रूरी
+Шавқовар|Fun|Весёлый|Eğlenceli|有趣的|재미있는|Quvnoq|Күлкүлүү|Lustig|ممتع|سرگرم‌کننده|Amusant|Divertido|मज़ेदार
+Хастакунанда|Tiring|Утомительный|Yorucu|累人的|피곤하게 하는|Charchatuvchi|Чарчаткыч|Anstrengend|متعب|خسته‌کننده|Fatigant|Agotador|थकाऊ
+Тарсончак|Cowardly|Трусливый|Korkak|胆小的|겁 많은|Qo‘rqoq|Коркок|Feige|جبان|ترسو|Lâche|Cobarde|डरपोक
+Саховатманд|Generous|Щедрый|Cömert|慷慨的|관대한|Saxovatli|Берешен|Großzügig|كريم|بخشنده|Généreux|Generoso|उदार
+Хасис|Stingy|Скупой|Cimri|吝啬的|인색한|Xasis|Сараң|Geizig|بخيل|خسیس|Avare|Tacaño|कंजूस
+Хушбин|Optimistic|Оптимистичный|İyimser|乐观的|낙관적인|Optimist|Оптимист|Optimistisch|متفائل|خوش‌بین|Optimiste|Optimista|आशावादी
+Бадбин|Pessimistic|Пессимистичный|Kötümser|悲观的|비관적인|Pessimist|Пессимист|Pessimistisch|متشائم|بدبین|Pessimiste|Pesimista|निराशावादी
+Меҳнатдӯст|Hardworking|Трудолюбивый|Çalışkan|勤劳的|부지런한|Mehnatsevar|Эмгекчил|Fleißig|مجتهد|کاری|Travailleur|Trabajador|मेहनती
+Ҳалим|Gentle|Мягкий|Nazik|温和的|온화한|Yumshoq tabiatli|Жумшак мүнөздүү|Sanft|لطيف الطباع|ملایم|Doux|Dulce|सौम्य
+Тунд|Spicy|Острый|Acı|辣的|매운|Achchiq|Ачуу|Scharf|حار|تند|Épicé|Picante|तीखा
+Равон|Fluent|Беглый|Akıcı|流利的|유창한|Ravon|Агымдуу|Fließend|طليق|روان|Courant|Fluido|धाराप्रवाह
+Ҷаззоб|Attractive|Привлекательный|Çekici|有吸引力的|매력적인|Jozibali|Тартымдуу|Attraktiv|جذاب|جذاب|Attirant|Atractivo|आकर्षक
+Қатъиян|Definitely|Определённо|Kesinlikle|肯定|확실히|Qat’iyan|Сөзсүз|Definitiv|قطعاً|قطعاً|Définitivement|Definitivamente|निश्चित रूप से
+Эҳтимол|Probably|Вероятно|Muhtemelen|可能|아마|Ehtimol|Ыктымал|Wahrscheinlich|على الأرجح|احتمالاً|Probablement|Probablemente|संभवतः
+Бешубҳа|Undoubtedly|Несомненно|Şüphesiz|毫无疑问|의심할 여지 없이|Shubhasiz|Шексиз|Zweifellos|بلا شك|بی‌شک|Sans doute|Sin duda|निस्संदेह
+Ҳамзамон|Simultaneously|Одновременно|Aynı anda|同时|동시에|Bir vaqtda|Бир убакта|Gleichzeitig|في الوقت نفسه|هم‌زمان|En même temps|A la vez|एक साथ
+Ба ҷои|Instead of|Вместо|Yerine|代替|대신에|O‘rniga|Ордуна|Anstatt|بدلاً من|به جای|Au lieu de|En lugar de|के बजाय
+Мисли|Like|Как|Gibi|像|처럼|Kabi|Сыяктуу|Wie|مثل|مثل|Comme|Como|जैसे`;
+function addRows(txt){var have={};CT.forEach(function(c){c.w.forEach(function(w){have[w[0]]=1})});
+ var rows=[];txt.split("\n").forEach(function(l){if(!l)return;var r=l.split("|");if(r.length!=14||have[r[0]])return;have[r[0]]=1;rows.push(r)});
+ var em=["📘","📗","📙","📕","📒","📓","📔","📚"],n=0;
+ for(var i=0;i<rows.length;i+=8){var ch=rows.slice(i,i+8);
+  if(ch.length<4&&i>0){CT[CT.length-1].w=CT[CT.length-1].w.concat(ch);break}
+  var nm=ch[0].map(function(_,j){return ch[0][j]+" · "+(ch[1]?ch[1][j]:"")});
+  CT.push({e:em[n++%em.length],n:nm,w:ch})}}
+addRows(XW);
+try{fetch("words_extra.txt").then(function(r){return r.ok?r.text():""}).then(function(t){if(t)addRows(t)}).catch(function(){})}catch(e){}
+function allW(){setCT();var a=[];CT.forEach(function(c){a=a.concat(c.w)});return a}
+function BI(){return OR.indexOf(S.base)}function KI(){return OR.indexOf(S.lang)}
+function tabsH(c){var u=UT[S.base].split("|");return '<nav class="tabs">'+[["h","🏠",u[0]],["a","🔤",AB[S.base]],["d","📖",u[1]],["s","⚙️",ST[S.base].split("|")[0]]].map(function(x){return '<button data-t="'+x[0]+'" class="'+(c==x[0]?"on":"")+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join("")+'</nav>'}
+function bindTabs(){app.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){({h:home,a:alpha,d:dict,s:settings})[b.dataset.t]()}})}
+function alphaLessons(){var L=(AL[S.lang]||LA.split(" ")).filter(Boolean),n=8,per=Math.ceil(L.length/n),out=[];
+ for(var i=0;i<n;i++){var ls=L.slice(i*per,i*per+per);if(!ls.length)break;
+  out.push({e:"🔤",n:OR.map(function(k){return AB[k]+" "+(i+1)}),w:ls.map(function(ch){return OR.map(function(){return ch})})})}
+ return out}
+function setCT(){if(!window.CT0)window.CT0=CT;CT=alphaLessons().concat(CT0)}
+var G=4;
+function home(){setCT();var p=S.w[PK()]||0,b=BI(),N=CT.length,P=Math.ceil(N/G),STEP=110,H=P*STEP+90;
+ function X(g){return 50+26*Math.sin(g*1.1)}
+ function Y(g){return 45+g*STEP}
+ function st(g){var s=g*G;return p>=s+G?"ok":(p>=s?"cur":"lock")}
+ var pts=[];for(var g=0;g<P;g++)pts.push(X(g).toFixed(2)+","+Y(g));pts=pts.join(" ");
+ var road='<svg class="road" viewBox="0 0 100 '+H+'" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="#4b5563" stroke-width="46" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><polyline points="'+pts+'" fill="none" stroke="#facc15" stroke-width="3" stroke-dasharray="8 10" vector-effect="non-scaling-stroke"/></svg>';
+ var DEC=["🌳","🏠","🌲","🏡","🌴","🏘️"],dec="";
+ for(var i=0;i<P;i+=1){var side=(i%2)?90:6,off=(i%3)?22:-22;if(i%2==0)continue;dec+='<span class="dc" style="left:'+side+'%;top:'+(Y(i)+off)+'px">'+DEC[i%DEC.length]+'</span>'}
+ var cg=0;for(var g=0;g<P;g++){if(p>=g*G&&p<g*G+G){cg=g;break}if(p>=N)cg=P-1}
+ var nodes="";
+ for(var g=0;g<P;g++){var s=g*G,stt=st(g),x=X(g),c=CT[s],done=Math.min(Math.max(p-s,0),G),ic=stt=="ok"?"✓":(stt=="lock"?"🔒":c.e),lab=x<50?'right:calc('+(100-x)+'% + 44px)':'left:calc('+x+'% + 44px)';
+  nodes+='<button class="nd '+stt+'" id="'+(g==cg?"cur":"g"+g)+'" data-g="'+g+'" style="left:'+x+'%;top:'+Y(g)+'px">'+ic+'</button><span class="nl'+(x<50?" e":"")+'" style="'+lab+';top:'+Y(g)+'px">'+c.n[b]+' · '+done+'/'+G+'</span>'}
+ app.innerHTML='<div class="top"><button class="pill" id="lg">'+LG[S.lang][1]+' '+LG[S.lang][0]+'</button><span class="sp"></span><button class="pill" id="bs">🌐 '+LG[S.base][1]+'</button></div><div class="note">'+LV[0][0]+' '+LV[0][1]+' · '+Math.min(p,N)+'/'+N+'</div>'+
+ '<div class="map" style="height:'+H+'px">'+road+dec+nodes+'</div>'+
+ LV.slice(1).map(function(l){return '<div class="lb lock">🔒 '+l[0]+' '+l[1]+' · '+l[2]+'</div>'}).join("")+tabsH("h");
+ bindTabs();$("lg").onclick=function(){chooseLearn(0)};$("bs").onclick=splash;
+ app.querySelectorAll("[data-g]").forEach(function(x){x.onclick=function(){var gg=+x.dataset.g;if(gg*G<=p)puzzle(gg)}});
+ setTimeout(function(){var c=$("cur");if(c)c.scrollIntoView({block:"center"})},50)}
+function puzzle(g){setCT();var b=BI(),p=S.w[PK()]||0,s=g*G,L=CT.slice(s,s+G);
+ app.innerHTML='<div class="top"><button class="lk" id="pb">←</button><div class="bar"><i style="width:'+(Math.min(G,Math.max(0,p-s))/G*100)+'%"></i></div></div>'+
+ '<h1>🧩 '+L[0].n[b]+'</h1>'+
+ L.map(function(c,j){var i=s+j,stt=i<p?"✓":(i==p?"▶":"🔒");return '<button class="lb'+(i<p?" ok":"")+(i>p?" lock":"")+'" data-l="'+i+'">'+stt+' '+(j+1)+'. '+c.n[b]+'</button>'}).join("")+tabsH("h");
+ bindTabs();$("pb").onclick=home;
+ app.querySelectorAll("[data-l]").forEach(function(x){x.onclick=function(){if(+x.dataset.l<=p)lesson(+x.dataset.l)}})}
+function lesson(ci){setCT();var c=CT[ci],b=BI(),k=KI(),lc=LG[S.lang][2],pool=allW(),qs=[],qi=0;
+ c.w.forEach(function(w){qs.push({t:"i",w:w})});sh(c.w).forEach(function(w,j){qs.push({t:j%2?"l":"c",w:w})});
+ function opts(w,col){var o=sh(pool.map(function(x){return x[col]}).filter(function(x,i,r){return x!=w[col]&&r.indexOf(x)==i})).slice(0,3);o.push(w[col]);return sh(o)}
+ function ask(){if(qi>=qs.length)return fin();var q=qs[qi],w=q.w,h='<div class="top"><button class="lk" id="x">✕</button><div class="bar"><i style="width:'+(qi/qs.length*100)+'%"></i></div></div>';
+  if(q.t=="i"){app.innerHTML=h+'<div class="big" dir="auto" style="font-size:56px">'+w[k]+'</div><p style="text-align:center;font-size:22px" dir="auto">'+w[b]+'</p><div style="text-align:center"><button class="snd" id="sn">🔊</button></div><button class="btn" id="nx">▶</button>';
+   $("sn").onclick=function(){say(w[k],lc)};$("nx").onclick=function(){qi++;ask()};say(w[k],lc)}
+  else{var ls=q.t=="l",col=ls?b:k;app.innerHTML=h+'<div class="big" dir="auto" style="font-size:40px">'+(ls?'<button class="snd" id="sn">🔊</button>':w[b])+'</div>'+opts(w,col).map(function(o){return '<button class="lb" data-o="1" dir="auto">'+o+'</button>'}).join("")+'<div id="f"></div>';
+   if(ls){$("sn").onclick=function(){say(w[k],lc)};say(w[k],lc)}
+   var lock=0;app.querySelectorAll("[data-o]").forEach(function(bt){bt.onclick=function(){if(lock)return;lock=1;var ok=bt.textContent==w[col];bt.classList.add(ok?"ok":"no");
+    app.querySelectorAll("[data-o]").forEach(function(o){if(o.textContent==w[col])o.classList.add("ok")});if(ok)say(w[k],lc);else qs.push(q);
+    $("f").innerHTML='<button class="btn" id="nx">▶</button>';$("nx").onclick=function(){qi++;ask()}}})}
+  $("x").onclick=home}
+ function fin(){S.w[PK()]=Math.max(S.w[PK()]||0,ci+1);save();app.innerHTML='<h1 style="margin-top:80px;font-size:48px">🎉</h1><button class="btn" id="ok">▶</button>';$("ok").onclick=home}
+ ask()}
+function dict(){var all=allW(),b=BI(),k=KI();
+ app.innerHTML='<h1>📖 '+UT[S.base].split("|")[1]+' · '+all.length+'</h1><input class="in" id="qs" placeholder="🔎"><div id="dl"></div>'+tabsH("d");bindTabs();
+ function rd(){var v=$("qs").value.toLowerCase(),r=all.filter(function(w){return !v||w.join(" ").toLowerCase().indexOf(v)>=0});
+  $("dl").innerHTML=r.map(function(w,i){return '<div class="row"><span dir="auto">'+w[b]+'</span><span dir="auto"><b>'+w[k]+'</b> <button class="snd" data-w="'+i+'" style="width:38px;height:38px;font-size:17px">🔊</button></span></div>'}).join("");
+  $("dl").querySelectorAll("[data-w]").forEach(function(x){x.onclick=function(){say(r[+x.dataset.w][k],LG[S.lang][2])}})}
+ $("qs").oninput=rd;rd()}
+
+var ST={tg:"Танзимот|Тема|Садо|Овоз|Суръат|Андозаи ҳарф|Забони омӯзиш|Аз нав оғоз кардани пешрафт",en:"Settings|Theme|Sound|Voice|Speed|Text size|Learning language|Reset progress",ru:"Настройки|Тема|Звук|Голос|Скорость|Размер текста|Изучаемый язык|Сбросить прогресс",tr:"Ayarlar|Tema|Ses|Ses tonu|Hız|Yazı boyutu|Öğrenilen dil|İlerlemeyi sıfırla",zh:"设置|主题|声音|语音|速度|字号|学习语言|重置进度",ko:"설정|테마|소리|음성|속도|글자 크기|학습 언어|진행 초기화",uz:"Sozlamalar|Mavzu|Tovush|Ovoz turi|Tezlik|Matn o‘lchami|O‘rganilayotgan til|Jarayonni tiklash",ky:"Жөндөөлөр|Тема|Үн|Үн түрү|Ылдамдык|Тексттин өлчөмү|Үйрөнүлүүчү тил|Прогрессти баштан баштоо",de:"Einstellungen|Design|Ton|Stimme|Tempo|Textgröße|Lernsprache|Fortschritt zurücksetzen",ar:"الإعدادات|المظهر|الصوت|نوع الصوت|السرعة|حجم الخط|لغة التعلم|إعادة ضبط التقدم",fa:"تنظیمات|پوسته|صدا|نوع صدا|سرعت|اندازه متن|زبان یادگیری|بازنشانی پیشرفت",fr:"Réglages|Thème|Son|Voix|Vitesse|Taille du texte|Langue apprise|Réinitialiser la progression",es:"Ajustes|Tema|Sonido|Voz|Velocidad|Tamaño del texto|Idioma que aprendes|Reiniciar progreso",hi:"सेटिंग्स|थीम|ध्वनि|आवाज़|गति|पाठ का आकार|सीखी जा रही भाषा|प्रगति रीसेट करें"};
+function applyUI(){document.documentElement.dataset.theme=S.th=="auto"?"":S.th;if(S.ac)document.documentElement.style.setProperty("--pri",S.ac);app.style.zoom=[.9,1,1.15][S.fs]}
+var OPEN="";
+function settings(){openDrawer(1)}
+function closeDrawer(){var d=$("dr");if(!d)return;d.className="";setTimeout(function(){if(d.parentNode&&d.className!="show")d.parentNode.removeChild(d)},400)}
+function openDrawer(first){setCT();
+ var t=ST[S.base].split("|"),d=$("dr");
+ if(!d){d=document.createElement("div");d.id="dr";document.body.appendChild(d)}
+ var b=BI(),pk=PK(),cur=(S.w&&S.w[pk])||0,ACC=["#6366f1","#0d9488","#ef4444","#f59e0b","#22c55e","#ec4899"];
+ var code=S.lang.slice(0,2).toLowerCase();
+ var vs=voices().filter(function(v){return v.lang.toLowerCase().indexOf(code)==0});
+ function row(l,id,v){return '<div class="dr-row"><span>'+l+'</span><button class="pill" id="'+id+'">'+v+'</button></div>'}
+ function info(l,v){return '<div class="dr-row"><span>'+l+'</span><span>'+v+'</span></div>'}
+ function grp(k,ic,title,body){return '<div class="dr-g'+(OPEN==k?" open":"")+'"><button class="dr-h" data-g="'+k+'"><span class="dr-i">'+ic+'</span><b>'+title+'</b><em>›</em></button><div class="dr-b">'+body+'</div></div>'}
+ var sws=ACC.map(function(c){return '<button class="dr-sw'+(S.ac==c?" on":"")+'" data-c="'+c+'" style="background:'+c+'"></button>'}).join("");
+ var vl=vs.length?vs.map(function(v,i){return '<button class="dr-li'+(S.vn==v.name?" on":"")+'" data-v="'+i+'">'+(S.vn==v.name?"✓ ":"")+v.name+'</button>'}).join(""):'<div class="dr-note">Овози ин забон ёфт нашуд</div>';
+ var lessonsH=CT.map(function(c,i){var st=i<cur?"✓":(i==cur?"▶":"🔒");return '<button class="dr-li" data-les="'+i+'"'+(i>cur?" disabled":"")+'>'+st+' '+c.n[b]+'</button>'}).join("");
+ var pairs=Object.keys(S.w||{}).filter(function(k){return k!=pk}).map(function(k){var p=k.split(">");return '<button class="dr-li" data-pair="'+k+'">'+LG[p[0]][1]+' → '+LG[p[1]][1]+' · '+(S.w[k]||0)+'/'+CT.length+'</button>'}).join("");
+ var kb=Math.round(JSON.stringify(S).length/102.4)/10;
+ var lessons=cur;
+ d.innerHTML='<div class="dr-bg" id="drx"></div><aside class="dr-p"><div class="dr-top"><span class="dr-i">🦊</span><b>GLOBAL</b><button class="dr-c" id="drc">✕</button></div>'+
+ '<div class="dr-me"><span class="dr-av">🦊</span><div><b>Zebo</b><small>'+LG[S.base][1]+' → '+LG[S.lang][1]+' · 🎓 '+lessons+'</small></div></div>'+
+ grp("t","🎨",t[1],row(t[1],"s_th",{auto:"🌓",light:"☀️",dark:"🌙"}[S.th])+row(t[5],"s_fs",["A−","A","A+"][S.fs])+'<div class="dr-sws">'+sws+'</div>')+
+ grp("s","🔊",t[2],row(t[2],"s_sn",S.sn?"🔊":"🔇")+row(t[3],"s_vc",{f:"👩",m:"👨",a:"🎲"}[S.vc])+row(t[4],"s_sp",["🐢","🚶","🐇"][S.sp])+'<div class="dr-sub">'+t[3]+'</div><div class="dr-list">'+vl+'</div>')+
+ grp("h","📚","Таърихи дарсҳо",'<div class="dr-sub">'+LG[S.base][1]+' → '+LG[S.lang][1]+'</div><div class="dr-list">'+lessonsH+'</div>'+(pairs?'<div class="dr-sub">Забонҳои дигар</div><div class="dr-list">'+pairs+'</div>':""))+
+ grp("l","🌐",t[6],row(t[6],"s_lg",LG[S.lang][1]+" "+LG[S.lang][0])+row("🌐","s_bs",LG[S.base][1]+" "+LG[S.base][0]))+
+ grp("u","⬆️","Навсозии барнома",info("Версия","1.1")+'<button class="dr-rs" id="x_up">Санҷиши навсозӣ</button>')+
+ grp("p","💳","Обуна",info("Ҳолат","Ройгон")+'<button class="dr-rs" id="x_sub">Обуна шудан</button><div class="dr-note">Пардохт ҳанӯз пайваст нашудааст.</div>')+
+ grp("d","🗄","Пойгоҳи маълумот",info("Ҳаҷм",kb+" KB")+'<button class="dr-rs" id="x_ex">Содирот (JSON)</button>')+
+ '<button class="dr-rs" id="s_rs">🔄 '+t[7]+'</button></aside>';
+ if(first){d.className="";setTimeout(function(){d.className="show"},20)}else d.className="show";
+ function up(){save();applyUI();openDrawer()}
+ function demo(){try{say(allW()[0][KI()],LG[S.lang][2])}catch(e){}}
+ d.querySelectorAll("[data-g]").forEach(function(x){x.onclick=function(){OPEN=OPEN==x.dataset.g?"":x.dataset.g;openDrawer()}});
+ $("drx").onclick=$("drc").onclick=closeDrawer;
+ $("s_th").onclick=function(){S.th={auto:"light",light:"dark",dark:"auto"}[S.th];up()};
+ $("s_sn").onclick=function(){S.sn=S.sn?0:1;up();demo()};
+ $("s_vc").onclick=function(){S.vc={f:"m",m:"a",a:"f"}[S.vc];up();demo()};
+ $("s_sp").onclick=function(){S.sp=(S.sp+1)%3;up();demo()};
+ $("s_fs").onclick=function(){S.fs=(S.fs+1)%3;up()};
+ $("s_lg").onclick=function(){closeDrawer();chooseLearn(0)};
+ $("s_bs").onclick=function(){closeDrawer();splash()};
+ d.querySelectorAll("[data-c]").forEach(function(x){x.onclick=function(){S.ac=x.dataset.c;up()}});
+ d.querySelectorAll("[data-v]").forEach(function(x){x.onclick=function(){S.vn=vs[+x.dataset.v].name;up();demo()}});
+ d.querySelectorAll("[data-les]").forEach(function(x){x.onclick=function(){closeDrawer();lesson(+x.dataset.les)}});
+ d.querySelectorAll("[data-pair]").forEach(function(x){x.onclick=function(){var p=x.dataset.pair.split(">");S.base=p[0];S.lang=p[1];save();setDir();closeDrawer();home()}});
+ $("x_up").onclick=function(){location.reload()};
+ $("x_sub").onclick=function(){alert("Обуна ба зудӣ фаъол мешавад")};
+ $("x_ex").onclick=function(){var blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="global-learner-backup.json";a.click()};
+ $("s_rs").onclick=function(){if(confirm(t[7]+"?")){S.i={};S.w={};save();closeDrawer();home()}}}
+applyUI();
+(function(){var l=document.createElement("div");l.id="ld";l.innerHTML="<i></i><i></i><i></i>🦊";document.body.appendChild(l);setTimeout(function(){l.className="h";setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l)},500)},1000)})();
+if(S.base&&S.lang&&AL[S.lang])home();else if(S.base)chooseLearn(0);else splash();
+</script>
+</body></html>
